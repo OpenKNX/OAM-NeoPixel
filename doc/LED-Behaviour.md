@@ -99,3 +99,6 @@ and **halt the device** completely.
 ## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
 
 Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).
+
+
+Ab Dev 3.15 / Release 1.13 sind die Segment-KOs nach Funktion sortiert. Jedes Segment belegt 70 Plätze einschließlich acht deaktivierter Reserven. Lichtmanager und Eingangsblöcke wurden nach hinten verschoben. Nummernbereiche und Migration: [Segment-KO-Layout](Segment-KO-Layout.md).

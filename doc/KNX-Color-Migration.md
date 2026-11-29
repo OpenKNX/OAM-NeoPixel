@@ -1,5 +1,7 @@
 # KNX colour migration — Dev 3.14 / Release 1.12
 
+For Dev 3.15 / Release 1.13, use the superseding [70-slot segment layout and KO mapping](Segment-KO-Layout.md). The combined legacy HSV objects and handlers are removed in Dev 3.15 / Release 1.13; individual H/S/V control remains. The 65-slot addresses below describe Dev 3.14 / Release 1.12.
+
 Use matching firmware and ETS application, then perform a full application download. Recheck group-address links; remove and relink addresses where ETS retains an incompatible DPT. The replacement-version range remains available for ETS project migration; it does not make old telegram formats compatible. Actual ETS upgrade/download behaviour requires tester acceptance.
 
 The 65-object stride and segment bases are unchanged: segment n starts at 600 + 65 × (n−1). LightManager and unrelated objects retain their addresses. Slots 60–64 now provide CCT percentage status, Hue status, Saturation status, Value status and absolute CCT percentage input. Segment 16 ends at 1639.
@@ -17,7 +19,7 @@ The 65-object stride and segment bases are unchanged: segment n starts at 600 + 
 | RGBWRel | 252.600 | Four DPT 3.007 octets, then validity mask |
 | RGBW | 251.600 | Four component bytes, reserved zero byte, validity mask |
 
-Do not reuse the old relative RGB/RGBW group addresses without updating sender DPTs and semantics. The legacy combined HSV, HSVState and HSVRel objects remain allocated but disabled and hidden. Use separate H/S/V objects and combined RGB/RGBState. No proprietary HSV protocol is advertised as a standard colour DPT. Individual Hue uses the existing DPT 5.003 angle encoding; select the matching object in the actual MDT application (.01/.02), whose physical interoperability remains to be verified.
+Do not reuse the old relative RGB/RGBW group addresses without updating sender DPTs and semantics. In Dev 3.14 / Release 1.12, the legacy combined HSV, HSVState and HSVRel objects were allocated but disabled and hidden. They are removed in Dev 3.15 / Release 1.13. Use separate H/S/V objects and combined RGB/RGBState. No proprietary HSV protocol is advertised as a standard colour DPT. Individual Hue uses the existing DPT 5.003 angle encoding; select the matching object in the actual MDT application (.01/.02), whose physical interoperability remains to be verified.
 
 RGB relative payloads use the low nibble of each octet: bit 3 increases, low three bits select the step. Codes 0 and 8 stop; code 1 runs until stop/limit, codes 2–7 move by 1/2 through 1/64 of the range. Step codes do not change speed. RGBW mask bits 3/2/1/0 select R/G/B/W. Unselected fields and ramps continue. Nonzero reserved bits and wrong object sizes are rejected before takeover. The stack provides object-sized storage; it validates incoming telegram length before application dispatch.
 

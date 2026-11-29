@@ -183,7 +183,7 @@ Status*, sowie **Effektmanager Status** (welcher EM), **Aktive Cue**, **Effektma
 
 ## RGB-CCT und Effektfarben ab Dev 3.12 / Release 1.10
 
-Die neue Firmware benötigt die passende aktualisierte ETS-Applikation und einen vollständigen Applikationsdownload. Ab Dev 3.13 / Release 1.11 verwendet jedes Segment einen festen Block aus 65 Kommunikationsobjekten: 60 Steuer-/Statusobjekte und anschließend fünf unsichtbare, deaktivierte Reserveplätze. Segment 1 belegt 600–664 (Reserve 660–664), Segment 2 belegt 665–729 (Reserve 725–729), bis Segment 16 bei 1575–1639 (Reserve 1635–1639). Die zusätzlichen Farbobjekte stehen direkt hinter den bisherigen Objekten des jeweiligen Segments. Neue Objekte können die fünf Reserveplätze später nutzen, ohne nachfolgende Segmentblöcke zu verschieben. Dafür ist weiterhin eine passende Firmware und ETS-Applikation erforderlich. Die LightManager-Einzelobjekte beginnen bei 1640, die Kanalobjekte bei 1648. BI/BTN behalten ihre Nummern. Gegenüber Dev 3.12 verschieben sich die Objektnummern der Segmente 2–16 und des Lichtmanagers; der separate Farbblock 2400–2511 entfällt. Nach dem vollständigen Download müssen die betroffenen Gruppenadress-Verknüpfungen geprüft und gegebenenfalls neu zugeordnet werden.
+Ab Dev 3.15 / Release 1.13 benötigt die Firmware eine passende ETS-Applikation und einen vollständigen Applikationsdownload. Jedes Segment belegt 70 Kommunikationsobjekte: 62 funktionale, nach Funktion sortierte Objekte und acht unsichtbare, deaktivierte Reserveplätze. Segment 1 belegt 600–669 (Reserve 662–669), Segment 2 belegt 670–739 (Reserve 732–739), Segment 16 belegt 1650–1719 (Reserve 1712–1719). Befehle, relatives Dimmen und Status stehen funktionsweise zusammen. Der Bereich 1720–1999 bleibt frei. Die LightManager-Einzelobjekte beginnen bei 2000, die Kanalobjekte bei 2008. BI verwendet 2400–2401, BTN 2410–2457. Nach dem vollständigen Download müssen Gruppenadress-Verknüpfungen und BI/BTN-Eingangszuordnungen geprüft und gegebenenfalls neu zugeordnet werden. [Layout und vollständige Migrationstabelle](Segment-KO-Layout.md).
 
 ### Farbtemperatur
 
@@ -195,7 +195,7 @@ Das neue KO „Farbtemperatur dimmen“ verwendet DPT 3.007. Erhöhen bedeutet k
 
 ### Wechsel von CCT zu RGB
 
-„RGB-Telegramm löscht Weißkanäle“ ist eine Option je Segment. Standardmäßig erhält ein RGB-Telegramm die Weißkanäle. Mit aktivierter Option setzt es WW und CW auf null. Diese Option gilt für das kombinierte RGB-KO. HSV und einzelne Farbkanalobjekte behalten ihre bisherige Kanalsteuerung.
+„RGB/HSV löscht Weißkanäle“ ist eine Option je Segment. Standardmäßig erhalten RGB- und einzelne H/S/V-Telegramme die Weißkanäle. Mit aktivierter Option löschen angenommene absolute und relative RGB-/H/S/V-Befehle WW, CW und das Kelvin-Ziel. Bei Dimmen wird einmal am Start gelöscht; reine Stop-Telegramme löschen nichts. RGBW folgt seiner Weiß-Gültigkeitsmaske. Kombinierte Legacy-HSV-Objekte sind ab Dev 3.15 / Release 1.13 entfernt.
 
 Ein RGBW-Telegramm mit W = 0 setzt ebenfalls reines RGB. Ein gemeinsamer W-Wert größer null wird auf RGB-CCT ungefähr hälftig auf WW und CW verteilt.
 
@@ -217,3 +217,6 @@ Der Kelvin-Zielwert wird für die Wiederherstellung des direkten Zustands mitges
 ## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
 
 Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).
+
+
+Ab Dev 3.15 / Release 1.13 sind die Segment-KOs nach Funktion sortiert. Jedes Segment belegt 70 Plätze einschließlich acht deaktivierter Reserven. Lichtmanager und Eingangsblöcke wurden nach hinten verschoben. Nummernbereiche und Migration: [Segment-KO-Layout](Segment-KO-Layout.md).

@@ -478,7 +478,7 @@ reserved pins, wrong hardware and duplicate input pins. Active input claims prev
 strips and relays from driving the same GPIO, including Studio rebuilds. ETS flags
 both sides of a conflict; firmware gives an active input priority and refuses the
 conflicting output. Changing the pin mapping requires a restart. VirtualButton
-handles short/long presses and dimming: select BI KO 2000/2001 as its input and
+handles short/long presses and dimming: select BI KO 2400/2401 as its input and
 link its command/status KOs to the appropriate segment group addresses.
 
 Run `python3 scripts/audit_input_hardware.py` to generate `test/hardware-input-audit.csv`

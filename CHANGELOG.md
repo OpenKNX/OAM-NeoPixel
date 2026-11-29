@@ -1,5 +1,7 @@
 # Changes
 
+* Dev 3.15 / Release 1.13 (breaking): segment KOs are grouped by function with commands/relative controls/status together. Legacy combined HSV objects/handlers are removed. Each segment now has 70 slots (62 functional + eight disabled reserves). Segments occupy 600–1719; LightManager moves to 2000–2359, binary inputs to 2400–2401 and virtual buttons to 2410–2457. Use matching firmware and a full ETS download; check/relink group addresses. See [layout and migration](doc/Segment-KO-Layout.md).
+
 * Dev 3.14 / Release 1.12 (breaking): standard relative RGB/RGBW DPTs, independent channel ramps, validity masks, CCT percentage and individual HSV feedback, consistent white clearing and retained native CCT metadata. Legacy combined HSV objects are disabled. Per-segment dimming time defaults to 3 seconds. Matching firmware and a full ETS download are required; see [migration](doc/KNX-Color-Migration.md).
 
 * Dev 3.13 / Release 1.11: global power buttons in the NeoPixel and Studio status bands. Studio switches global power live without applying segment drafts; existing KNX lock semantics remain in force.

@@ -10,11 +10,11 @@
        Common.share.xml sets its default -->
   <op:config name="%BASE_InfoLedPart%" value="../../../src/NeoPixel.hw.infoled.gen.xml" />
   <!-- Product version text (page "Allgemein"), per variant; keep it in sync with ApplicationVersion below. -->
-  <op:config name="%NEO_ProductVersion%" value="1.12" />
+  <op:config name="%NEO_ProductVersion%" value="1.13" />
   <op:ETS
     OpenKnxId="0xAD"
     ApplicationNumber="0"
-    ApplicationVersion="1.12"
+    ApplicationVersion="1.13"
     ReplacesVersionsDownTo="0.1"
     ApplicationRevision="0"
     ProductName="OpenKNX NeoPixel"
@@ -60,8 +60,8 @@
     share="../lib/OFM-LightManager/src/LightManagerModule.share.xml"
     template="../lib/OFM-LightManager/src/LightManagerModule.templ.xml"
     NumChannels="16"
-    KoSingleOffset="1640"
-    KoOffset="1648">
+    KoSingleOffset="2000"
+    KoOffset="2008">
     <op:verify File="../lib/OFM-LightManager/library.json" ModuleVersion="%LMG_VerifyVersion%" />
   </op:define>
 
@@ -105,11 +105,11 @@
   <!-- Local physical inputs and VirtualButton. Appended to preserve existing memory offsets. -->
   <op:define prefix="BUTTONLINK" ModuleType="48" share="NeoPixel-InputTest.link.xml" isSubmoduleOf="BTN" noConfigTransfer="true" />
   <op:define prefix="BI" ModuleType="24" share="NeoPixel.BinaryInput.share.generated.xml"
-             template="NeoPixel.BinaryInput.templ.generated.xml" NumChannels="2" KoOffset="2000" configTransferName="Binäreingänge">
+             template="NeoPixel.BinaryInput.templ.generated.xml" NumChannels="2" KoOffset="2400" configTransferName="Binäreingänge">
     <op:verify File="../lib/OFM-BinaryInput/library.json" ModuleVersion="%BI_VerifyVersion%" />
   </op:define>
   <op:define prefix="BTN" ModuleType="50" share="../lib/OFM-VirtualButton/src/VirtualButton.share.xml"
-             template="../lib/OFM-VirtualButton/src/VirtualButton.templ.xml" NumChannels="4" KoOffset="2010" configTransferName="Virtuelle Taster">
+             template="../lib/OFM-VirtualButton/src/VirtualButton.templ.xml" NumChannels="4" KoOffset="2410" configTransferName="Virtuelle Taster">
     <op:verify File="../lib/OFM-VirtualButton/library.json" ModuleVersion="%BTN_VerifyVersion%" />
   </op:define>
 

@@ -10,11 +10,11 @@
        Common.share.xml sets its default -->
   <op:config name="%BASE_InfoLedPart%" value="../../../src/NeoPixel.hw.infoled.gen.xml" />
   <!-- Product version text (page "Allgemein"), per variant; keep it in sync with ApplicationVersion below. -->
-  <op:config name="%NEO_ProductVersion%" value="3.14" />
+  <op:config name="%NEO_ProductVersion%" value="3.15" />
   <op:ETS
     OpenKnxId="0xAD"
     ApplicationNumber="1"
-    ApplicationVersion="3.14"
+    ApplicationVersion="3.15"
     ReplacesVersionsDownTo="0.14"
     ApplicationRevision="0"
     ProductName="OpenKNX NeoPixel"
@@ -60,8 +60,8 @@
     share="../lib/OFM-LightManager/src/LightManagerModule.share.xml"
     template="../lib/OFM-LightManager/src/LightManagerModule.templ.xml"
     NumChannels="16"
-    KoSingleOffset="1640"
-    KoOffset="1648">
+    KoSingleOffset="2000"
+    KoOffset="2008">
     <op:verify File="../lib/OFM-LightManager/library.json" ModuleVersion="%LMG_VerifyVersion%" />
   </op:define>
 
@@ -84,7 +84,7 @@
     KoOffset="500">
   </op:define>
 
-  <!-- Segment KOs: 600..1639 (65 per segment: 60 used + 5 reserved); LightManager: 1640..1999. -->
+  <!-- Segment KOs: 600..1719 (70 per segment: 62 functional + 8 reserved); gap 1720..1999; LightManager: 2000..2359; BI/BTN: 2400..2457. -->
 
   <op:define prefix="NEOEM" ModuleType="42"
     share="NeoPixel.EM.share.xml"
@@ -110,11 +110,11 @@
   <!-- Local physical inputs and VirtualButton. Appended to preserve existing memory offsets. -->
   <op:define prefix="BUTTONLINK" ModuleType="48" share="NeoPixel-InputTest.link.xml" isSubmoduleOf="BTN" noConfigTransfer="true" />
   <op:define prefix="BI" ModuleType="24" share="NeoPixel.BinaryInput.share.generated.xml"
-             template="NeoPixel.BinaryInput.templ.generated.xml" NumChannels="2" KoOffset="2000" configTransferName="Binäreingänge">
+             template="NeoPixel.BinaryInput.templ.generated.xml" NumChannels="2" KoOffset="2400" configTransferName="Binäreingänge">
     <op:verify File="../lib/OFM-BinaryInput/library.json" ModuleVersion="%BI_VerifyVersion%" />
   </op:define>
   <op:define prefix="BTN" ModuleType="50" share="../lib/OFM-VirtualButton/src/VirtualButton.share.xml"
-             template="../lib/OFM-VirtualButton/src/VirtualButton.templ.xml" NumChannels="4" KoOffset="2010" configTransferName="Virtuelle Taster">
+             template="../lib/OFM-VirtualButton/src/VirtualButton.templ.xml" NumChannels="4" KoOffset="2410" configTransferName="Virtuelle Taster">
     <op:verify File="../lib/OFM-VirtualButton/library.json" ModuleVersion="%BTN_VerifyVersion%" />
   </op:define>
 

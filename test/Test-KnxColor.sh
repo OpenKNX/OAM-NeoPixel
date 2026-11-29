@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 task_dir=$(mktemp -d "${TMPDIR:-/tmp}/neopixel-knx-color.XXXXXX")
 trap 'rm -rf "$task_dir"' EXIT
 "${CXX:-c++}" -std=c++17 -fsanitize=address,undefined -Isrc test/test_knx_color_control.cpp -o "$task_dir/codecs"
+python3 test/test_ko_dispatch.py
 "$task_dir/codecs"
 case "$(uname -s)" in
   Darwin) task_strip=-Wl,-dead_strip ;;

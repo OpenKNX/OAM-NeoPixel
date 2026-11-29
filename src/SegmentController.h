@@ -126,13 +126,6 @@ class SegmentController
     void processValueKo(uint8_t channel, GroupObject& ko);
 
     /**
-     * @brief Process combined HSV KO (3-byte H/S/V)
-     * @param channel Segment index
-     * @param ko GroupObject reference
-     */
-    void processHsvKo(uint8_t channel, GroupObject& ko);
-
-    /**
      * @brief Helper: Apply color channel dimming (shared by R/G/B channels)
      * @param segment Target segment
      * @param colorChannel Which color channel (0=R, 1=G, 2=B)

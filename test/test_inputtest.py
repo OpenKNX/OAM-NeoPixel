@@ -67,8 +67,8 @@ class InputTestIntegration(unittest.TestCase):
         objects = self.app.findall(".//k:ComObjectTable/k:ComObject", NS)
         numbers = [int(o.get("Number")) for o in objects]
         self.assertEqual(len(numbers), len(set(numbers)))
-        self.assertEqual([n for n in numbers if 2000 <= n < 2010], [2000, 2001])
-        self.assertEqual(sorted(n for n in numbers if n >= 2010), list(range(2010, 2058)))
+        self.assertEqual([n for n in numbers if 2400 <= n < 2410], [2400, 2401])
+        self.assertEqual(sorted(n for n in numbers if n >= 2410), list(range(2410, 2458)))
 
     def test_gpio_and_virtual_channels_default_inactive(self):
         parameters = {p.get("Name"): p for p in self.app.findall(".//k:Static/k:Parameters//k:Parameter", NS)}

@@ -792,7 +792,7 @@ bool NeoPixelBusModule::deferKo(GroupObject& ko, uint16_t koNumber)
         (koIndex == NEO_KoBriRel || koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
          koIndex == NEO_KoWRel || koIndex == NEO_KoWWRel || koIndex == NEO_KoCWRel || koIndex == NEO_KoHRel ||
          koIndex == NEO_KoSRel || koIndex == NEO_KoVRel || koIndex == NEO_KoRGBRel ||
-         koIndex == NEO_KoRGBWRel || koIndex == NEO_KoHSVRel))
+         koIndex == NEO_KoRGBWRel))
         return false;
 
 #ifdef NEO_KoSyncChain
@@ -1036,8 +1036,6 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
         case kSegRgbw:
             sent = writeStatus(KoNEO_RGBWState, ((uint32_t)r << 24) | ((uint32_t)g << 16) | ((uint32_t)b << 8) | w, DPT_Colour_RGBW, mode);
             break;
-        case kSegHsv:
-            break; // retired proprietary object
         case kSegHcl:
             // 0 K = no HCL: the send-all reports it only as a change.
             sent = writeStatus(KoNEO_HCLState, _hclSegmentStatusKelvin[segmentIndex], Dpt(7, 600),
@@ -1457,9 +1455,11 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
         // residual one -> EM control KOs for all other segments would be silently dropped.
         if (emChannel >= 0) setChannelIndex(emChannel);
         int emKoIndex = (emChannel >= 0) ? NEO_KoCalcIndex(koNumber) : -1;
-        // The EM control KOs (NEO_KoEmStart..NEO_KoEmRunState) live in the segment block.
-        // Intercept ONLY those here; every other segment KO falls through to the dispatch below.
-        if (emKoIndex >= NEO_KoEmStart && emKoIndex <= NEO_KoEmRunState)
+        // Classify by symbol: effect text, EM and sync have distinct logical groups in ETS.
+        if (emKoIndex == NEO_KoEmStart || emKoIndex == NEO_KoEmStatus || emKoIndex == NEO_KoEmStop ||
+            emKoIndex == NEO_KoEmCueStatus || emKoIndex == NEO_KoEmCueSet || emKoIndex == NEO_KoEffectText ||
+            emKoIndex == NEO_KoEffectTextStatus || emKoIndex == NEO_KoEffectTextAppend || emKoIndex == NEO_KoSyncChain ||
+            emKoIndex == NEO_KoEmPause || emKoIndex == NEO_KoEmRunState)
         {
             // A locked segment ignores its EM CONTROL KOs — but NOT the internal Effektkette
             // SyncChain telegram (master->slave coordination): dropping sync for a locked slave
@@ -1700,7 +1700,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             koIndex != NEO_KoFxState &&
             koIndex != NEO_KoSceneState &&
             koIndex != NEO_KoRGBState &&
-            koIndex != NEO_KoHSVState &&
             koIndex != NEO_KoRGBWState &&
             koIndex != NEO_KoHCLState)
         {
@@ -1765,8 +1764,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
         uint8_t compoundMask = 0;
         const bool compoundRelative = koIndex == NEO_KoRGBRel || koIndex == NEO_KoRGBWRel;
         if ((compoundRelative && !KnxColorControl::relative(ko.valueRef(), ko.valueSize(), koIndex == NEO_KoRGBWRel, compoundMask, compoundStarts)) ||
-            (koIndex == NEO_KoRGBW && !KnxColorControl::absoluteWhite(ko.valueRef(), ko.valueSize())) ||
-            koIndex == NEO_KoHSVRel || koIndex == NEO_KoHSV)
+            (koIndex == NEO_KoRGBW && !KnxColorControl::absoluteWhite(ko.valueRef(), ko.valueSize())))
         {
             _channelIndex = oldChannelIndex;
             return;
@@ -1779,7 +1777,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 
         const bool segmentStatusKo = koIndex == NEO_KoSegmentPowerState || koIndex == NEO_KoSegmentBrightnessState ||
                                      koIndex == NEO_KoCCTState || koIndex == NEO_KoFxState || koIndex == NEO_KoSceneState ||
-                                     koIndex == NEO_KoRGBState || koIndex == NEO_KoHSVState || koIndex == NEO_KoRGBWState ||
+                                     koIndex == NEO_KoRGBState || koIndex == NEO_KoRGBWState ||
                                      koIndex == NEO_KoHCLState;
 
         // A DPT 3.007 stop telegram (step code 0, button released) carries no command: no takeover, no override.
@@ -1843,17 +1841,16 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 if (!hsv.hsvTracked || cr != color.r() || cg != color.g() || cb != color.b())
                     ColorHelper::rgbToHSV(color.r(), color.g(), color.b(), hsv.currentH, hsv.currentS, hsv.currentV);
                 _segments[channel].hsvTracked = koIndex == NEO_KoH || koIndex == NEO_KoS || koIndex == NEO_KoV ||
-                                                koIndex == NEO_KoHSV || koIndex == NEO_KoHRel || koIndex == NEO_KoSRel ||
-                                                koIndex == NEO_KoVRel || koIndex == NEO_KoHSVRel;
+                                                koIndex == NEO_KoHRel || koIndex == NEO_KoSRel ||
+                                                koIndex == NEO_KoVRel;
             }
         }
 
         const bool rgbOnly = koIndex == NEO_KoR || koIndex == NEO_KoG || koIndex == NEO_KoB ||
                              koIndex == NEO_KoRGB || koIndex == NEO_KoH || koIndex == NEO_KoS ||
-                             koIndex == NEO_KoV || koIndex == NEO_KoHSV || koIndex == NEO_KoRRel ||
+                             koIndex == NEO_KoV || koIndex == NEO_KoRRel ||
                              koIndex == NEO_KoGRel || koIndex == NEO_KoBRel || koIndex == NEO_KoHRel ||
-                             koIndex == NEO_KoSRel || koIndex == NEO_KoVRel || koIndex == NEO_KoRGBRel ||
-                             koIndex == NEO_KoHSVRel;
+                             koIndex == NEO_KoSRel || koIndex == NEO_KoVRel || koIndex == NEO_KoRGBRel;
         if (rgbOnly && !dpt3Stop && ParamNEO_NEORgbClearsWhite)
         {
             const auto color = targetSegment->getConfig();
@@ -2099,46 +2096,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 targetSegment->setPrimaryRGB(r, g, b);
                 captureDirectColor(channel);
                 logInfoP("Segment %d: Updated primary color (RGB)", channel);
-
-                break;
-            }
-
-            case NEO_KoHSV:
-            {
-                uint32_t hsv = ko.value(DPT_Colour_RGB); // Using same DPT for now
-                logInfoP("Segment %d HSV: 0x%08X", channel, hsv);
-
-                // Extract HSV components from the 32-bit value
-                // Assuming format: 0x00HHSSVV (H=hue, S=saturation, V=value)
-                uint8_t h = (hsv >> 16) & 0xFF; // Hue
-                uint8_t s = (hsv >> 8) & 0xFF;  // Saturation
-                uint8_t v = hsv & 0xFF;         // Value/Brightness
-
-                // Convert HSV to RGB
-                uint8_t r, g, b;
-                ColorHelper::hsvToRGB(h, s, v, r, g, b);
-
-                SegmentConfig& cfg = _segments[channel];
-
-
-                // Update saved values - preserve W if it was already set
-                cfg.savedR = r;
-                cfg.savedG = g;
-                cfg.savedB = b;
-                if (!cfg.savedValid)
-                {
-                    cfg.savedWW = 0;
-                }
-                cfg.savedValid = true;
-
-                // Always update primary color so running effects can use it immediately
-                targetSegment->setPrimaryRGB(r, g, b);
-                logInfoP("Segment %d: Updated primary color (HSV)", channel);
-
-                // Base of the single H/S/V objects and of H/S/V dimming (hsvTracked is set above)
-                cfg.currentH = h;
-                cfg.currentS = s;
-                cfg.currentV = v;
 
                 break;
             }
@@ -2543,9 +2500,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                     if (mask & (8u >> c)) _segmentController->startStopDimming(channel, channels[c], data[c]);
                 break;
             }
-            case NEO_KoHSVRel:
-                break; // retired proprietary byte-delta protocol; use HRel/SRel/VRel
-
             // Status-only KOs (prevent "Unhandled KO Index" warnings)
             case NEO_KoSegmentPowerState:
             case NEO_KoSegmentBrightnessState:
@@ -2553,7 +2507,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             case NEO_KoFxState:
             case NEO_KoSceneState:
             case NEO_KoRGBState:
-            case NEO_KoHSVState:
             case NEO_KoRGBWState:
             case NEO_KoHCLState:
                 // These are status/output-only KOs, ignore incoming writes
@@ -2571,7 +2524,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
         // (knx class callback) and must not trigger another sync.
         if (koIndex != NEO_KoSegmentPowerState && koIndex != NEO_KoSegmentBrightnessState &&
             koIndex != NEO_KoCCTState && koIndex != NEO_KoFxState && koIndex != NEO_KoSceneState &&
-            koIndex != NEO_KoRGBState && koIndex != NEO_KoHSVState && koIndex != NEO_KoRGBWState &&
+            koIndex != NEO_KoRGBState && koIndex != NEO_KoRGBWState &&
             koIndex != NEO_KoHCLState)
         {
             // saved* mirrors the live colour after every command (no-op while an EM runs)
@@ -6860,8 +6813,17 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
     const int channel = NEO_KoCalcChannel(number);
     if (channel < 0) return false;
     const int item = (number - NEO_KoBlockOffset) % NEO_KoBlockSize;
-    if (item < NEO_KoCCTRel) return false;
-    if (item > NEO_KoCCTPercent) return true; // reserved slots do not accept commands
+    if (item >= NEO_KoReserve1) return true; // disabled expansion slots never act as commands
+    switch (item)
+    {
+        case NEO_KoCCTRel: case NEO_KoCCTPercent: case NEO_KoCCTPercentState:
+        case NEO_KoHueState: case NEO_KoSaturationState: case NEO_KoValueState:
+        case NEO_KoSecondaryRGB: case NEO_KoSecondaryRGBState:
+        case NEO_KoSecondaryWW: case NEO_KoSecondaryWWState:
+        case NEO_KoSecondaryCW: case NEO_KoSecondaryCWState:
+            break;
+        default: return false;
+    }
     if (size_t(channel) >= _segments.size() || !_segments[channel].segment) return true;
     auto& cfg = _segments[channel];
     const uint8_t previous = _channelIndex;

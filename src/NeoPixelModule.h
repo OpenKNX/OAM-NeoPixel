@@ -661,7 +661,6 @@ class NeoPixelBusModule : public OpenKNX::Module
         kSegFx,
         kSegRgb,
         kSegRgbw,
-        kSegHsv,
         kSegHcl,
         kSegEffectText,
         kSegEmStatus,

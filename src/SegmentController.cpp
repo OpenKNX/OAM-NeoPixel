@@ -234,10 +234,6 @@ bool SegmentController::processSegmentKo(GroupObject& ko, uint16_t koNumber, uin
             processValueKo(channel, ko);
             return true;
 
-        case NEO_KoHSV:
-            processHsvKo(channel, ko);
-            return true;
-
         default:
             return false; // KO not handled by segment controller
     }
@@ -313,49 +309,6 @@ void SegmentController::processValueKo(uint8_t channel, GroupObject& ko)
 {
     uint8_t value = ko.value(DPT_Value_1_Ucount);
     processHsvChannelKo(channel, ko, value, 2, "Value");
-}
-
-void SegmentController::processHsvKo(uint8_t channel, GroupObject& ko)
-{
-    // Combined HSV KO - 3-byte value (H, S, V)
-    uint32_t hsvValue = ko.value(DPT_Colour_RGB); // Using RGB DPT for 3-byte HSV data
-    uint8_t h = (hsvValue >> 16) & 0xFF;
-    uint8_t s = (hsvValue >> 8) & 0xFF;
-    uint8_t v = hsvValue & 0xFF;
-
-    logInfoP("Segment %d: HSV = H:%d S:%d V:%d", channel, h, s, v);
-
-    auto& cfg = _module->_segments[channel];
-    Segment* targetSegment = cfg.segment;
-
-    // Update HSV state
-    cfg.currentH = h;
-    cfg.currentS = s;
-    cfg.currentV = v;
-
-    // Convert HSV to RGB
-    uint8_t r, g, b;
-    ColorHelper::hsvToRGB(h, s, v, r, g, b);
-
-    // Update pending and saved RGB
-    cfg.savedR = r;
-    cfg.savedG = g;
-    cfg.savedB = b;
-    cfg.savedValid = true;
-
-    // If Solid effect is running, update immediately
-    if (targetSegment->getEffect() == EffectPool::getSolid())
-    {
-        targetSegment->setPrimaryColor(r, g, b, cfg.savedWW);
-        logInfoP("Segment %d: Updated Solid effect with HSV->RGB (%d,%d,%d)", channel, r, g, b);
-    }
-    else
-    {
-        logInfoP("Segment %d: Stored pending HSV->RGB (%d,%d,%d)", channel, r, g, b);
-    }
-
-    // Send status feedback
-    sendColorStatusFeedback(channel);
 }
 
 void SegmentController::startStopDimming(uint8_t channel, uint8_t dimmingChannel, uint8_t rel)

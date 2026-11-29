@@ -1,0 +1,1574 @@
+Block,Symbolic name,Previous KO (Dev 3.14),New KO (Dev 3.15)
+Segment 1,NEO_1SegmentPower,600,600
+Segment 1,NEO_1SegmentPowerState,601,601
+Segment 1,NEO_1Lock,641,602
+Segment 1,NEO_1SegmentBrightness,602,603
+Segment 1,NEO_1BriRel,625,604
+Segment 1,NEO_1SegmentBrightnessState,603,605
+Segment 1,NEO_1RGB,619,606
+Segment 1,NEO_1RGBRel,636,607
+Segment 1,NEO_1RGBState,620,608
+Segment 1,NEO_1R,604,609
+Segment 1,NEO_1RRel,626,610
+Segment 1,NEO_1G,605,611
+Segment 1,NEO_1GRel,627,612
+Segment 1,NEO_1B,606,613
+Segment 1,NEO_1BRel,628,614
+Segment 1,NEO_1RGBW,623,615
+Segment 1,NEO_1RGBWRel,638,616
+Segment 1,NEO_1RGBWState,624,617
+Segment 1,NEO_1W,607,618
+Segment 1,NEO_1WRel,629,619
+Segment 1,NEO_1WW,610,620
+Segment 1,NEO_1WWRel,630,621
+Segment 1,NEO_1CW,611,622
+Segment 1,NEO_1CWRel,631,623
+Segment 1,NEO_1CCT,608,624
+Segment 1,NEO_1CCTRel,653,625
+Segment 1,NEO_1CCTState,609,626
+Segment 1,NEO_1CCTPercent,664,627
+Segment 1,NEO_1CCTPercentState,660,628
+Segment 1,NEO_1HCLState,639,629
+Segment 1,NEO_1H,612,630
+Segment 1,NEO_1HRel,632,631
+Segment 1,NEO_1HueState,661,632
+Segment 1,NEO_1S,613,633
+Segment 1,NEO_1SRel,633,634
+Segment 1,NEO_1SaturationState,662,635
+Segment 1,NEO_1V,614,636
+Segment 1,NEO_1VRel,634,637
+Segment 1,NEO_1ValueState,663,638
+Segment 1,NEO_1SecondaryRGB,654,639
+Segment 1,NEO_1SecondaryRGBState,655,640
+Segment 1,NEO_1SecondaryWW,656,641
+Segment 1,NEO_1SecondaryWWState,657,642
+Segment 1,NEO_1SecondaryCW,658,643
+Segment 1,NEO_1SecondaryCWState,659,644
+Segment 1,NEO_1Scene,617,645
+Segment 1,NEO_1SceneState,618,646
+Segment 1,NEO_1Fx,615,647
+Segment 1,NEO_1FxRel,635,648
+Segment 1,NEO_1FxState,616,649
+Segment 1,NEO_1EffectText,647,650
+Segment 1,NEO_1EffectTextAppend,649,651
+Segment 1,NEO_1EffectTextStatus,648,652
+Segment 1,NEO_1EmStart,642,653
+Segment 1,NEO_1EmStatus,643,654
+Segment 1,NEO_1EmStop,644,655
+Segment 1,NEO_1EmPause,651,656
+Segment 1,NEO_1EmRunState,652,657
+Segment 1,NEO_1EmCueSet,646,658
+Segment 1,NEO_1CueRel,640,659
+Segment 1,NEO_1EmCueStatus,645,660
+Segment 1,NEO_1SyncChain,650,661
+Segment 1,NEO_1Reserve1,,662
+Segment 1,NEO_1Reserve2,,663
+Segment 1,NEO_1Reserve3,,664
+Segment 1,NEO_1Reserve4,,665
+Segment 1,NEO_1Reserve5,,666
+Segment 1,NEO_1Reserve6,,667
+Segment 1,NEO_1Reserve7,,668
+Segment 1,NEO_1Reserve8,,669
+Segment 2,NEO_2SegmentPower,665,670
+Segment 2,NEO_2SegmentPowerState,666,671
+Segment 2,NEO_2Lock,706,672
+Segment 2,NEO_2SegmentBrightness,667,673
+Segment 2,NEO_2BriRel,690,674
+Segment 2,NEO_2SegmentBrightnessState,668,675
+Segment 2,NEO_2RGB,684,676
+Segment 2,NEO_2RGBRel,701,677
+Segment 2,NEO_2RGBState,685,678
+Segment 2,NEO_2R,669,679
+Segment 2,NEO_2RRel,691,680
+Segment 2,NEO_2G,670,681
+Segment 2,NEO_2GRel,692,682
+Segment 2,NEO_2B,671,683
+Segment 2,NEO_2BRel,693,684
+Segment 2,NEO_2RGBW,688,685
+Segment 2,NEO_2RGBWRel,703,686
+Segment 2,NEO_2RGBWState,689,687
+Segment 2,NEO_2W,672,688
+Segment 2,NEO_2WRel,694,689
+Segment 2,NEO_2WW,675,690
+Segment 2,NEO_2WWRel,695,691
+Segment 2,NEO_2CW,676,692
+Segment 2,NEO_2CWRel,696,693
+Segment 2,NEO_2CCT,673,694
+Segment 2,NEO_2CCTRel,718,695
+Segment 2,NEO_2CCTState,674,696
+Segment 2,NEO_2CCTPercent,729,697
+Segment 2,NEO_2CCTPercentState,725,698
+Segment 2,NEO_2HCLState,704,699
+Segment 2,NEO_2H,677,700
+Segment 2,NEO_2HRel,697,701
+Segment 2,NEO_2HueState,726,702
+Segment 2,NEO_2S,678,703
+Segment 2,NEO_2SRel,698,704
+Segment 2,NEO_2SaturationState,727,705
+Segment 2,NEO_2V,679,706
+Segment 2,NEO_2VRel,699,707
+Segment 2,NEO_2ValueState,728,708
+Segment 2,NEO_2SecondaryRGB,719,709
+Segment 2,NEO_2SecondaryRGBState,720,710
+Segment 2,NEO_2SecondaryWW,721,711
+Segment 2,NEO_2SecondaryWWState,722,712
+Segment 2,NEO_2SecondaryCW,723,713
+Segment 2,NEO_2SecondaryCWState,724,714
+Segment 2,NEO_2Scene,682,715
+Segment 2,NEO_2SceneState,683,716
+Segment 2,NEO_2Fx,680,717
+Segment 2,NEO_2FxRel,700,718
+Segment 2,NEO_2FxState,681,719
+Segment 2,NEO_2EffectText,712,720
+Segment 2,NEO_2EffectTextAppend,714,721
+Segment 2,NEO_2EffectTextStatus,713,722
+Segment 2,NEO_2EmStart,707,723
+Segment 2,NEO_2EmStatus,708,724
+Segment 2,NEO_2EmStop,709,725
+Segment 2,NEO_2EmPause,716,726
+Segment 2,NEO_2EmRunState,717,727
+Segment 2,NEO_2EmCueSet,711,728
+Segment 2,NEO_2CueRel,705,729
+Segment 2,NEO_2EmCueStatus,710,730
+Segment 2,NEO_2SyncChain,715,731
+Segment 2,NEO_2Reserve1,,732
+Segment 2,NEO_2Reserve2,,733
+Segment 2,NEO_2Reserve3,,734
+Segment 2,NEO_2Reserve4,,735
+Segment 2,NEO_2Reserve5,,736
+Segment 2,NEO_2Reserve6,,737
+Segment 2,NEO_2Reserve7,,738
+Segment 2,NEO_2Reserve8,,739
+Segment 3,NEO_3SegmentPower,730,740
+Segment 3,NEO_3SegmentPowerState,731,741
+Segment 3,NEO_3Lock,771,742
+Segment 3,NEO_3SegmentBrightness,732,743
+Segment 3,NEO_3BriRel,755,744
+Segment 3,NEO_3SegmentBrightnessState,733,745
+Segment 3,NEO_3RGB,749,746
+Segment 3,NEO_3RGBRel,766,747
+Segment 3,NEO_3RGBState,750,748
+Segment 3,NEO_3R,734,749
+Segment 3,NEO_3RRel,756,750
+Segment 3,NEO_3G,735,751
+Segment 3,NEO_3GRel,757,752
+Segment 3,NEO_3B,736,753
+Segment 3,NEO_3BRel,758,754
+Segment 3,NEO_3RGBW,753,755
+Segment 3,NEO_3RGBWRel,768,756
+Segment 3,NEO_3RGBWState,754,757
+Segment 3,NEO_3W,737,758
+Segment 3,NEO_3WRel,759,759
+Segment 3,NEO_3WW,740,760
+Segment 3,NEO_3WWRel,760,761
+Segment 3,NEO_3CW,741,762
+Segment 3,NEO_3CWRel,761,763
+Segment 3,NEO_3CCT,738,764
+Segment 3,NEO_3CCTRel,783,765
+Segment 3,NEO_3CCTState,739,766
+Segment 3,NEO_3CCTPercent,794,767
+Segment 3,NEO_3CCTPercentState,790,768
+Segment 3,NEO_3HCLState,769,769
+Segment 3,NEO_3H,742,770
+Segment 3,NEO_3HRel,762,771
+Segment 3,NEO_3HueState,791,772
+Segment 3,NEO_3S,743,773
+Segment 3,NEO_3SRel,763,774
+Segment 3,NEO_3SaturationState,792,775
+Segment 3,NEO_3V,744,776
+Segment 3,NEO_3VRel,764,777
+Segment 3,NEO_3ValueState,793,778
+Segment 3,NEO_3SecondaryRGB,784,779
+Segment 3,NEO_3SecondaryRGBState,785,780
+Segment 3,NEO_3SecondaryWW,786,781
+Segment 3,NEO_3SecondaryWWState,787,782
+Segment 3,NEO_3SecondaryCW,788,783
+Segment 3,NEO_3SecondaryCWState,789,784
+Segment 3,NEO_3Scene,747,785
+Segment 3,NEO_3SceneState,748,786
+Segment 3,NEO_3Fx,745,787
+Segment 3,NEO_3FxRel,765,788
+Segment 3,NEO_3FxState,746,789
+Segment 3,NEO_3EffectText,777,790
+Segment 3,NEO_3EffectTextAppend,779,791
+Segment 3,NEO_3EffectTextStatus,778,792
+Segment 3,NEO_3EmStart,772,793
+Segment 3,NEO_3EmStatus,773,794
+Segment 3,NEO_3EmStop,774,795
+Segment 3,NEO_3EmPause,781,796
+Segment 3,NEO_3EmRunState,782,797
+Segment 3,NEO_3EmCueSet,776,798
+Segment 3,NEO_3CueRel,770,799
+Segment 3,NEO_3EmCueStatus,775,800
+Segment 3,NEO_3SyncChain,780,801
+Segment 3,NEO_3Reserve1,,802
+Segment 3,NEO_3Reserve2,,803
+Segment 3,NEO_3Reserve3,,804
+Segment 3,NEO_3Reserve4,,805
+Segment 3,NEO_3Reserve5,,806
+Segment 3,NEO_3Reserve6,,807
+Segment 3,NEO_3Reserve7,,808
+Segment 3,NEO_3Reserve8,,809
+Segment 4,NEO_4SegmentPower,795,810
+Segment 4,NEO_4SegmentPowerState,796,811
+Segment 4,NEO_4Lock,836,812
+Segment 4,NEO_4SegmentBrightness,797,813
+Segment 4,NEO_4BriRel,820,814
+Segment 4,NEO_4SegmentBrightnessState,798,815
+Segment 4,NEO_4RGB,814,816
+Segment 4,NEO_4RGBRel,831,817
+Segment 4,NEO_4RGBState,815,818
+Segment 4,NEO_4R,799,819
+Segment 4,NEO_4RRel,821,820
+Segment 4,NEO_4G,800,821
+Segment 4,NEO_4GRel,822,822
+Segment 4,NEO_4B,801,823
+Segment 4,NEO_4BRel,823,824
+Segment 4,NEO_4RGBW,818,825
+Segment 4,NEO_4RGBWRel,833,826
+Segment 4,NEO_4RGBWState,819,827
+Segment 4,NEO_4W,802,828
+Segment 4,NEO_4WRel,824,829
+Segment 4,NEO_4WW,805,830
+Segment 4,NEO_4WWRel,825,831
+Segment 4,NEO_4CW,806,832
+Segment 4,NEO_4CWRel,826,833
+Segment 4,NEO_4CCT,803,834
+Segment 4,NEO_4CCTRel,848,835
+Segment 4,NEO_4CCTState,804,836
+Segment 4,NEO_4CCTPercent,859,837
+Segment 4,NEO_4CCTPercentState,855,838
+Segment 4,NEO_4HCLState,834,839
+Segment 4,NEO_4H,807,840
+Segment 4,NEO_4HRel,827,841
+Segment 4,NEO_4HueState,856,842
+Segment 4,NEO_4S,808,843
+Segment 4,NEO_4SRel,828,844
+Segment 4,NEO_4SaturationState,857,845
+Segment 4,NEO_4V,809,846
+Segment 4,NEO_4VRel,829,847
+Segment 4,NEO_4ValueState,858,848
+Segment 4,NEO_4SecondaryRGB,849,849
+Segment 4,NEO_4SecondaryRGBState,850,850
+Segment 4,NEO_4SecondaryWW,851,851
+Segment 4,NEO_4SecondaryWWState,852,852
+Segment 4,NEO_4SecondaryCW,853,853
+Segment 4,NEO_4SecondaryCWState,854,854
+Segment 4,NEO_4Scene,812,855
+Segment 4,NEO_4SceneState,813,856
+Segment 4,NEO_4Fx,810,857
+Segment 4,NEO_4FxRel,830,858
+Segment 4,NEO_4FxState,811,859
+Segment 4,NEO_4EffectText,842,860
+Segment 4,NEO_4EffectTextAppend,844,861
+Segment 4,NEO_4EffectTextStatus,843,862
+Segment 4,NEO_4EmStart,837,863
+Segment 4,NEO_4EmStatus,838,864
+Segment 4,NEO_4EmStop,839,865
+Segment 4,NEO_4EmPause,846,866
+Segment 4,NEO_4EmRunState,847,867
+Segment 4,NEO_4EmCueSet,841,868
+Segment 4,NEO_4CueRel,835,869
+Segment 4,NEO_4EmCueStatus,840,870
+Segment 4,NEO_4SyncChain,845,871
+Segment 4,NEO_4Reserve1,,872
+Segment 4,NEO_4Reserve2,,873
+Segment 4,NEO_4Reserve3,,874
+Segment 4,NEO_4Reserve4,,875
+Segment 4,NEO_4Reserve5,,876
+Segment 4,NEO_4Reserve6,,877
+Segment 4,NEO_4Reserve7,,878
+Segment 4,NEO_4Reserve8,,879
+Segment 5,NEO_5SegmentPower,860,880
+Segment 5,NEO_5SegmentPowerState,861,881
+Segment 5,NEO_5Lock,901,882
+Segment 5,NEO_5SegmentBrightness,862,883
+Segment 5,NEO_5BriRel,885,884
+Segment 5,NEO_5SegmentBrightnessState,863,885
+Segment 5,NEO_5RGB,879,886
+Segment 5,NEO_5RGBRel,896,887
+Segment 5,NEO_5RGBState,880,888
+Segment 5,NEO_5R,864,889
+Segment 5,NEO_5RRel,886,890
+Segment 5,NEO_5G,865,891
+Segment 5,NEO_5GRel,887,892
+Segment 5,NEO_5B,866,893
+Segment 5,NEO_5BRel,888,894
+Segment 5,NEO_5RGBW,883,895
+Segment 5,NEO_5RGBWRel,898,896
+Segment 5,NEO_5RGBWState,884,897
+Segment 5,NEO_5W,867,898
+Segment 5,NEO_5WRel,889,899
+Segment 5,NEO_5WW,870,900
+Segment 5,NEO_5WWRel,890,901
+Segment 5,NEO_5CW,871,902
+Segment 5,NEO_5CWRel,891,903
+Segment 5,NEO_5CCT,868,904
+Segment 5,NEO_5CCTRel,913,905
+Segment 5,NEO_5CCTState,869,906
+Segment 5,NEO_5CCTPercent,924,907
+Segment 5,NEO_5CCTPercentState,920,908
+Segment 5,NEO_5HCLState,899,909
+Segment 5,NEO_5H,872,910
+Segment 5,NEO_5HRel,892,911
+Segment 5,NEO_5HueState,921,912
+Segment 5,NEO_5S,873,913
+Segment 5,NEO_5SRel,893,914
+Segment 5,NEO_5SaturationState,922,915
+Segment 5,NEO_5V,874,916
+Segment 5,NEO_5VRel,894,917
+Segment 5,NEO_5ValueState,923,918
+Segment 5,NEO_5SecondaryRGB,914,919
+Segment 5,NEO_5SecondaryRGBState,915,920
+Segment 5,NEO_5SecondaryWW,916,921
+Segment 5,NEO_5SecondaryWWState,917,922
+Segment 5,NEO_5SecondaryCW,918,923
+Segment 5,NEO_5SecondaryCWState,919,924
+Segment 5,NEO_5Scene,877,925
+Segment 5,NEO_5SceneState,878,926
+Segment 5,NEO_5Fx,875,927
+Segment 5,NEO_5FxRel,895,928
+Segment 5,NEO_5FxState,876,929
+Segment 5,NEO_5EffectText,907,930
+Segment 5,NEO_5EffectTextAppend,909,931
+Segment 5,NEO_5EffectTextStatus,908,932
+Segment 5,NEO_5EmStart,902,933
+Segment 5,NEO_5EmStatus,903,934
+Segment 5,NEO_5EmStop,904,935
+Segment 5,NEO_5EmPause,911,936
+Segment 5,NEO_5EmRunState,912,937
+Segment 5,NEO_5EmCueSet,906,938
+Segment 5,NEO_5CueRel,900,939
+Segment 5,NEO_5EmCueStatus,905,940
+Segment 5,NEO_5SyncChain,910,941
+Segment 5,NEO_5Reserve1,,942
+Segment 5,NEO_5Reserve2,,943
+Segment 5,NEO_5Reserve3,,944
+Segment 5,NEO_5Reserve4,,945
+Segment 5,NEO_5Reserve5,,946
+Segment 5,NEO_5Reserve6,,947
+Segment 5,NEO_5Reserve7,,948
+Segment 5,NEO_5Reserve8,,949
+Segment 6,NEO_6SegmentPower,925,950
+Segment 6,NEO_6SegmentPowerState,926,951
+Segment 6,NEO_6Lock,966,952
+Segment 6,NEO_6SegmentBrightness,927,953
+Segment 6,NEO_6BriRel,950,954
+Segment 6,NEO_6SegmentBrightnessState,928,955
+Segment 6,NEO_6RGB,944,956
+Segment 6,NEO_6RGBRel,961,957
+Segment 6,NEO_6RGBState,945,958
+Segment 6,NEO_6R,929,959
+Segment 6,NEO_6RRel,951,960
+Segment 6,NEO_6G,930,961
+Segment 6,NEO_6GRel,952,962
+Segment 6,NEO_6B,931,963
+Segment 6,NEO_6BRel,953,964
+Segment 6,NEO_6RGBW,948,965
+Segment 6,NEO_6RGBWRel,963,966
+Segment 6,NEO_6RGBWState,949,967
+Segment 6,NEO_6W,932,968
+Segment 6,NEO_6WRel,954,969
+Segment 6,NEO_6WW,935,970
+Segment 6,NEO_6WWRel,955,971
+Segment 6,NEO_6CW,936,972
+Segment 6,NEO_6CWRel,956,973
+Segment 6,NEO_6CCT,933,974
+Segment 6,NEO_6CCTRel,978,975
+Segment 6,NEO_6CCTState,934,976
+Segment 6,NEO_6CCTPercent,989,977
+Segment 6,NEO_6CCTPercentState,985,978
+Segment 6,NEO_6HCLState,964,979
+Segment 6,NEO_6H,937,980
+Segment 6,NEO_6HRel,957,981
+Segment 6,NEO_6HueState,986,982
+Segment 6,NEO_6S,938,983
+Segment 6,NEO_6SRel,958,984
+Segment 6,NEO_6SaturationState,987,985
+Segment 6,NEO_6V,939,986
+Segment 6,NEO_6VRel,959,987
+Segment 6,NEO_6ValueState,988,988
+Segment 6,NEO_6SecondaryRGB,979,989
+Segment 6,NEO_6SecondaryRGBState,980,990
+Segment 6,NEO_6SecondaryWW,981,991
+Segment 6,NEO_6SecondaryWWState,982,992
+Segment 6,NEO_6SecondaryCW,983,993
+Segment 6,NEO_6SecondaryCWState,984,994
+Segment 6,NEO_6Scene,942,995
+Segment 6,NEO_6SceneState,943,996
+Segment 6,NEO_6Fx,940,997
+Segment 6,NEO_6FxRel,960,998
+Segment 6,NEO_6FxState,941,999
+Segment 6,NEO_6EffectText,972,1000
+Segment 6,NEO_6EffectTextAppend,974,1001
+Segment 6,NEO_6EffectTextStatus,973,1002
+Segment 6,NEO_6EmStart,967,1003
+Segment 6,NEO_6EmStatus,968,1004
+Segment 6,NEO_6EmStop,969,1005
+Segment 6,NEO_6EmPause,976,1006
+Segment 6,NEO_6EmRunState,977,1007
+Segment 6,NEO_6EmCueSet,971,1008
+Segment 6,NEO_6CueRel,965,1009
+Segment 6,NEO_6EmCueStatus,970,1010
+Segment 6,NEO_6SyncChain,975,1011
+Segment 6,NEO_6Reserve1,,1012
+Segment 6,NEO_6Reserve2,,1013
+Segment 6,NEO_6Reserve3,,1014
+Segment 6,NEO_6Reserve4,,1015
+Segment 6,NEO_6Reserve5,,1016
+Segment 6,NEO_6Reserve6,,1017
+Segment 6,NEO_6Reserve7,,1018
+Segment 6,NEO_6Reserve8,,1019
+Segment 7,NEO_7SegmentPower,990,1020
+Segment 7,NEO_7SegmentPowerState,991,1021
+Segment 7,NEO_7Lock,1031,1022
+Segment 7,NEO_7SegmentBrightness,992,1023
+Segment 7,NEO_7BriRel,1015,1024
+Segment 7,NEO_7SegmentBrightnessState,993,1025
+Segment 7,NEO_7RGB,1009,1026
+Segment 7,NEO_7RGBRel,1026,1027
+Segment 7,NEO_7RGBState,1010,1028
+Segment 7,NEO_7R,994,1029
+Segment 7,NEO_7RRel,1016,1030
+Segment 7,NEO_7G,995,1031
+Segment 7,NEO_7GRel,1017,1032
+Segment 7,NEO_7B,996,1033
+Segment 7,NEO_7BRel,1018,1034
+Segment 7,NEO_7RGBW,1013,1035
+Segment 7,NEO_7RGBWRel,1028,1036
+Segment 7,NEO_7RGBWState,1014,1037
+Segment 7,NEO_7W,997,1038
+Segment 7,NEO_7WRel,1019,1039
+Segment 7,NEO_7WW,1000,1040
+Segment 7,NEO_7WWRel,1020,1041
+Segment 7,NEO_7CW,1001,1042
+Segment 7,NEO_7CWRel,1021,1043
+Segment 7,NEO_7CCT,998,1044
+Segment 7,NEO_7CCTRel,1043,1045
+Segment 7,NEO_7CCTState,999,1046
+Segment 7,NEO_7CCTPercent,1054,1047
+Segment 7,NEO_7CCTPercentState,1050,1048
+Segment 7,NEO_7HCLState,1029,1049
+Segment 7,NEO_7H,1002,1050
+Segment 7,NEO_7HRel,1022,1051
+Segment 7,NEO_7HueState,1051,1052
+Segment 7,NEO_7S,1003,1053
+Segment 7,NEO_7SRel,1023,1054
+Segment 7,NEO_7SaturationState,1052,1055
+Segment 7,NEO_7V,1004,1056
+Segment 7,NEO_7VRel,1024,1057
+Segment 7,NEO_7ValueState,1053,1058
+Segment 7,NEO_7SecondaryRGB,1044,1059
+Segment 7,NEO_7SecondaryRGBState,1045,1060
+Segment 7,NEO_7SecondaryWW,1046,1061
+Segment 7,NEO_7SecondaryWWState,1047,1062
+Segment 7,NEO_7SecondaryCW,1048,1063
+Segment 7,NEO_7SecondaryCWState,1049,1064
+Segment 7,NEO_7Scene,1007,1065
+Segment 7,NEO_7SceneState,1008,1066
+Segment 7,NEO_7Fx,1005,1067
+Segment 7,NEO_7FxRel,1025,1068
+Segment 7,NEO_7FxState,1006,1069
+Segment 7,NEO_7EffectText,1037,1070
+Segment 7,NEO_7EffectTextAppend,1039,1071
+Segment 7,NEO_7EffectTextStatus,1038,1072
+Segment 7,NEO_7EmStart,1032,1073
+Segment 7,NEO_7EmStatus,1033,1074
+Segment 7,NEO_7EmStop,1034,1075
+Segment 7,NEO_7EmPause,1041,1076
+Segment 7,NEO_7EmRunState,1042,1077
+Segment 7,NEO_7EmCueSet,1036,1078
+Segment 7,NEO_7CueRel,1030,1079
+Segment 7,NEO_7EmCueStatus,1035,1080
+Segment 7,NEO_7SyncChain,1040,1081
+Segment 7,NEO_7Reserve1,,1082
+Segment 7,NEO_7Reserve2,,1083
+Segment 7,NEO_7Reserve3,,1084
+Segment 7,NEO_7Reserve4,,1085
+Segment 7,NEO_7Reserve5,,1086
+Segment 7,NEO_7Reserve6,,1087
+Segment 7,NEO_7Reserve7,,1088
+Segment 7,NEO_7Reserve8,,1089
+Segment 8,NEO_8SegmentPower,1055,1090
+Segment 8,NEO_8SegmentPowerState,1056,1091
+Segment 8,NEO_8Lock,1096,1092
+Segment 8,NEO_8SegmentBrightness,1057,1093
+Segment 8,NEO_8BriRel,1080,1094
+Segment 8,NEO_8SegmentBrightnessState,1058,1095
+Segment 8,NEO_8RGB,1074,1096
+Segment 8,NEO_8RGBRel,1091,1097
+Segment 8,NEO_8RGBState,1075,1098
+Segment 8,NEO_8R,1059,1099
+Segment 8,NEO_8RRel,1081,1100
+Segment 8,NEO_8G,1060,1101
+Segment 8,NEO_8GRel,1082,1102
+Segment 8,NEO_8B,1061,1103
+Segment 8,NEO_8BRel,1083,1104
+Segment 8,NEO_8RGBW,1078,1105
+Segment 8,NEO_8RGBWRel,1093,1106
+Segment 8,NEO_8RGBWState,1079,1107
+Segment 8,NEO_8W,1062,1108
+Segment 8,NEO_8WRel,1084,1109
+Segment 8,NEO_8WW,1065,1110
+Segment 8,NEO_8WWRel,1085,1111
+Segment 8,NEO_8CW,1066,1112
+Segment 8,NEO_8CWRel,1086,1113
+Segment 8,NEO_8CCT,1063,1114
+Segment 8,NEO_8CCTRel,1108,1115
+Segment 8,NEO_8CCTState,1064,1116
+Segment 8,NEO_8CCTPercent,1119,1117
+Segment 8,NEO_8CCTPercentState,1115,1118
+Segment 8,NEO_8HCLState,1094,1119
+Segment 8,NEO_8H,1067,1120
+Segment 8,NEO_8HRel,1087,1121
+Segment 8,NEO_8HueState,1116,1122
+Segment 8,NEO_8S,1068,1123
+Segment 8,NEO_8SRel,1088,1124
+Segment 8,NEO_8SaturationState,1117,1125
+Segment 8,NEO_8V,1069,1126
+Segment 8,NEO_8VRel,1089,1127
+Segment 8,NEO_8ValueState,1118,1128
+Segment 8,NEO_8SecondaryRGB,1109,1129
+Segment 8,NEO_8SecondaryRGBState,1110,1130
+Segment 8,NEO_8SecondaryWW,1111,1131
+Segment 8,NEO_8SecondaryWWState,1112,1132
+Segment 8,NEO_8SecondaryCW,1113,1133
+Segment 8,NEO_8SecondaryCWState,1114,1134
+Segment 8,NEO_8Scene,1072,1135
+Segment 8,NEO_8SceneState,1073,1136
+Segment 8,NEO_8Fx,1070,1137
+Segment 8,NEO_8FxRel,1090,1138
+Segment 8,NEO_8FxState,1071,1139
+Segment 8,NEO_8EffectText,1102,1140
+Segment 8,NEO_8EffectTextAppend,1104,1141
+Segment 8,NEO_8EffectTextStatus,1103,1142
+Segment 8,NEO_8EmStart,1097,1143
+Segment 8,NEO_8EmStatus,1098,1144
+Segment 8,NEO_8EmStop,1099,1145
+Segment 8,NEO_8EmPause,1106,1146
+Segment 8,NEO_8EmRunState,1107,1147
+Segment 8,NEO_8EmCueSet,1101,1148
+Segment 8,NEO_8CueRel,1095,1149
+Segment 8,NEO_8EmCueStatus,1100,1150
+Segment 8,NEO_8SyncChain,1105,1151
+Segment 8,NEO_8Reserve1,,1152
+Segment 8,NEO_8Reserve2,,1153
+Segment 8,NEO_8Reserve3,,1154
+Segment 8,NEO_8Reserve4,,1155
+Segment 8,NEO_8Reserve5,,1156
+Segment 8,NEO_8Reserve6,,1157
+Segment 8,NEO_8Reserve7,,1158
+Segment 8,NEO_8Reserve8,,1159
+Segment 9,NEO_9SegmentPower,1120,1160
+Segment 9,NEO_9SegmentPowerState,1121,1161
+Segment 9,NEO_9Lock,1161,1162
+Segment 9,NEO_9SegmentBrightness,1122,1163
+Segment 9,NEO_9BriRel,1145,1164
+Segment 9,NEO_9SegmentBrightnessState,1123,1165
+Segment 9,NEO_9RGB,1139,1166
+Segment 9,NEO_9RGBRel,1156,1167
+Segment 9,NEO_9RGBState,1140,1168
+Segment 9,NEO_9R,1124,1169
+Segment 9,NEO_9RRel,1146,1170
+Segment 9,NEO_9G,1125,1171
+Segment 9,NEO_9GRel,1147,1172
+Segment 9,NEO_9B,1126,1173
+Segment 9,NEO_9BRel,1148,1174
+Segment 9,NEO_9RGBW,1143,1175
+Segment 9,NEO_9RGBWRel,1158,1176
+Segment 9,NEO_9RGBWState,1144,1177
+Segment 9,NEO_9W,1127,1178
+Segment 9,NEO_9WRel,1149,1179
+Segment 9,NEO_9WW,1130,1180
+Segment 9,NEO_9WWRel,1150,1181
+Segment 9,NEO_9CW,1131,1182
+Segment 9,NEO_9CWRel,1151,1183
+Segment 9,NEO_9CCT,1128,1184
+Segment 9,NEO_9CCTRel,1173,1185
+Segment 9,NEO_9CCTState,1129,1186
+Segment 9,NEO_9CCTPercent,1184,1187
+Segment 9,NEO_9CCTPercentState,1180,1188
+Segment 9,NEO_9HCLState,1159,1189
+Segment 9,NEO_9H,1132,1190
+Segment 9,NEO_9HRel,1152,1191
+Segment 9,NEO_9HueState,1181,1192
+Segment 9,NEO_9S,1133,1193
+Segment 9,NEO_9SRel,1153,1194
+Segment 9,NEO_9SaturationState,1182,1195
+Segment 9,NEO_9V,1134,1196
+Segment 9,NEO_9VRel,1154,1197
+Segment 9,NEO_9ValueState,1183,1198
+Segment 9,NEO_9SecondaryRGB,1174,1199
+Segment 9,NEO_9SecondaryRGBState,1175,1200
+Segment 9,NEO_9SecondaryWW,1176,1201
+Segment 9,NEO_9SecondaryWWState,1177,1202
+Segment 9,NEO_9SecondaryCW,1178,1203
+Segment 9,NEO_9SecondaryCWState,1179,1204
+Segment 9,NEO_9Scene,1137,1205
+Segment 9,NEO_9SceneState,1138,1206
+Segment 9,NEO_9Fx,1135,1207
+Segment 9,NEO_9FxRel,1155,1208
+Segment 9,NEO_9FxState,1136,1209
+Segment 9,NEO_9EffectText,1167,1210
+Segment 9,NEO_9EffectTextAppend,1169,1211
+Segment 9,NEO_9EffectTextStatus,1168,1212
+Segment 9,NEO_9EmStart,1162,1213
+Segment 9,NEO_9EmStatus,1163,1214
+Segment 9,NEO_9EmStop,1164,1215
+Segment 9,NEO_9EmPause,1171,1216
+Segment 9,NEO_9EmRunState,1172,1217
+Segment 9,NEO_9EmCueSet,1166,1218
+Segment 9,NEO_9CueRel,1160,1219
+Segment 9,NEO_9EmCueStatus,1165,1220
+Segment 9,NEO_9SyncChain,1170,1221
+Segment 9,NEO_9Reserve1,,1222
+Segment 9,NEO_9Reserve2,,1223
+Segment 9,NEO_9Reserve3,,1224
+Segment 9,NEO_9Reserve4,,1225
+Segment 9,NEO_9Reserve5,,1226
+Segment 9,NEO_9Reserve6,,1227
+Segment 9,NEO_9Reserve7,,1228
+Segment 9,NEO_9Reserve8,,1229
+Segment 10,NEO_10SegmentPower,1185,1230
+Segment 10,NEO_10SegmentPowerState,1186,1231
+Segment 10,NEO_10Lock,1226,1232
+Segment 10,NEO_10SegmentBrightness,1187,1233
+Segment 10,NEO_10BriRel,1210,1234
+Segment 10,NEO_10SegmentBrightnessState,1188,1235
+Segment 10,NEO_10RGB,1204,1236
+Segment 10,NEO_10RGBRel,1221,1237
+Segment 10,NEO_10RGBState,1205,1238
+Segment 10,NEO_10R,1189,1239
+Segment 10,NEO_10RRel,1211,1240
+Segment 10,NEO_10G,1190,1241
+Segment 10,NEO_10GRel,1212,1242
+Segment 10,NEO_10B,1191,1243
+Segment 10,NEO_10BRel,1213,1244
+Segment 10,NEO_10RGBW,1208,1245
+Segment 10,NEO_10RGBWRel,1223,1246
+Segment 10,NEO_10RGBWState,1209,1247
+Segment 10,NEO_10W,1192,1248
+Segment 10,NEO_10WRel,1214,1249
+Segment 10,NEO_10WW,1195,1250
+Segment 10,NEO_10WWRel,1215,1251
+Segment 10,NEO_10CW,1196,1252
+Segment 10,NEO_10CWRel,1216,1253
+Segment 10,NEO_10CCT,1193,1254
+Segment 10,NEO_10CCTRel,1238,1255
+Segment 10,NEO_10CCTState,1194,1256
+Segment 10,NEO_10CCTPercent,1249,1257
+Segment 10,NEO_10CCTPercentState,1245,1258
+Segment 10,NEO_10HCLState,1224,1259
+Segment 10,NEO_10H,1197,1260
+Segment 10,NEO_10HRel,1217,1261
+Segment 10,NEO_10HueState,1246,1262
+Segment 10,NEO_10S,1198,1263
+Segment 10,NEO_10SRel,1218,1264
+Segment 10,NEO_10SaturationState,1247,1265
+Segment 10,NEO_10V,1199,1266
+Segment 10,NEO_10VRel,1219,1267
+Segment 10,NEO_10ValueState,1248,1268
+Segment 10,NEO_10SecondaryRGB,1239,1269
+Segment 10,NEO_10SecondaryRGBState,1240,1270
+Segment 10,NEO_10SecondaryWW,1241,1271
+Segment 10,NEO_10SecondaryWWState,1242,1272
+Segment 10,NEO_10SecondaryCW,1243,1273
+Segment 10,NEO_10SecondaryCWState,1244,1274
+Segment 10,NEO_10Scene,1202,1275
+Segment 10,NEO_10SceneState,1203,1276
+Segment 10,NEO_10Fx,1200,1277
+Segment 10,NEO_10FxRel,1220,1278
+Segment 10,NEO_10FxState,1201,1279
+Segment 10,NEO_10EffectText,1232,1280
+Segment 10,NEO_10EffectTextAppend,1234,1281
+Segment 10,NEO_10EffectTextStatus,1233,1282
+Segment 10,NEO_10EmStart,1227,1283
+Segment 10,NEO_10EmStatus,1228,1284
+Segment 10,NEO_10EmStop,1229,1285
+Segment 10,NEO_10EmPause,1236,1286
+Segment 10,NEO_10EmRunState,1237,1287
+Segment 10,NEO_10EmCueSet,1231,1288
+Segment 10,NEO_10CueRel,1225,1289
+Segment 10,NEO_10EmCueStatus,1230,1290
+Segment 10,NEO_10SyncChain,1235,1291
+Segment 10,NEO_10Reserve1,,1292
+Segment 10,NEO_10Reserve2,,1293
+Segment 10,NEO_10Reserve3,,1294
+Segment 10,NEO_10Reserve4,,1295
+Segment 10,NEO_10Reserve5,,1296
+Segment 10,NEO_10Reserve6,,1297
+Segment 10,NEO_10Reserve7,,1298
+Segment 10,NEO_10Reserve8,,1299
+Segment 11,NEO_11SegmentPower,1250,1300
+Segment 11,NEO_11SegmentPowerState,1251,1301
+Segment 11,NEO_11Lock,1291,1302
+Segment 11,NEO_11SegmentBrightness,1252,1303
+Segment 11,NEO_11BriRel,1275,1304
+Segment 11,NEO_11SegmentBrightnessState,1253,1305
+Segment 11,NEO_11RGB,1269,1306
+Segment 11,NEO_11RGBRel,1286,1307
+Segment 11,NEO_11RGBState,1270,1308
+Segment 11,NEO_11R,1254,1309
+Segment 11,NEO_11RRel,1276,1310
+Segment 11,NEO_11G,1255,1311
+Segment 11,NEO_11GRel,1277,1312
+Segment 11,NEO_11B,1256,1313
+Segment 11,NEO_11BRel,1278,1314
+Segment 11,NEO_11RGBW,1273,1315
+Segment 11,NEO_11RGBWRel,1288,1316
+Segment 11,NEO_11RGBWState,1274,1317
+Segment 11,NEO_11W,1257,1318
+Segment 11,NEO_11WRel,1279,1319
+Segment 11,NEO_11WW,1260,1320
+Segment 11,NEO_11WWRel,1280,1321
+Segment 11,NEO_11CW,1261,1322
+Segment 11,NEO_11CWRel,1281,1323
+Segment 11,NEO_11CCT,1258,1324
+Segment 11,NEO_11CCTRel,1303,1325
+Segment 11,NEO_11CCTState,1259,1326
+Segment 11,NEO_11CCTPercent,1314,1327
+Segment 11,NEO_11CCTPercentState,1310,1328
+Segment 11,NEO_11HCLState,1289,1329
+Segment 11,NEO_11H,1262,1330
+Segment 11,NEO_11HRel,1282,1331
+Segment 11,NEO_11HueState,1311,1332
+Segment 11,NEO_11S,1263,1333
+Segment 11,NEO_11SRel,1283,1334
+Segment 11,NEO_11SaturationState,1312,1335
+Segment 11,NEO_11V,1264,1336
+Segment 11,NEO_11VRel,1284,1337
+Segment 11,NEO_11ValueState,1313,1338
+Segment 11,NEO_11SecondaryRGB,1304,1339
+Segment 11,NEO_11SecondaryRGBState,1305,1340
+Segment 11,NEO_11SecondaryWW,1306,1341
+Segment 11,NEO_11SecondaryWWState,1307,1342
+Segment 11,NEO_11SecondaryCW,1308,1343
+Segment 11,NEO_11SecondaryCWState,1309,1344
+Segment 11,NEO_11Scene,1267,1345
+Segment 11,NEO_11SceneState,1268,1346
+Segment 11,NEO_11Fx,1265,1347
+Segment 11,NEO_11FxRel,1285,1348
+Segment 11,NEO_11FxState,1266,1349
+Segment 11,NEO_11EffectText,1297,1350
+Segment 11,NEO_11EffectTextAppend,1299,1351
+Segment 11,NEO_11EffectTextStatus,1298,1352
+Segment 11,NEO_11EmStart,1292,1353
+Segment 11,NEO_11EmStatus,1293,1354
+Segment 11,NEO_11EmStop,1294,1355
+Segment 11,NEO_11EmPause,1301,1356
+Segment 11,NEO_11EmRunState,1302,1357
+Segment 11,NEO_11EmCueSet,1296,1358
+Segment 11,NEO_11CueRel,1290,1359
+Segment 11,NEO_11EmCueStatus,1295,1360
+Segment 11,NEO_11SyncChain,1300,1361
+Segment 11,NEO_11Reserve1,,1362
+Segment 11,NEO_11Reserve2,,1363
+Segment 11,NEO_11Reserve3,,1364
+Segment 11,NEO_11Reserve4,,1365
+Segment 11,NEO_11Reserve5,,1366
+Segment 11,NEO_11Reserve6,,1367
+Segment 11,NEO_11Reserve7,,1368
+Segment 11,NEO_11Reserve8,,1369
+Segment 12,NEO_12SegmentPower,1315,1370
+Segment 12,NEO_12SegmentPowerState,1316,1371
+Segment 12,NEO_12Lock,1356,1372
+Segment 12,NEO_12SegmentBrightness,1317,1373
+Segment 12,NEO_12BriRel,1340,1374
+Segment 12,NEO_12SegmentBrightnessState,1318,1375
+Segment 12,NEO_12RGB,1334,1376
+Segment 12,NEO_12RGBRel,1351,1377
+Segment 12,NEO_12RGBState,1335,1378
+Segment 12,NEO_12R,1319,1379
+Segment 12,NEO_12RRel,1341,1380
+Segment 12,NEO_12G,1320,1381
+Segment 12,NEO_12GRel,1342,1382
+Segment 12,NEO_12B,1321,1383
+Segment 12,NEO_12BRel,1343,1384
+Segment 12,NEO_12RGBW,1338,1385
+Segment 12,NEO_12RGBWRel,1353,1386
+Segment 12,NEO_12RGBWState,1339,1387
+Segment 12,NEO_12W,1322,1388
+Segment 12,NEO_12WRel,1344,1389
+Segment 12,NEO_12WW,1325,1390
+Segment 12,NEO_12WWRel,1345,1391
+Segment 12,NEO_12CW,1326,1392
+Segment 12,NEO_12CWRel,1346,1393
+Segment 12,NEO_12CCT,1323,1394
+Segment 12,NEO_12CCTRel,1368,1395
+Segment 12,NEO_12CCTState,1324,1396
+Segment 12,NEO_12CCTPercent,1379,1397
+Segment 12,NEO_12CCTPercentState,1375,1398
+Segment 12,NEO_12HCLState,1354,1399
+Segment 12,NEO_12H,1327,1400
+Segment 12,NEO_12HRel,1347,1401
+Segment 12,NEO_12HueState,1376,1402
+Segment 12,NEO_12S,1328,1403
+Segment 12,NEO_12SRel,1348,1404
+Segment 12,NEO_12SaturationState,1377,1405
+Segment 12,NEO_12V,1329,1406
+Segment 12,NEO_12VRel,1349,1407
+Segment 12,NEO_12ValueState,1378,1408
+Segment 12,NEO_12SecondaryRGB,1369,1409
+Segment 12,NEO_12SecondaryRGBState,1370,1410
+Segment 12,NEO_12SecondaryWW,1371,1411
+Segment 12,NEO_12SecondaryWWState,1372,1412
+Segment 12,NEO_12SecondaryCW,1373,1413
+Segment 12,NEO_12SecondaryCWState,1374,1414
+Segment 12,NEO_12Scene,1332,1415
+Segment 12,NEO_12SceneState,1333,1416
+Segment 12,NEO_12Fx,1330,1417
+Segment 12,NEO_12FxRel,1350,1418
+Segment 12,NEO_12FxState,1331,1419
+Segment 12,NEO_12EffectText,1362,1420
+Segment 12,NEO_12EffectTextAppend,1364,1421
+Segment 12,NEO_12EffectTextStatus,1363,1422
+Segment 12,NEO_12EmStart,1357,1423
+Segment 12,NEO_12EmStatus,1358,1424
+Segment 12,NEO_12EmStop,1359,1425
+Segment 12,NEO_12EmPause,1366,1426
+Segment 12,NEO_12EmRunState,1367,1427
+Segment 12,NEO_12EmCueSet,1361,1428
+Segment 12,NEO_12CueRel,1355,1429
+Segment 12,NEO_12EmCueStatus,1360,1430
+Segment 12,NEO_12SyncChain,1365,1431
+Segment 12,NEO_12Reserve1,,1432
+Segment 12,NEO_12Reserve2,,1433
+Segment 12,NEO_12Reserve3,,1434
+Segment 12,NEO_12Reserve4,,1435
+Segment 12,NEO_12Reserve5,,1436
+Segment 12,NEO_12Reserve6,,1437
+Segment 12,NEO_12Reserve7,,1438
+Segment 12,NEO_12Reserve8,,1439
+Segment 13,NEO_13SegmentPower,1380,1440
+Segment 13,NEO_13SegmentPowerState,1381,1441
+Segment 13,NEO_13Lock,1421,1442
+Segment 13,NEO_13SegmentBrightness,1382,1443
+Segment 13,NEO_13BriRel,1405,1444
+Segment 13,NEO_13SegmentBrightnessState,1383,1445
+Segment 13,NEO_13RGB,1399,1446
+Segment 13,NEO_13RGBRel,1416,1447
+Segment 13,NEO_13RGBState,1400,1448
+Segment 13,NEO_13R,1384,1449
+Segment 13,NEO_13RRel,1406,1450
+Segment 13,NEO_13G,1385,1451
+Segment 13,NEO_13GRel,1407,1452
+Segment 13,NEO_13B,1386,1453
+Segment 13,NEO_13BRel,1408,1454
+Segment 13,NEO_13RGBW,1403,1455
+Segment 13,NEO_13RGBWRel,1418,1456
+Segment 13,NEO_13RGBWState,1404,1457
+Segment 13,NEO_13W,1387,1458
+Segment 13,NEO_13WRel,1409,1459
+Segment 13,NEO_13WW,1390,1460
+Segment 13,NEO_13WWRel,1410,1461
+Segment 13,NEO_13CW,1391,1462
+Segment 13,NEO_13CWRel,1411,1463
+Segment 13,NEO_13CCT,1388,1464
+Segment 13,NEO_13CCTRel,1433,1465
+Segment 13,NEO_13CCTState,1389,1466
+Segment 13,NEO_13CCTPercent,1444,1467
+Segment 13,NEO_13CCTPercentState,1440,1468
+Segment 13,NEO_13HCLState,1419,1469
+Segment 13,NEO_13H,1392,1470
+Segment 13,NEO_13HRel,1412,1471
+Segment 13,NEO_13HueState,1441,1472
+Segment 13,NEO_13S,1393,1473
+Segment 13,NEO_13SRel,1413,1474
+Segment 13,NEO_13SaturationState,1442,1475
+Segment 13,NEO_13V,1394,1476
+Segment 13,NEO_13VRel,1414,1477
+Segment 13,NEO_13ValueState,1443,1478
+Segment 13,NEO_13SecondaryRGB,1434,1479
+Segment 13,NEO_13SecondaryRGBState,1435,1480
+Segment 13,NEO_13SecondaryWW,1436,1481
+Segment 13,NEO_13SecondaryWWState,1437,1482
+Segment 13,NEO_13SecondaryCW,1438,1483
+Segment 13,NEO_13SecondaryCWState,1439,1484
+Segment 13,NEO_13Scene,1397,1485
+Segment 13,NEO_13SceneState,1398,1486
+Segment 13,NEO_13Fx,1395,1487
+Segment 13,NEO_13FxRel,1415,1488
+Segment 13,NEO_13FxState,1396,1489
+Segment 13,NEO_13EffectText,1427,1490
+Segment 13,NEO_13EffectTextAppend,1429,1491
+Segment 13,NEO_13EffectTextStatus,1428,1492
+Segment 13,NEO_13EmStart,1422,1493
+Segment 13,NEO_13EmStatus,1423,1494
+Segment 13,NEO_13EmStop,1424,1495
+Segment 13,NEO_13EmPause,1431,1496
+Segment 13,NEO_13EmRunState,1432,1497
+Segment 13,NEO_13EmCueSet,1426,1498
+Segment 13,NEO_13CueRel,1420,1499
+Segment 13,NEO_13EmCueStatus,1425,1500
+Segment 13,NEO_13SyncChain,1430,1501
+Segment 13,NEO_13Reserve1,,1502
+Segment 13,NEO_13Reserve2,,1503
+Segment 13,NEO_13Reserve3,,1504
+Segment 13,NEO_13Reserve4,,1505
+Segment 13,NEO_13Reserve5,,1506
+Segment 13,NEO_13Reserve6,,1507
+Segment 13,NEO_13Reserve7,,1508
+Segment 13,NEO_13Reserve8,,1509
+Segment 14,NEO_14SegmentPower,1445,1510
+Segment 14,NEO_14SegmentPowerState,1446,1511
+Segment 14,NEO_14Lock,1486,1512
+Segment 14,NEO_14SegmentBrightness,1447,1513
+Segment 14,NEO_14BriRel,1470,1514
+Segment 14,NEO_14SegmentBrightnessState,1448,1515
+Segment 14,NEO_14RGB,1464,1516
+Segment 14,NEO_14RGBRel,1481,1517
+Segment 14,NEO_14RGBState,1465,1518
+Segment 14,NEO_14R,1449,1519
+Segment 14,NEO_14RRel,1471,1520
+Segment 14,NEO_14G,1450,1521
+Segment 14,NEO_14GRel,1472,1522
+Segment 14,NEO_14B,1451,1523
+Segment 14,NEO_14BRel,1473,1524
+Segment 14,NEO_14RGBW,1468,1525
+Segment 14,NEO_14RGBWRel,1483,1526
+Segment 14,NEO_14RGBWState,1469,1527
+Segment 14,NEO_14W,1452,1528
+Segment 14,NEO_14WRel,1474,1529
+Segment 14,NEO_14WW,1455,1530
+Segment 14,NEO_14WWRel,1475,1531
+Segment 14,NEO_14CW,1456,1532
+Segment 14,NEO_14CWRel,1476,1533
+Segment 14,NEO_14CCT,1453,1534
+Segment 14,NEO_14CCTRel,1498,1535
+Segment 14,NEO_14CCTState,1454,1536
+Segment 14,NEO_14CCTPercent,1509,1537
+Segment 14,NEO_14CCTPercentState,1505,1538
+Segment 14,NEO_14HCLState,1484,1539
+Segment 14,NEO_14H,1457,1540
+Segment 14,NEO_14HRel,1477,1541
+Segment 14,NEO_14HueState,1506,1542
+Segment 14,NEO_14S,1458,1543
+Segment 14,NEO_14SRel,1478,1544
+Segment 14,NEO_14SaturationState,1507,1545
+Segment 14,NEO_14V,1459,1546
+Segment 14,NEO_14VRel,1479,1547
+Segment 14,NEO_14ValueState,1508,1548
+Segment 14,NEO_14SecondaryRGB,1499,1549
+Segment 14,NEO_14SecondaryRGBState,1500,1550
+Segment 14,NEO_14SecondaryWW,1501,1551
+Segment 14,NEO_14SecondaryWWState,1502,1552
+Segment 14,NEO_14SecondaryCW,1503,1553
+Segment 14,NEO_14SecondaryCWState,1504,1554
+Segment 14,NEO_14Scene,1462,1555
+Segment 14,NEO_14SceneState,1463,1556
+Segment 14,NEO_14Fx,1460,1557
+Segment 14,NEO_14FxRel,1480,1558
+Segment 14,NEO_14FxState,1461,1559
+Segment 14,NEO_14EffectText,1492,1560
+Segment 14,NEO_14EffectTextAppend,1494,1561
+Segment 14,NEO_14EffectTextStatus,1493,1562
+Segment 14,NEO_14EmStart,1487,1563
+Segment 14,NEO_14EmStatus,1488,1564
+Segment 14,NEO_14EmStop,1489,1565
+Segment 14,NEO_14EmPause,1496,1566
+Segment 14,NEO_14EmRunState,1497,1567
+Segment 14,NEO_14EmCueSet,1491,1568
+Segment 14,NEO_14CueRel,1485,1569
+Segment 14,NEO_14EmCueStatus,1490,1570
+Segment 14,NEO_14SyncChain,1495,1571
+Segment 14,NEO_14Reserve1,,1572
+Segment 14,NEO_14Reserve2,,1573
+Segment 14,NEO_14Reserve3,,1574
+Segment 14,NEO_14Reserve4,,1575
+Segment 14,NEO_14Reserve5,,1576
+Segment 14,NEO_14Reserve6,,1577
+Segment 14,NEO_14Reserve7,,1578
+Segment 14,NEO_14Reserve8,,1579
+Segment 15,NEO_15SegmentPower,1510,1580
+Segment 15,NEO_15SegmentPowerState,1511,1581
+Segment 15,NEO_15Lock,1551,1582
+Segment 15,NEO_15SegmentBrightness,1512,1583
+Segment 15,NEO_15BriRel,1535,1584
+Segment 15,NEO_15SegmentBrightnessState,1513,1585
+Segment 15,NEO_15RGB,1529,1586
+Segment 15,NEO_15RGBRel,1546,1587
+Segment 15,NEO_15RGBState,1530,1588
+Segment 15,NEO_15R,1514,1589
+Segment 15,NEO_15RRel,1536,1590
+Segment 15,NEO_15G,1515,1591
+Segment 15,NEO_15GRel,1537,1592
+Segment 15,NEO_15B,1516,1593
+Segment 15,NEO_15BRel,1538,1594
+Segment 15,NEO_15RGBW,1533,1595
+Segment 15,NEO_15RGBWRel,1548,1596
+Segment 15,NEO_15RGBWState,1534,1597
+Segment 15,NEO_15W,1517,1598
+Segment 15,NEO_15WRel,1539,1599
+Segment 15,NEO_15WW,1520,1600
+Segment 15,NEO_15WWRel,1540,1601
+Segment 15,NEO_15CW,1521,1602
+Segment 15,NEO_15CWRel,1541,1603
+Segment 15,NEO_15CCT,1518,1604
+Segment 15,NEO_15CCTRel,1563,1605
+Segment 15,NEO_15CCTState,1519,1606
+Segment 15,NEO_15CCTPercent,1574,1607
+Segment 15,NEO_15CCTPercentState,1570,1608
+Segment 15,NEO_15HCLState,1549,1609
+Segment 15,NEO_15H,1522,1610
+Segment 15,NEO_15HRel,1542,1611
+Segment 15,NEO_15HueState,1571,1612
+Segment 15,NEO_15S,1523,1613
+Segment 15,NEO_15SRel,1543,1614
+Segment 15,NEO_15SaturationState,1572,1615
+Segment 15,NEO_15V,1524,1616
+Segment 15,NEO_15VRel,1544,1617
+Segment 15,NEO_15ValueState,1573,1618
+Segment 15,NEO_15SecondaryRGB,1564,1619
+Segment 15,NEO_15SecondaryRGBState,1565,1620
+Segment 15,NEO_15SecondaryWW,1566,1621
+Segment 15,NEO_15SecondaryWWState,1567,1622
+Segment 15,NEO_15SecondaryCW,1568,1623
+Segment 15,NEO_15SecondaryCWState,1569,1624
+Segment 15,NEO_15Scene,1527,1625
+Segment 15,NEO_15SceneState,1528,1626
+Segment 15,NEO_15Fx,1525,1627
+Segment 15,NEO_15FxRel,1545,1628
+Segment 15,NEO_15FxState,1526,1629
+Segment 15,NEO_15EffectText,1557,1630
+Segment 15,NEO_15EffectTextAppend,1559,1631
+Segment 15,NEO_15EffectTextStatus,1558,1632
+Segment 15,NEO_15EmStart,1552,1633
+Segment 15,NEO_15EmStatus,1553,1634
+Segment 15,NEO_15EmStop,1554,1635
+Segment 15,NEO_15EmPause,1561,1636
+Segment 15,NEO_15EmRunState,1562,1637
+Segment 15,NEO_15EmCueSet,1556,1638
+Segment 15,NEO_15CueRel,1550,1639
+Segment 15,NEO_15EmCueStatus,1555,1640
+Segment 15,NEO_15SyncChain,1560,1641
+Segment 15,NEO_15Reserve1,,1642
+Segment 15,NEO_15Reserve2,,1643
+Segment 15,NEO_15Reserve3,,1644
+Segment 15,NEO_15Reserve4,,1645
+Segment 15,NEO_15Reserve5,,1646
+Segment 15,NEO_15Reserve6,,1647
+Segment 15,NEO_15Reserve7,,1648
+Segment 15,NEO_15Reserve8,,1649
+Segment 16,NEO_16SegmentPower,1575,1650
+Segment 16,NEO_16SegmentPowerState,1576,1651
+Segment 16,NEO_16Lock,1616,1652
+Segment 16,NEO_16SegmentBrightness,1577,1653
+Segment 16,NEO_16BriRel,1600,1654
+Segment 16,NEO_16SegmentBrightnessState,1578,1655
+Segment 16,NEO_16RGB,1594,1656
+Segment 16,NEO_16RGBRel,1611,1657
+Segment 16,NEO_16RGBState,1595,1658
+Segment 16,NEO_16R,1579,1659
+Segment 16,NEO_16RRel,1601,1660
+Segment 16,NEO_16G,1580,1661
+Segment 16,NEO_16GRel,1602,1662
+Segment 16,NEO_16B,1581,1663
+Segment 16,NEO_16BRel,1603,1664
+Segment 16,NEO_16RGBW,1598,1665
+Segment 16,NEO_16RGBWRel,1613,1666
+Segment 16,NEO_16RGBWState,1599,1667
+Segment 16,NEO_16W,1582,1668
+Segment 16,NEO_16WRel,1604,1669
+Segment 16,NEO_16WW,1585,1670
+Segment 16,NEO_16WWRel,1605,1671
+Segment 16,NEO_16CW,1586,1672
+Segment 16,NEO_16CWRel,1606,1673
+Segment 16,NEO_16CCT,1583,1674
+Segment 16,NEO_16CCTRel,1628,1675
+Segment 16,NEO_16CCTState,1584,1676
+Segment 16,NEO_16CCTPercent,1639,1677
+Segment 16,NEO_16CCTPercentState,1635,1678
+Segment 16,NEO_16HCLState,1614,1679
+Segment 16,NEO_16H,1587,1680
+Segment 16,NEO_16HRel,1607,1681
+Segment 16,NEO_16HueState,1636,1682
+Segment 16,NEO_16S,1588,1683
+Segment 16,NEO_16SRel,1608,1684
+Segment 16,NEO_16SaturationState,1637,1685
+Segment 16,NEO_16V,1589,1686
+Segment 16,NEO_16VRel,1609,1687
+Segment 16,NEO_16ValueState,1638,1688
+Segment 16,NEO_16SecondaryRGB,1629,1689
+Segment 16,NEO_16SecondaryRGBState,1630,1690
+Segment 16,NEO_16SecondaryWW,1631,1691
+Segment 16,NEO_16SecondaryWWState,1632,1692
+Segment 16,NEO_16SecondaryCW,1633,1693
+Segment 16,NEO_16SecondaryCWState,1634,1694
+Segment 16,NEO_16Scene,1592,1695
+Segment 16,NEO_16SceneState,1593,1696
+Segment 16,NEO_16Fx,1590,1697
+Segment 16,NEO_16FxRel,1610,1698
+Segment 16,NEO_16FxState,1591,1699
+Segment 16,NEO_16EffectText,1622,1700
+Segment 16,NEO_16EffectTextAppend,1624,1701
+Segment 16,NEO_16EffectTextStatus,1623,1702
+Segment 16,NEO_16EmStart,1617,1703
+Segment 16,NEO_16EmStatus,1618,1704
+Segment 16,NEO_16EmStop,1619,1705
+Segment 16,NEO_16EmPause,1626,1706
+Segment 16,NEO_16EmRunState,1627,1707
+Segment 16,NEO_16EmCueSet,1621,1708
+Segment 16,NEO_16CueRel,1615,1709
+Segment 16,NEO_16EmCueStatus,1620,1710
+Segment 16,NEO_16SyncChain,1625,1711
+Segment 16,NEO_16Reserve1,,1712
+Segment 16,NEO_16Reserve2,,1713
+Segment 16,NEO_16Reserve3,,1714
+Segment 16,NEO_16Reserve4,,1715
+Segment 16,NEO_16Reserve5,,1716
+Segment 16,NEO_16Reserve6,,1717
+Segment 16,NEO_16Reserve7,,1718
+Segment 16,NEO_16Reserve8,,1719
+LMG,LMG_LMGHCLLock,1642,2002
+LMG,LMG_LMGHCLLockStatus,1643,2003
+LMG,LMG_LMGHCLReleaseTrigger,1644,2004
+LMG,LMG_CH1StatusBrightness,1648,2008
+LMG,LMG_CH1StatusColorTemp,1649,2009
+LMG,LMG_CH1Lock,1650,2010
+LMG,LMG_CH1LockStatus,1651,2011
+LMG,LMG_CH1SummerActive,1652,2012
+LMG,LMG_CH1AmbientLux,1653,2013
+LMG,LMG_CH1DayNight,1654,2014
+LMG,LMG_CH1AdaptiveActive,1655,2015
+LMG,LMG_CH1StatusCombined,1656,2016
+LMG,LMG_CH1LockColor,1657,2017
+LMG,LMG_CH1LockBrightness,1658,2018
+LMG,LMG_CH1PreviewMinutes,1659,2019
+LMG,LMG_CH1PreviewColorTemp,1660,2020
+LMG,LMG_CH1PreviewBrightness,1661,2021
+LMG,LMG_CH1DayProgress,1662,2022
+LMG,LMG_CH1DayPhase,1663,2023
+LMG,LMG_CH1ExtBrightnessPercent,1664,2024
+LMG,LMG_CH1ExtBrightnessLux,1665,2025
+LMG,LMG_CH1ExtColorTempKelvin,1666,2026
+LMG,LMG_CH1ExtColorTempScalar,1667,2027
+LMG,LMG_CH1Reserve1,1668,2028
+LMG,LMG_CH1Reserve2,1669,2029
+LMG,LMG_CH2StatusBrightness,1670,2030
+LMG,LMG_CH2StatusColorTemp,1671,2031
+LMG,LMG_CH2Lock,1672,2032
+LMG,LMG_CH2LockStatus,1673,2033
+LMG,LMG_CH2SummerActive,1674,2034
+LMG,LMG_CH2AmbientLux,1675,2035
+LMG,LMG_CH2DayNight,1676,2036
+LMG,LMG_CH2AdaptiveActive,1677,2037
+LMG,LMG_CH2StatusCombined,1678,2038
+LMG,LMG_CH2LockColor,1679,2039
+LMG,LMG_CH2LockBrightness,1680,2040
+LMG,LMG_CH2PreviewMinutes,1681,2041
+LMG,LMG_CH2PreviewColorTemp,1682,2042
+LMG,LMG_CH2PreviewBrightness,1683,2043
+LMG,LMG_CH2DayProgress,1684,2044
+LMG,LMG_CH2DayPhase,1685,2045
+LMG,LMG_CH2ExtBrightnessPercent,1686,2046
+LMG,LMG_CH2ExtBrightnessLux,1687,2047
+LMG,LMG_CH2ExtColorTempKelvin,1688,2048
+LMG,LMG_CH2ExtColorTempScalar,1689,2049
+LMG,LMG_CH2Reserve1,1690,2050
+LMG,LMG_CH2Reserve2,1691,2051
+LMG,LMG_CH3StatusBrightness,1692,2052
+LMG,LMG_CH3StatusColorTemp,1693,2053
+LMG,LMG_CH3Lock,1694,2054
+LMG,LMG_CH3LockStatus,1695,2055
+LMG,LMG_CH3SummerActive,1696,2056
+LMG,LMG_CH3AmbientLux,1697,2057
+LMG,LMG_CH3DayNight,1698,2058
+LMG,LMG_CH3AdaptiveActive,1699,2059
+LMG,LMG_CH3StatusCombined,1700,2060
+LMG,LMG_CH3LockColor,1701,2061
+LMG,LMG_CH3LockBrightness,1702,2062
+LMG,LMG_CH3PreviewMinutes,1703,2063
+LMG,LMG_CH3PreviewColorTemp,1704,2064
+LMG,LMG_CH3PreviewBrightness,1705,2065
+LMG,LMG_CH3DayProgress,1706,2066
+LMG,LMG_CH3DayPhase,1707,2067
+LMG,LMG_CH3ExtBrightnessPercent,1708,2068
+LMG,LMG_CH3ExtBrightnessLux,1709,2069
+LMG,LMG_CH3ExtColorTempKelvin,1710,2070
+LMG,LMG_CH3ExtColorTempScalar,1711,2071
+LMG,LMG_CH3Reserve1,1712,2072
+LMG,LMG_CH3Reserve2,1713,2073
+LMG,LMG_CH4StatusBrightness,1714,2074
+LMG,LMG_CH4StatusColorTemp,1715,2075
+LMG,LMG_CH4Lock,1716,2076
+LMG,LMG_CH4LockStatus,1717,2077
+LMG,LMG_CH4SummerActive,1718,2078
+LMG,LMG_CH4AmbientLux,1719,2079
+LMG,LMG_CH4DayNight,1720,2080
+LMG,LMG_CH4AdaptiveActive,1721,2081
+LMG,LMG_CH4StatusCombined,1722,2082
+LMG,LMG_CH4LockColor,1723,2083
+LMG,LMG_CH4LockBrightness,1724,2084
+LMG,LMG_CH4PreviewMinutes,1725,2085
+LMG,LMG_CH4PreviewColorTemp,1726,2086
+LMG,LMG_CH4PreviewBrightness,1727,2087
+LMG,LMG_CH4DayProgress,1728,2088
+LMG,LMG_CH4DayPhase,1729,2089
+LMG,LMG_CH4ExtBrightnessPercent,1730,2090
+LMG,LMG_CH4ExtBrightnessLux,1731,2091
+LMG,LMG_CH4ExtColorTempKelvin,1732,2092
+LMG,LMG_CH4ExtColorTempScalar,1733,2093
+LMG,LMG_CH4Reserve1,1734,2094
+LMG,LMG_CH4Reserve2,1735,2095
+LMG,LMG_CH5StatusBrightness,1736,2096
+LMG,LMG_CH5StatusColorTemp,1737,2097
+LMG,LMG_CH5Lock,1738,2098
+LMG,LMG_CH5LockStatus,1739,2099
+LMG,LMG_CH5SummerActive,1740,2100
+LMG,LMG_CH5AmbientLux,1741,2101
+LMG,LMG_CH5DayNight,1742,2102
+LMG,LMG_CH5AdaptiveActive,1743,2103
+LMG,LMG_CH5StatusCombined,1744,2104
+LMG,LMG_CH5LockColor,1745,2105
+LMG,LMG_CH5LockBrightness,1746,2106
+LMG,LMG_CH5PreviewMinutes,1747,2107
+LMG,LMG_CH5PreviewColorTemp,1748,2108
+LMG,LMG_CH5PreviewBrightness,1749,2109
+LMG,LMG_CH5DayProgress,1750,2110
+LMG,LMG_CH5DayPhase,1751,2111
+LMG,LMG_CH5ExtBrightnessPercent,1752,2112
+LMG,LMG_CH5ExtBrightnessLux,1753,2113
+LMG,LMG_CH5ExtColorTempKelvin,1754,2114
+LMG,LMG_CH5ExtColorTempScalar,1755,2115
+LMG,LMG_CH5Reserve1,1756,2116
+LMG,LMG_CH5Reserve2,1757,2117
+LMG,LMG_CH6StatusBrightness,1758,2118
+LMG,LMG_CH6StatusColorTemp,1759,2119
+LMG,LMG_CH6Lock,1760,2120
+LMG,LMG_CH6LockStatus,1761,2121
+LMG,LMG_CH6SummerActive,1762,2122
+LMG,LMG_CH6AmbientLux,1763,2123
+LMG,LMG_CH6DayNight,1764,2124
+LMG,LMG_CH6AdaptiveActive,1765,2125
+LMG,LMG_CH6StatusCombined,1766,2126
+LMG,LMG_CH6LockColor,1767,2127
+LMG,LMG_CH6LockBrightness,1768,2128
+LMG,LMG_CH6PreviewMinutes,1769,2129
+LMG,LMG_CH6PreviewColorTemp,1770,2130
+LMG,LMG_CH6PreviewBrightness,1771,2131
+LMG,LMG_CH6DayProgress,1772,2132
+LMG,LMG_CH6DayPhase,1773,2133
+LMG,LMG_CH6ExtBrightnessPercent,1774,2134
+LMG,LMG_CH6ExtBrightnessLux,1775,2135
+LMG,LMG_CH6ExtColorTempKelvin,1776,2136
+LMG,LMG_CH6ExtColorTempScalar,1777,2137
+LMG,LMG_CH6Reserve1,1778,2138
+LMG,LMG_CH6Reserve2,1779,2139
+LMG,LMG_CH7StatusBrightness,1780,2140
+LMG,LMG_CH7StatusColorTemp,1781,2141
+LMG,LMG_CH7Lock,1782,2142
+LMG,LMG_CH7LockStatus,1783,2143
+LMG,LMG_CH7SummerActive,1784,2144
+LMG,LMG_CH7AmbientLux,1785,2145
+LMG,LMG_CH7DayNight,1786,2146
+LMG,LMG_CH7AdaptiveActive,1787,2147
+LMG,LMG_CH7StatusCombined,1788,2148
+LMG,LMG_CH7LockColor,1789,2149
+LMG,LMG_CH7LockBrightness,1790,2150
+LMG,LMG_CH7PreviewMinutes,1791,2151
+LMG,LMG_CH7PreviewColorTemp,1792,2152
+LMG,LMG_CH7PreviewBrightness,1793,2153
+LMG,LMG_CH7DayProgress,1794,2154
+LMG,LMG_CH7DayPhase,1795,2155
+LMG,LMG_CH7ExtBrightnessPercent,1796,2156
+LMG,LMG_CH7ExtBrightnessLux,1797,2157
+LMG,LMG_CH7ExtColorTempKelvin,1798,2158
+LMG,LMG_CH7ExtColorTempScalar,1799,2159
+LMG,LMG_CH7Reserve1,1800,2160
+LMG,LMG_CH7Reserve2,1801,2161
+LMG,LMG_CH8StatusBrightness,1802,2162
+LMG,LMG_CH8StatusColorTemp,1803,2163
+LMG,LMG_CH8Lock,1804,2164
+LMG,LMG_CH8LockStatus,1805,2165
+LMG,LMG_CH8SummerActive,1806,2166
+LMG,LMG_CH8AmbientLux,1807,2167
+LMG,LMG_CH8DayNight,1808,2168
+LMG,LMG_CH8AdaptiveActive,1809,2169
+LMG,LMG_CH8StatusCombined,1810,2170
+LMG,LMG_CH8LockColor,1811,2171
+LMG,LMG_CH8LockBrightness,1812,2172
+LMG,LMG_CH8PreviewMinutes,1813,2173
+LMG,LMG_CH8PreviewColorTemp,1814,2174
+LMG,LMG_CH8PreviewBrightness,1815,2175
+LMG,LMG_CH8DayProgress,1816,2176
+LMG,LMG_CH8DayPhase,1817,2177
+LMG,LMG_CH8ExtBrightnessPercent,1818,2178
+LMG,LMG_CH8ExtBrightnessLux,1819,2179
+LMG,LMG_CH8ExtColorTempKelvin,1820,2180
+LMG,LMG_CH8ExtColorTempScalar,1821,2181
+LMG,LMG_CH8Reserve1,1822,2182
+LMG,LMG_CH8Reserve2,1823,2183
+LMG,LMG_CH9StatusBrightness,1824,2184
+LMG,LMG_CH9StatusColorTemp,1825,2185
+LMG,LMG_CH9Lock,1826,2186
+LMG,LMG_CH9LockStatus,1827,2187
+LMG,LMG_CH9SummerActive,1828,2188
+LMG,LMG_CH9AmbientLux,1829,2189
+LMG,LMG_CH9DayNight,1830,2190
+LMG,LMG_CH9AdaptiveActive,1831,2191
+LMG,LMG_CH9StatusCombined,1832,2192
+LMG,LMG_CH9LockColor,1833,2193
+LMG,LMG_CH9LockBrightness,1834,2194
+LMG,LMG_CH9PreviewMinutes,1835,2195
+LMG,LMG_CH9PreviewColorTemp,1836,2196
+LMG,LMG_CH9PreviewBrightness,1837,2197
+LMG,LMG_CH9DayProgress,1838,2198
+LMG,LMG_CH9DayPhase,1839,2199
+LMG,LMG_CH9ExtBrightnessPercent,1840,2200
+LMG,LMG_CH9ExtBrightnessLux,1841,2201
+LMG,LMG_CH9ExtColorTempKelvin,1842,2202
+LMG,LMG_CH9ExtColorTempScalar,1843,2203
+LMG,LMG_CH9Reserve1,1844,2204
+LMG,LMG_CH9Reserve2,1845,2205
+LMG,LMG_CH10StatusBrightness,1846,2206
+LMG,LMG_CH10StatusColorTemp,1847,2207
+LMG,LMG_CH10Lock,1848,2208
+LMG,LMG_CH10LockStatus,1849,2209
+LMG,LMG_CH10SummerActive,1850,2210
+LMG,LMG_CH10AmbientLux,1851,2211
+LMG,LMG_CH10DayNight,1852,2212
+LMG,LMG_CH10AdaptiveActive,1853,2213
+LMG,LMG_CH10StatusCombined,1854,2214
+LMG,LMG_CH10LockColor,1855,2215
+LMG,LMG_CH10LockBrightness,1856,2216
+LMG,LMG_CH10PreviewMinutes,1857,2217
+LMG,LMG_CH10PreviewColorTemp,1858,2218
+LMG,LMG_CH10PreviewBrightness,1859,2219
+LMG,LMG_CH10DayProgress,1860,2220
+LMG,LMG_CH10DayPhase,1861,2221
+LMG,LMG_CH10ExtBrightnessPercent,1862,2222
+LMG,LMG_CH10ExtBrightnessLux,1863,2223
+LMG,LMG_CH10ExtColorTempKelvin,1864,2224
+LMG,LMG_CH10ExtColorTempScalar,1865,2225
+LMG,LMG_CH10Reserve1,1866,2226
+LMG,LMG_CH10Reserve2,1867,2227
+LMG,LMG_CH11StatusBrightness,1868,2228
+LMG,LMG_CH11StatusColorTemp,1869,2229
+LMG,LMG_CH11Lock,1870,2230
+LMG,LMG_CH11LockStatus,1871,2231
+LMG,LMG_CH11SummerActive,1872,2232
+LMG,LMG_CH11AmbientLux,1873,2233
+LMG,LMG_CH11DayNight,1874,2234
+LMG,LMG_CH11AdaptiveActive,1875,2235
+LMG,LMG_CH11StatusCombined,1876,2236
+LMG,LMG_CH11LockColor,1877,2237
+LMG,LMG_CH11LockBrightness,1878,2238
+LMG,LMG_CH11PreviewMinutes,1879,2239
+LMG,LMG_CH11PreviewColorTemp,1880,2240
+LMG,LMG_CH11PreviewBrightness,1881,2241
+LMG,LMG_CH11DayProgress,1882,2242
+LMG,LMG_CH11DayPhase,1883,2243
+LMG,LMG_CH11ExtBrightnessPercent,1884,2244
+LMG,LMG_CH11ExtBrightnessLux,1885,2245
+LMG,LMG_CH11ExtColorTempKelvin,1886,2246
+LMG,LMG_CH11ExtColorTempScalar,1887,2247
+LMG,LMG_CH11Reserve1,1888,2248
+LMG,LMG_CH11Reserve2,1889,2249
+LMG,LMG_CH12StatusBrightness,1890,2250
+LMG,LMG_CH12StatusColorTemp,1891,2251
+LMG,LMG_CH12Lock,1892,2252
+LMG,LMG_CH12LockStatus,1893,2253
+LMG,LMG_CH12SummerActive,1894,2254
+LMG,LMG_CH12AmbientLux,1895,2255
+LMG,LMG_CH12DayNight,1896,2256
+LMG,LMG_CH12AdaptiveActive,1897,2257
+LMG,LMG_CH12StatusCombined,1898,2258
+LMG,LMG_CH12LockColor,1899,2259
+LMG,LMG_CH12LockBrightness,1900,2260
+LMG,LMG_CH12PreviewMinutes,1901,2261
+LMG,LMG_CH12PreviewColorTemp,1902,2262
+LMG,LMG_CH12PreviewBrightness,1903,2263
+LMG,LMG_CH12DayProgress,1904,2264
+LMG,LMG_CH12DayPhase,1905,2265
+LMG,LMG_CH12ExtBrightnessPercent,1906,2266
+LMG,LMG_CH12ExtBrightnessLux,1907,2267
+LMG,LMG_CH12ExtColorTempKelvin,1908,2268
+LMG,LMG_CH12ExtColorTempScalar,1909,2269
+LMG,LMG_CH12Reserve1,1910,2270
+LMG,LMG_CH12Reserve2,1911,2271
+LMG,LMG_CH13StatusBrightness,1912,2272
+LMG,LMG_CH13StatusColorTemp,1913,2273
+LMG,LMG_CH13Lock,1914,2274
+LMG,LMG_CH13LockStatus,1915,2275
+LMG,LMG_CH13SummerActive,1916,2276
+LMG,LMG_CH13AmbientLux,1917,2277
+LMG,LMG_CH13DayNight,1918,2278
+LMG,LMG_CH13AdaptiveActive,1919,2279
+LMG,LMG_CH13StatusCombined,1920,2280
+LMG,LMG_CH13LockColor,1921,2281
+LMG,LMG_CH13LockBrightness,1922,2282
+LMG,LMG_CH13PreviewMinutes,1923,2283
+LMG,LMG_CH13PreviewColorTemp,1924,2284
+LMG,LMG_CH13PreviewBrightness,1925,2285
+LMG,LMG_CH13DayProgress,1926,2286
+LMG,LMG_CH13DayPhase,1927,2287
+LMG,LMG_CH13ExtBrightnessPercent,1928,2288
+LMG,LMG_CH13ExtBrightnessLux,1929,2289
+LMG,LMG_CH13ExtColorTempKelvin,1930,2290
+LMG,LMG_CH13ExtColorTempScalar,1931,2291
+LMG,LMG_CH13Reserve1,1932,2292
+LMG,LMG_CH13Reserve2,1933,2293
+LMG,LMG_CH14StatusBrightness,1934,2294
+LMG,LMG_CH14StatusColorTemp,1935,2295
+LMG,LMG_CH14Lock,1936,2296
+LMG,LMG_CH14LockStatus,1937,2297
+LMG,LMG_CH14SummerActive,1938,2298
+LMG,LMG_CH14AmbientLux,1939,2299
+LMG,LMG_CH14DayNight,1940,2300
+LMG,LMG_CH14AdaptiveActive,1941,2301
+LMG,LMG_CH14StatusCombined,1942,2302
+LMG,LMG_CH14LockColor,1943,2303
+LMG,LMG_CH14LockBrightness,1944,2304
+LMG,LMG_CH14PreviewMinutes,1945,2305
+LMG,LMG_CH14PreviewColorTemp,1946,2306
+LMG,LMG_CH14PreviewBrightness,1947,2307
+LMG,LMG_CH14DayProgress,1948,2308
+LMG,LMG_CH14DayPhase,1949,2309
+LMG,LMG_CH14ExtBrightnessPercent,1950,2310
+LMG,LMG_CH14ExtBrightnessLux,1951,2311
+LMG,LMG_CH14ExtColorTempKelvin,1952,2312
+LMG,LMG_CH14ExtColorTempScalar,1953,2313
+LMG,LMG_CH14Reserve1,1954,2314
+LMG,LMG_CH14Reserve2,1955,2315
+LMG,LMG_CH15StatusBrightness,1956,2316
+LMG,LMG_CH15StatusColorTemp,1957,2317
+LMG,LMG_CH15Lock,1958,2318
+LMG,LMG_CH15LockStatus,1959,2319
+LMG,LMG_CH15SummerActive,1960,2320
+LMG,LMG_CH15AmbientLux,1961,2321
+LMG,LMG_CH15DayNight,1962,2322
+LMG,LMG_CH15AdaptiveActive,1963,2323
+LMG,LMG_CH15StatusCombined,1964,2324
+LMG,LMG_CH15LockColor,1965,2325
+LMG,LMG_CH15LockBrightness,1966,2326
+LMG,LMG_CH15PreviewMinutes,1967,2327
+LMG,LMG_CH15PreviewColorTemp,1968,2328
+LMG,LMG_CH15PreviewBrightness,1969,2329
+LMG,LMG_CH15DayProgress,1970,2330
+LMG,LMG_CH15DayPhase,1971,2331
+LMG,LMG_CH15ExtBrightnessPercent,1972,2332
+LMG,LMG_CH15ExtBrightnessLux,1973,2333
+LMG,LMG_CH15ExtColorTempKelvin,1974,2334
+LMG,LMG_CH15ExtColorTempScalar,1975,2335
+LMG,LMG_CH15Reserve1,1976,2336
+LMG,LMG_CH15Reserve2,1977,2337
+LMG,LMG_CH16StatusBrightness,1978,2338
+LMG,LMG_CH16StatusColorTemp,1979,2339
+LMG,LMG_CH16Lock,1980,2340
+LMG,LMG_CH16LockStatus,1981,2341
+LMG,LMG_CH16SummerActive,1982,2342
+LMG,LMG_CH16AmbientLux,1983,2343
+LMG,LMG_CH16DayNight,1984,2344
+LMG,LMG_CH16AdaptiveActive,1985,2345
+LMG,LMG_CH16StatusCombined,1986,2346
+LMG,LMG_CH16LockColor,1987,2347
+LMG,LMG_CH16LockBrightness,1988,2348
+LMG,LMG_CH16PreviewMinutes,1989,2349
+LMG,LMG_CH16PreviewColorTemp,1990,2350
+LMG,LMG_CH16PreviewBrightness,1991,2351
+LMG,LMG_CH16DayProgress,1992,2352
+LMG,LMG_CH16DayPhase,1993,2353
+LMG,LMG_CH16ExtBrightnessPercent,1994,2354
+LMG,LMG_CH16ExtBrightnessLux,1995,2355
+LMG,LMG_CH16ExtColorTempKelvin,1996,2356
+LMG,LMG_CH16ExtColorTempScalar,1997,2357
+LMG,LMG_CH16Reserve1,1998,2358
+LMG,LMG_CH16Reserve2,1999,2359
+BI,BI_Channel1Output,2000,2400
+BI,BI_Channel2Output,2001,2401
+BTN,BTN_1Lock,2010,2410
+BTN,BTN_1In1,2011,2411
+BTN,BTN_1In2,2012,2412
+BTN,BTN_1Out1Status,2013,2413
+BTN,BTN_1Out2Status,2014,2414
+BTN,BTN_1Out3Status,2015,2415
+BTN,BTN_1Out1,2016,2416
+BTN,BTN_1Out2,2017,2417
+BTN,BTN_1Out3,2018,2418
+BTN,BTN_1Out4,2019,2419
+BTN,BTN_1Out5,2020,2420
+BTN,BTN_1Out6,2021,2421
+BTN,BTN_2Lock,2022,2422
+BTN,BTN_2In1,2023,2423
+BTN,BTN_2In2,2024,2424
+BTN,BTN_2Out1Status,2025,2425
+BTN,BTN_2Out2Status,2026,2426
+BTN,BTN_2Out3Status,2027,2427
+BTN,BTN_2Out1,2028,2428
+BTN,BTN_2Out2,2029,2429
+BTN,BTN_2Out3,2030,2430
+BTN,BTN_2Out4,2031,2431
+BTN,BTN_2Out5,2032,2432
+BTN,BTN_2Out6,2033,2433
+BTN,BTN_3Lock,2034,2434
+BTN,BTN_3In1,2035,2435
+BTN,BTN_3In2,2036,2436
+BTN,BTN_3Out1Status,2037,2437
+BTN,BTN_3Out2Status,2038,2438
+BTN,BTN_3Out3Status,2039,2439
+BTN,BTN_3Out1,2040,2440
+BTN,BTN_3Out2,2041,2441
+BTN,BTN_3Out3,2042,2442
+BTN,BTN_3Out4,2043,2443
+BTN,BTN_3Out5,2044,2444
+BTN,BTN_3Out6,2045,2445
+BTN,BTN_4Lock,2046,2446
+BTN,BTN_4In1,2047,2447
+BTN,BTN_4In2,2048,2448
+BTN,BTN_4Out1Status,2049,2449
+BTN,BTN_4Out2Status,2050,2450
+BTN,BTN_4Out3Status,2051,2451
+BTN,BTN_4Out1,2052,2452
+BTN,BTN_4Out2,2053,2453
+BTN,BTN_4Out3,2054,2454
+BTN,BTN_4Out4,2055,2455
+BTN,BTN_4Out5,2056,2456
+BTN,BTN_4Out6,2057,2457
+Removed legacy segment 1,NEO_1HSV,621,
+Removed legacy segment 1,NEO_1HSVState,622,
+Removed legacy segment 1,NEO_1HSVRel,637,
+Removed legacy segment 2,NEO_2HSV,686,
+Removed legacy segment 2,NEO_2HSVState,687,
+Removed legacy segment 2,NEO_2HSVRel,702,
+Removed legacy segment 3,NEO_3HSV,751,
+Removed legacy segment 3,NEO_3HSVState,752,
+Removed legacy segment 3,NEO_3HSVRel,767,
+Removed legacy segment 4,NEO_4HSV,816,
+Removed legacy segment 4,NEO_4HSVState,817,
+Removed legacy segment 4,NEO_4HSVRel,832,
+Removed legacy segment 5,NEO_5HSV,881,
+Removed legacy segment 5,NEO_5HSVState,882,
+Removed legacy segment 5,NEO_5HSVRel,897,
+Removed legacy segment 6,NEO_6HSV,946,
+Removed legacy segment 6,NEO_6HSVState,947,
+Removed legacy segment 6,NEO_6HSVRel,962,
+Removed legacy segment 7,NEO_7HSV,1011,
+Removed legacy segment 7,NEO_7HSVState,1012,
+Removed legacy segment 7,NEO_7HSVRel,1027,
+Removed legacy segment 8,NEO_8HSV,1076,
+Removed legacy segment 8,NEO_8HSVState,1077,
+Removed legacy segment 8,NEO_8HSVRel,1092,
+Removed legacy segment 9,NEO_9HSV,1141,
+Removed legacy segment 9,NEO_9HSVState,1142,
+Removed legacy segment 9,NEO_9HSVRel,1157,
+Removed legacy segment 10,NEO_10HSV,1206,
+Removed legacy segment 10,NEO_10HSVState,1207,
+Removed legacy segment 10,NEO_10HSVRel,1222,
+Removed legacy segment 11,NEO_11HSV,1271,
+Removed legacy segment 11,NEO_11HSVState,1272,
+Removed legacy segment 11,NEO_11HSVRel,1287,
+Removed legacy segment 12,NEO_12HSV,1336,
+Removed legacy segment 12,NEO_12HSVState,1337,
+Removed legacy segment 12,NEO_12HSVRel,1352,
+Removed legacy segment 13,NEO_13HSV,1401,
+Removed legacy segment 13,NEO_13HSVState,1402,
+Removed legacy segment 13,NEO_13HSVRel,1417,
+Removed legacy segment 14,NEO_14HSV,1466,
+Removed legacy segment 14,NEO_14HSVState,1467,
+Removed legacy segment 14,NEO_14HSVRel,1482,
+Removed legacy segment 15,NEO_15HSV,1531,
+Removed legacy segment 15,NEO_15HSVState,1532,
+Removed legacy segment 15,NEO_15HSVRel,1547,
+Removed legacy segment 16,NEO_16HSV,1596,
+Removed legacy segment 16,NEO_16HSVState,1597,
+Removed legacy segment 16,NEO_16HSVRel,1612,
