@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compose the isolated input prototype and package its unsigned XKNX product."""
 import argparse
+import os
 from copy import deepcopy
 from pathlib import Path
 import re
@@ -106,7 +107,22 @@ def package(root=ROOT, application="NeoPixel-InputTest"):
     out.mkdir(parents=True, exist_ok=True)
     product = out / f"{application}-xknx.knxprod"
     mid = manufacturer.get("RefId")
+    # XKNX needs the standard master dictionary even for unsigned products.
+    master = Path(os.environ.get("KNX_MASTER_XML", root.parent / "Kaenx-Konnect/Assets/knx_master.xml"))
+    if not master.is_file():
+        raise FileNotFoundError("Set KNX_MASTER_XML to the standard knx_master.xml before packaging")
+    ET.parse(master)  # Refuse a corrupt dictionary before creating the archive.
+    baggage_roots = [root / f"src/{application}.baggages", root / "release/data/NeoPixel.baggages"]
+    baggages = manufacturer.find(f"{{{NS}}}Baggages")
+    assets = {}
+    for baggage in ([] if baggages is None else baggages):
+        relative = Path(baggage.get("TargetPath", "").replace("\\", "/")) / baggage.get("Name")
+        asset = next((base / relative for base in baggage_roots if (base / relative).is_file()), None)
+        if asset is None:
+            raise FileNotFoundError(f"Missing referenced baggage: {relative}")
+        assets[relative.as_posix()] = asset
     with ZipFile(product, "w", ZIP_DEFLATED) as archive:
+        archive.write(master, "knx_master.xml")
         for tag, filename in [("Catalog", "Catalog.xml"), ("Hardware", "Hardware.xml"),
                               ("Baggages", "Baggages.xml"), ("ApplicationPrograms", app.get("Id") + ".xml")]:
             node = manufacturer.find(f"{{{NS}}}{tag}")
@@ -116,9 +132,8 @@ def package(root=ROOT, application="NeoPixel-InputTest"):
             dest = ET.SubElement(ET.SubElement(document, f"{{{NS}}}ManufacturerData"), manufacturer.tag, manufacturer.attrib)
             dest.append(deepcopy(node))
             archive.writestr(mid + "/" + filename, ET.tostring(document, encoding="utf-8", xml_declaration=True))
-        for file in (root / f"src/{application}.baggages").rglob("*"):
-            if file.is_file():
-                archive.write(file, mid + "/Baggages/" + file.relative_to(root / f"src/{application}.baggages").as_posix())
+        for relative, asset in assets.items():
+            archive.write(asset, mid + "/Baggages/" + relative)
     print(f"Unsigned XKNX product: {product}")
 
 
