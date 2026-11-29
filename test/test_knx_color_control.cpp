@@ -2,6 +2,10 @@
 #include <cassert>
 using namespace KnxColorControl;
 int main() {
+ assert(cctPosition(2700,2700,6500)==0 && cctPosition(6500,2700,6500)==255);
+ assert(cctPosition(4000,2700,6500)==87 && cctPosition(1000,2700,6500)==0);
+ assert(cctPosition(9000,2700,6500)==255 && cctPosition(4000,6500,2700)==0);
+ for(unsigned i=0;i<256;++i) assert(cctPosition(cctKelvin(i,2700,6500),2700,6500)==i);
  uint8_t mask; bool starts;
  uint8_t rgb[]={9,0,1}; assert(relative(rgb,3,false,mask,starts)&&mask==14&&starts);
  uint8_t rgbw[]={9,0,1,0,10}; assert(relative(rgbw,5,true,mask,starts)&&mask==10&&starts);

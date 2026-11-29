@@ -70,6 +70,8 @@ struct Segment {
     void setPrimaryColor(uint8_t r,uint8_t g,uint8_t b,uint8_t w,uint8_t c) {
         config.colours[0]=r;config.colours[1]=g;config.colours[2]=b;config.colours[3]=w;config.colours[4]=c;
     }
+    void setPrimaryRGB(uint8_t r,uint8_t g,uint8_t b) { config.colours[0]=r;config.colours[1]=g;config.colours[2]=b; }
+    void setPrimaryWhiteChannels(uint8_t w,uint8_t c) { config.colours[3]=w;config.colours[4]=c;config.primaryKelvin=0; }
     void setSecondaryColor(uint8_t r,uint8_t g,uint8_t b,uint8_t w,uint8_t c) {
         config.colours[5]=r;config.colours[6]=g;config.colours[7]=b;config.colours[8]=w;config.colours[9]=c;
     }
@@ -93,6 +95,7 @@ struct VirtualStrip { uint8_t channels = 5; uint8_t getBytesPerLed() const { ret
 struct NeoPixelBusModule {
     struct SegmentConfig {
         enum { NONE = 0 };
+        void cancelDimming() { activeDimming=NONE; }
         Segment* segment = nullptr;
         bool savedValid=false,suspendedByPower=false,locked=false,localOverride=false,hsvTracked=true,savedEffectValid=false,savedLastWasEffect=false;
         uint8_t syncMode=0, activeDimming=1, savedEffectType=0, savedBrightness=100, savedSceneNumber=2, savedPower=1;

@@ -14,6 +14,7 @@ def check(variant):
     objects = {}
     reserved = {}
     names = {}
+    attributes = {}
     for _, element in ET.iterparse(path, events=('end',)):
         if element.tag.endswith('}ComObject'):
             number, name = int(element.get('Number')), element.get('Name')
@@ -22,6 +23,7 @@ def check(variant):
                 reserved[name] = dict(element.attrib)
             objects[number] = name
             names[name] = number
+            attributes[name] = dict(element.attrib)
         element.clear()
     additions = ['CCTRel', 'SecondaryRGB', 'SecondaryRGBState', 'SecondaryWW',
                  'SecondaryWWState', 'SecondaryCW', 'SecondaryCWState']
@@ -31,11 +33,19 @@ def check(variant):
         assert all(objects[n].startswith(f'NEO_{segment}') for n in range(first, first + 65))
         for offset, suffix in enumerate(additions, 53):
             assert names[f'NEO_{segment}{suffix}'] == first + offset
-        for slot in range(1, 6):
-            name = f'NEO_{segment}Reserve{slot}'
-            assert names[name] == first + 59 + slot
-            assert all(reserved[name][flag] == 'Disabled' for flag in
-                       ('ReadFlag', 'WriteFlag', 'CommunicationFlag', 'TransmitFlag', 'UpdateFlag', 'ReadOnInitFlag'))
+        for slot, suffix in enumerate(['CCTPercentState', 'HueState', 'SaturationState', 'ValueState', 'CCTPercent'], 60):
+            assert names[f'NEO_{segment}{suffix}'] == first + slot
+            item = attributes[f'NEO_{segment}{suffix}']
+            assert item['DatapointType'] == ('DPST-5-3' if suffix == 'HueState' else 'DPST-5-1')
+            assert item['ObjectSize'] == '1 Byte'
+            status = suffix != 'CCTPercent'
+            assert item['WriteFlag'] == ('Disabled' if status else 'Enabled')
+            assert item['ReadFlag'] == ('Enabled' if status else 'Disabled')
+        for suffix, dpt, size in [('RGBRel','DPST-254-600','3 Bytes'), ('RGBWRel','DPST-252-600','5 Bytes')]:
+            item = attributes[f'NEO_{segment}{suffix}']
+            assert item['DatapointType'] == dpt and item['ObjectSize'] == size
+        for suffix in ['HSV','HSVState','HSVRel']:
+            assert attributes[f'NEO_{segment}{suffix}']['CommunicationFlag'] == 'Disabled'
     assert not any(name.startswith('NEOC_') for name in names)
     lmg = [number for number, name in objects.items() if name.startswith('LMG_')]
     assert min(lmg) == 1642 and max(lmg) == 1999, lmg
@@ -43,9 +53,13 @@ def check(variant):
     template = ET.parse(ROOT / 'src/NeoPixel.Segment.templ.xml')
     ns = {'k': 'http://knx.org/xml/project/20'}
     refs = template.findall('.//k:ComObjectRef', ns)
-    assert not any(re.search(r'%CC%0(?:65|66|67|68|69)$', ref.get('RefId')) for ref in refs)
+    assert all(any(ref.get("RefId").endswith(f"%CC%{slot:03d}") for ref in refs) for slot in range(65,70))
+    parameters = template.findall('.//k:Parameters/k:Union/k:Parameter', ns)
+    duration = next(p for p in parameters if p.get('Name') == 'NEO%C%DimmingSeconds')
+    assert duration.get('Offset') == '695'
+    assert not any(p.get('Offset') == '695' and p is not duration for p in parameters)
     assert max(objects) == 2057  # BI/BTN unchanged; the reserve does not raise the table maximum.
-    print(f'{variant}: all 16 segments have 60 consecutive controls + five disabled reserve slots; no KO number collisions')
+    print(f'{variant}: all 16 segments have 65 consecutive objects including CCT/HSV feedback; no KO number collisions')
 
 
 if __name__ == '__main__':

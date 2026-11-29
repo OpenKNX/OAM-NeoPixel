@@ -75,9 +75,13 @@ int main() {
     assert(segment.color.ww+segment.color.cw==100);
     assert(controller.step(255));assert(cfg.dimmingCctPosition==255 && segment.color.cw==100);
     assert(controller.step(-255));assert(cfg.dimmingCctPosition==0 && segment.color.ww==100);
+    module.applyCct(0,4350,400);assert(segment.color.ww+segment.color.cw==400);
+    module.applyCct(0,4350,0);assert(segment.color.ww==0 && segment.color.cw==0 && segment.color.primaryKelvin==4350);
     // Three outputs with disjoint ranges fall back to the first native output's full range.
     module._virtualStripConfiguration.push_back({3,10,10});module.cctRange(0,warm,cool);
     assert(warm==2200 && cool==6000);
+    first.warm=6500;first.cool=2700;module._virtualStripConfiguration={{0,10,10}};
+    module.cctRange(0,warm,cool);assert(warm==2700 && cool==6500);
 }
 '''
 
@@ -90,7 +94,7 @@ def main():
         reference = '%AID%_UP-%TT%9%C%' + suffix + '_R-%TT%9%C%' + suffix + '01'
         assert reference in controls and reference not in calculations
     source = (ROOT / 'src/NeoPixelModule.cpp').read_text()
-    helpers = source[source.index('void NeoPixelBusModule::cctRange('):source.index('bool NeoPixelBusModule::processColourKo(')]
+    helpers = source[source.index('void NeoPixelBusModule::cctRange('):source.index('void NeoPixelBusModule::applyWhiteLevel(')]
     controller = (ROOT / 'src/SegmentController.cpp').read_text()
     step = controller[controller.index('            case NeoPixelBusModule::SegmentConfig::CCT:'):controller.index('            case NeoPixelBusModule::SegmentConfig::RED:')]
     step = 'bool SegmentController::step(int16_t delta) { auto& segConfig=_module->_segments[0]; bool stepDone=false; switch(NeoPixelBusModule::SegmentConfig::CCT) {\n' + step + '} return stepDone; }\n'
