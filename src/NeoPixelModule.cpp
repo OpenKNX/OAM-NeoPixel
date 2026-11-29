@@ -1780,7 +1780,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 if (koIndex == NEO_KoR) r = value;
                 else if (koIndex == NEO_KoG) g = value;
                 else b = value;
-                targetSegment->setPrimaryColor(r, g, b, pc.ww(), pc.cw());
+                targetSegment->setPrimaryRGB(r, g, b);
                 logInfoP("Segment %d: R=%d G=%d B=%d", channel, r, g, b);
                 break;
             }
@@ -1808,7 +1808,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                     const EffectConfig& pcW = targetSegment->getConfig();
                     const uint8_t r = pcW.r(), g = pcW.g(), b = pcW.b();
                     // A generic white command is neutral white on an RGBCCT strip (WW + CW)
-                    setPrimaryColorOneWhite(targetSegment, r, g, b, white);
+                    targetSegment->setPrimaryWhiteLevel(white);
                     logInfoP("Segment %d: Updated primary color (White=%d)", channel, white);
                 }
 
@@ -1865,7 +1865,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 cfg.savedValid = true;
 
                 // Always update primary color so running effects can use it immediately
-                targetSegment->setPrimaryColor(r, g, b, targetSegment->getConfig().ww(), targetSegment->getConfig().cw());
+                targetSegment->setPrimaryRGB(r, g, b);
                 logInfoP("Segment %d: Updated primary color (Hue)", channel);
 
                 // Store and persist HSV values
@@ -1910,7 +1910,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 cfg.savedValid = true;
 
                 // Always update primary color so running effects can use it immediately
-                targetSegment->setPrimaryColor(r, g, b, targetSegment->getConfig().ww(), targetSegment->getConfig().cw());
+                targetSegment->setPrimaryRGB(r, g, b);
                 logInfoP("Segment %d: Updated primary color (Saturation)", channel);
 
                 // Store HSV values
@@ -1950,7 +1950,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 cfg.savedValid = true;
 
                 // Always update primary color so running effects can use it immediately
-                targetSegment->setPrimaryColor(r, g, b, targetSegment->getConfig().ww(), targetSegment->getConfig().cw());
+                targetSegment->setPrimaryRGB(r, g, b);
                 logInfoP("Segment %d: Updated primary color (Value)", channel);
 
                 // Store HSV values
@@ -2023,7 +2023,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 cfg.savedValid = true;
 
                 // Always update primary color so running effects can use it immediately
-                targetSegment->setPrimaryColor(r, g, b, targetSegment->getConfig().ww(), targetSegment->getConfig().cw());
+                targetSegment->setPrimaryRGB(r, g, b);
                 logInfoP("Segment %d: Updated primary color (HSV)", channel);
 
                 // Base of the single H/S/V objects and of H/S/V dimming (hsvTracked is set above)

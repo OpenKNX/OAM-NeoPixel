@@ -140,7 +140,7 @@ void SegmentController::processActiveDimming()
                     // Base: the configured primary colour (pixel 0 is brightness-scaled and black when off)
                     const EffectConfig& pc = seg->getConfig();
                     int16_t newW = constrain((int16_t)pc.w() + delta, 0, 255);
-                    seg->setPrimaryColor(pc.r(), pc.g(), pc.b(), (uint8_t)newW);
+                    seg->setPrimaryWhiteLevel(newW);
                 }
                 else if (bytesPerLed == 5)
                 {
@@ -149,12 +149,12 @@ void SegmentController::processActiveDimming()
                     if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::COOL_WHITE)
                     {
                         int16_t newCW = constrain((int16_t)pc.cw() + delta, 0, 255);
-                        seg->setPrimaryColor(pc.r(), pc.g(), pc.b(), pc.ww(), (uint8_t)newCW);
+                        seg->setPrimaryWhiteChannels(pc.ww(), newCW);
                     }
                     else if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::WARM_WHITE)
                     {
                         int16_t newWW = constrain((int16_t)pc.ww() + delta, 0, 255);
-                        seg->setPrimaryColor(pc.r(), pc.g(), pc.b(), (uint8_t)newWW, pc.cw());
+                        seg->setPrimaryWhiteChannels(newWW, pc.cw());
                     }
                     else
                     {
@@ -178,7 +178,7 @@ void SegmentController::processActiveDimming()
                         const int16_t newCW = std::min<int16_t>(255, (int16_t)(newSum - newWW));
                         segConfig.dimmingWhiteWW = newWW;
                         segConfig.dimmingWhiteCW = newCW;
-                        seg->setPrimaryColor(pc.r(), pc.g(), pc.b(), (uint8_t)newWW, (uint8_t)newCW);
+                        seg->setPrimaryWhiteLevel(newSum);
                     }
                 }
                 break;
@@ -222,14 +222,7 @@ void SegmentController::processActiveDimming()
                     segConfig.currentV = v;
                     segConfig.hsvTracked = true;
 
-                    // Preserve white channel(s) when changing RGB
-                    uint8_t bytesPerLed = seg->getVirtualStrip()->getBytesPerLed();
-                    if (bytesPerLed == 5)
-                        seg->setPrimaryColor(newR, newG, newB, pc.ww(), pc.cw());
-                    else if (bytesPerLed == 4)
-                        seg->setPrimaryColor(newR, newG, newB, pc.w());
-                    else
-                        seg->setPrimaryColor(newR, newG, newB, pc.w());
+                    seg->setPrimaryRGB(newR, newG, newB);
                 }
                 break;
             }
@@ -463,13 +456,7 @@ void SegmentController::applyColorChannelDimming(Segment* seg, uint8_t colorChan
     uint8_t rgb[3] = {pc.r(), pc.g(), pc.b()};
     rgb[colorChannel] = (uint8_t)constrain((int16_t)rgb[colorChannel] + delta, 0, 255);
 
-    const uint8_t bytesPerLed = seg->getVirtualStrip()->getBytesPerLed();
-    if (bytesPerLed == 5) // RGBCCT
-        seg->setPrimaryColor(rgb[0], rgb[1], rgb[2], pc.ww(), pc.cw());
-    else if (bytesPerLed == 4) // RGBW
-        seg->setPrimaryColor(rgb[0], rgb[1], rgb[2], pc.w());
-    else // RGB: W is not shown, but kept like the absolute colour KOs do (sync byte 6)
-        seg->setPrimaryColor(rgb[0], rgb[1], rgb[2], pc.w());
+    seg->setPrimaryRGB(rgb[0], rgb[1], rgb[2]);
 }
 
 void SegmentController::processColorChannelKo(uint8_t channel, GroupObject& ko, uint8_t colorValue, uint8_t colorChannel, const char* channelName)
