@@ -38,7 +38,7 @@ struct NeoPixelBusModule {
         Segment* segment;
         bool savedLastWasEffect=false;
         uint16_t dimmingCctPosition=0;
-        uint8_t dimmingCctLevel=255;
+        uint16_t dimmingCctLevel=255;
         uint8_t brightness=91;
     };
     struct Mapping { size_t physicalStripIndex; uint16_t virtualStartPosition, ledCount; };
@@ -47,7 +47,7 @@ struct NeoPixelBusModule {
     std::vector<Strip*> _physicalStrips;
     Strip* _virtualStrip;
     void cctRange(size_t,uint16_t&,uint16_t&) const;
-    void applyCct(size_t,uint16_t,uint8_t=255);
+    void applyCct(size_t,uint16_t,uint16_t=255);
     void captureDirectColor(size_t) {}
     void queueStatus(size_t,bool) {}
 };

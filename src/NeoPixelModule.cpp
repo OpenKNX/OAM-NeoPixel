@@ -791,7 +791,8 @@ bool NeoPixelBusModule::deferKo(GroupObject& ko, uint16_t koNumber)
     if (!_startupRestoreDone &&
         (koIndex == NEO_KoBriRel || koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
          koIndex == NEO_KoWRel || koIndex == NEO_KoWWRel || koIndex == NEO_KoCWRel || koIndex == NEO_KoHRel ||
-         koIndex == NEO_KoSRel || koIndex == NEO_KoVRel))
+         koIndex == NEO_KoSRel || koIndex == NEO_KoVRel || koIndex == NEO_KoRGBRel ||
+         koIndex == NEO_KoRGBWRel || koIndex == NEO_KoHSVRel))
         return false;
 
 #ifdef NEO_KoSyncChain
@@ -1486,7 +1487,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
     #ifdef NEO_KoSyncChain
             syncKo = emKoIndex == NEO_KoSyncChain;
     #endif
-            // Effektkette slave: a local controlling KO overrides the master (policy "Lokal hat Vorrang")
+            // A local controlling KO overrides the sync master.
             if (!statusKo && !syncKo && _segments[emChannel].syncMode == 2) _segments[emChannel].localOverride = true;
             switch (emKoIndex)
             {
@@ -1757,17 +1758,53 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             }
         }
 
+        // Validate compound payloads before takeover, white policy or saved-scene changes.
+        bool compoundStarts = false;
+        uint8_t compoundMask = 0;
+        const bool compoundRelative = koIndex == NEO_KoRGBRel || koIndex == NEO_KoRGBWRel;
+        if ((compoundRelative && !KnxColorControl::relative(ko.valueRef(), ko.valueSize(), koIndex == NEO_KoRGBWRel, compoundMask, compoundStarts)) ||
+            (koIndex == NEO_KoRGBW && !KnxColorControl::absoluteWhite(ko.valueRef(), ko.valueSize())) ||
+            koIndex == NEO_KoHSVRel || koIndex == NEO_KoHSV)
+        {
+            _channelIndex = oldChannelIndex;
+            return;
+        }
+        if ((compoundRelative && !compoundMask) || (koIndex == NEO_KoRGBW && !ko.valueRef()[5]))
+        {
+            _channelIndex = oldChannelIndex;
+            return;
+        }
+
         const bool segmentStatusKo = koIndex == NEO_KoSegmentPowerState || koIndex == NEO_KoSegmentBrightnessState ||
                                      koIndex == NEO_KoCCTState || koIndex == NEO_KoFxState || koIndex == NEO_KoSceneState ||
                                      koIndex == NEO_KoRGBState || koIndex == NEO_KoHSVState || koIndex == NEO_KoRGBWState ||
                                      koIndex == NEO_KoHCLState;
 
         // A DPT 3.007 stop telegram (step code 0, button released) carries no command: no takeover, no override.
-        const bool dpt3Stop = (koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
+        const bool dpt3Stop = (compoundRelative && !compoundStarts) || (koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
                                koIndex == NEO_KoWRel || koIndex == NEO_KoWWRel || koIndex == NEO_KoCWRel ||
                                koIndex == NEO_KoHRel || koIndex == NEO_KoSRel || koIndex == NEO_KoVRel ||
                                koIndex == NEO_KoFxRel || koIndex == NEO_KoBriRel || koIndex == NEO_KoCueRel) &&
                               (ko.valueRef()[0] & 0x07) == 0;
+
+        if (dpt3Stop)
+        {
+            const SegmentConfig::DimmingChannel channels[] = {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE, SegmentConfig::WHITE};
+            if (compoundRelative)
+            {
+                for (unsigned c = 0; c < (koIndex == NEO_KoRGBWRel ? 4u : 3u); ++c)
+                    if (compoundMask & (8u >> c)) _segments[channel].cancelDimming(channels[c]);
+            }
+            else
+            {
+                const int objects[] = {NEO_KoBriRel, NEO_KoRRel, NEO_KoGRel, NEO_KoBRel, NEO_KoWRel, NEO_KoWWRel, NEO_KoCWRel, NEO_KoHRel, NEO_KoSRel, NEO_KoVRel};
+                for (unsigned c = 0; c < 10; ++c)
+                    if (koIndex == objects[c]) _segments[channel].cancelDimming(static_cast<SegmentConfig::DimmingChannel>(c + 1));
+            }
+            queueStatus(channel + 1, false);
+            _channelIndex = oldChannelIndex;
+            return;
+        }
 
         // Effektkette slave: a local controlling KO overrides the master (policy "Lokal hat Vorrang")
         if (!segmentStatusKo && !dpt3Stop && koIndex != NEO_KoLock && _segments[channel].syncMode == 2)
@@ -1806,6 +1843,19 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 
         if (_segments[channel].isDimming(SegmentConfig::CCT) && !segmentStatusKo && !dpt3Stop)
             _segments[channel].cancelDimming(SegmentConfig::CCT);
+
+        if (!segmentStatusKo)
+        {
+            const int objects[] = {NEO_KoSegmentBrightness, NEO_KoR, NEO_KoG, NEO_KoB, NEO_KoW, NEO_KoWW, NEO_KoCW, NEO_KoH, NEO_KoS, NEO_KoV};
+            for (unsigned c = 0; c < 10; ++c)
+                if (koIndex == objects[c]) _segments[channel].cancelDimming(static_cast<SegmentConfig::DimmingChannel>(c + 1));
+            if (koIndex == NEO_KoRGB)
+                for (auto c : {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE, SegmentConfig::HUE, SegmentConfig::SATURATION, SegmentConfig::VALUE})
+                    _segments[channel].cancelDimming(c);
+            if (koIndex == NEO_KoCCT || koIndex == NEO_KoW)
+                for (auto c : {SegmentConfig::WHITE, SegmentConfig::WARM_WHITE, SegmentConfig::COOL_WHITE, SegmentConfig::CCT})
+                    _segments[channel].cancelDimming(c);
+        }
 
         switch (koIndex)
         {
@@ -2353,71 +2403,23 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 
             // Warm White and Cool White control
             case NEO_KoWW:
-            {
-                uint8_t ww = ko.value(DPT_Value_1_Ucount); // 5.010
-                // logDebugP("Segment %d Warm White: %d", channel, ww);
-
-                // This KO selects warm white directly. Clear RGB and cool white
-                // so stale values cannot turn a direct WW command into a mix.
-                targetSegment->setPrimaryColor(0, 0, 0, ww, 0);
-
-                // Keep the Solid restore state in sync with the live colour.
-                SegmentConfig& cfg = _segments[channel];
-                cfg.savedR = 0;
-                cfg.savedG = 0;
-                cfg.savedB = 0;
-                cfg.savedWW = ww;
-                cfg.savedCW = 0;
-                cfg.savedValid = true;
-                cfg.savedLastWasEffect = false;
+                targetSegment->setPrimaryWhiteChannels(ko.value(DPT_Value_1_Ucount), targetSegment->getConfig().cw());
                 break;
-            }
-
             case NEO_KoCW:
-            {
-                uint8_t cw = ko.value(DPT_Value_1_Ucount); // 5.010
-                // logDebugP("Segment %d Cool White: %d", channel, cw);
-
-                // This KO selects cool white directly. Clear RGB and warm white
-                // so stale values cannot turn a direct CW command into a mix.
-                targetSegment->setPrimaryColor(0, 0, 0, 0, cw);
-
-                // Keep the Solid restore state in sync with the live colour.
-                SegmentConfig& cfg = _segments[channel];
-                cfg.savedR = 0;
-                cfg.savedG = 0;
-                cfg.savedB = 0;
-                cfg.savedWW = 0;
-                cfg.savedCW = cw;
-                cfg.savedValid = true;
-                cfg.savedLastWasEffect = false;
+                targetSegment->setPrimaryWhiteChannels(targetSegment->getConfig().ww(), ko.value(DPT_Value_1_Ucount));
                 break;
-            }
 
             // RGBW combined control
             case NEO_KoRGBW:
             {
-                uint32_t rgbw = ko.value(DPT_Colour_RGBW);
-                uint8_t r = (rgbw >> 24) & 0xFF; // RGBW
-                uint8_t g = (rgbw >> 16) & 0xFF;
-                uint8_t b = (rgbw >> 8) & 0xFF;
-                uint8_t w = rgbw & 0xFF;
-                // logDebugP("Segment %d RGBW: R=%d G=%d B=%d W=%d", channel, r, g, b, w);
-
-                // Store in config and apply (one white value, split on RGBCCT)
-                setPrimaryColorOneWhite(targetSegment, r, g, b, w);
-
-                // Persist desired static color for power-restore
-                {
-                    SegmentConfig& cfg = _segments[channel];
-                    cfg.savedR = r;
-                    cfg.savedG = g;
-                    cfg.savedB = b;
-                    cfg.savedWW = w;
-                    cfg.savedValid = true;
-                    cfg.savedLastWasEffect = false;
-                }
-
+                const uint8_t* data = ko.valueRef();
+                const auto color = targetSegment->getConfig();
+                const uint8_t mask = data[5];
+                targetSegment->setPrimaryRGB(mask & 8 ? data[0] : color.r(), mask & 4 ? data[1] : color.g(), mask & 2 ? data[2] : color.b());
+                if (mask & 1) targetSegment->setPrimaryWhiteLevel(data[3]);
+                const SegmentConfig::DimmingChannel channels[] = {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE, SegmentConfig::WHITE};
+                for (unsigned c = 0; c < 4; ++c) if (mask & (8u >> c)) _segments[channel].cancelDimming(channels[c]);
+                _segments[channel].savedLastWasEffect = false;
                 break;
             }
 
@@ -2508,149 +2510,18 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             }
 
             case NEO_KoRGBRel:
-            {
-                // RGB relative control - expects 3-byte RGB value with relative changes
-                uint32_t rgbRel = ko.value(DPT_Colour_RGB);
-                uint8_t rRel = (rgbRel >> 16) & 0xFF;
-                uint8_t gRel = (rgbRel >> 8) & 0xFF;
-                uint8_t bRel = rgbRel & 0xFF;
-
-                // Get current RGB values
-                uint8_t currentR = targetSegment->getConfig().r();
-                uint8_t currentG = targetSegment->getConfig().g();
-                uint8_t currentB = targetSegment->getConfig().b();
-                uint8_t currentW = targetSegment->getConfig().w();
-
-                // Apply relative changes (treating 128 as no change, <128 as decrease, >128 as increase)
-                int16_t newR = currentR + ((int16_t)rRel - 128);
-                int16_t newG = currentG + ((int16_t)gRel - 128);
-                int16_t newB = currentB + ((int16_t)bRel - 128);
-
-                // Constrain to valid range
-                newR = constrain(newR, 0, 255);
-                newG = constrain(newG, 0, 255);
-                newB = constrain(newB, 0, 255);
-
-                // logDebugP("Segment %d RGB Relative: R=%d->%d, G=%d->%d, B=%d->%d", channel,
-                //          currentR, newR, currentG, newG, currentB, newB);
-
-                // Update config and apply
-                targetSegment->setPrimaryColor((uint8_t)newR, (uint8_t)newG, (uint8_t)newB, currentW);
-                break;
-            }
-
-            case NEO_KoHSVRel:
-            {
-                // HSV relative control - expects 3-byte HSV value with relative changes
-                uint32_t hsvRel = ko.value(DPT_Colour_RGB); // Using RGB DPT for 3-byte HSV data
-                uint8_t hRel = (hsvRel >> 16) & 0xFF;       // Hue relative (scaled to 0-255)
-                uint8_t sRel = (hsvRel >> 8) & 0xFF;        // Saturation relative
-                uint8_t vRel = hsvRel & 0xFF;               // Value relative
-
-                // Get current RGB values and convert to HSV
-                uint8_t currentR = targetSegment->getConfig().r();
-                uint8_t currentG = targetSegment->getConfig().g();
-                uint8_t currentB = targetSegment->getConfig().b();
-                uint8_t currentW = targetSegment->getConfig().w();
-
-                // Base on the stored H/S/V while it describes the primary colour (see processActiveDimming)
-                SegmentConfig& cfgHsv = _segments[channel];
-                uint8_t currentH = cfgHsv.currentH, currentS = cfgHsv.currentS, currentV = cfgHsv.currentV;
-                {
-                    uint8_t cr, cg, cb;
-                    ColorHelper::hsvToRGB(currentH, currentS, currentV, cr, cg, cb);
-                    if (!cfgHsv.hsvTracked || cr != currentR || cg != currentG || cb != currentB)
-                        ColorHelper::rgbToHSV(currentR, currentG, currentB, currentH, currentS, currentV);
-                }
-
-                // Apply relative changes (treating 128 as no change, <128 as decrease, >128 as increase)
-                int16_t newH = currentH + ((int16_t)hRel - 128);
-                int16_t newS = currentS + ((int16_t)sRel - 128);
-                int16_t newV = currentV + ((int16_t)vRel - 128);
-
-                // Constrain values to valid ranges
-                if (newH < 0) newH += 256;
-                else if (newH >= 256)
-                    newH -= 256; // Hue wraps around in 0-255 range
-                newS = constrain(newS, 0, 255);
-                newV = constrain(newV, 0, 255);
-
-                logInfoP("Segment %d HSV Relative: H=%d->%d, S=%d->%d, V=%d->%d", channel,
-                         currentH, newH, currentS, newS, currentV, newV);
-
-                // Convert back to RGB and apply
-                uint8_t newR, newG, newB;
-                ColorHelper::hsvToRGB((uint8_t)newH, (uint8_t)newS, (uint8_t)newV, newR, newG, newB);
-
-                // Update config and apply
-                targetSegment->setPrimaryColor(newR, newG, newB, currentW);
-                cfgHsv.currentH = (uint8_t)newH;
-                cfgHsv.currentS = (uint8_t)newS;
-                cfgHsv.currentV = (uint8_t)newV;
-                cfgHsv.hsvTracked = true;
-                break;
-            }
-
             case NEO_KoRGBWRel:
             {
-                // RGBW relative control - expects 4-byte RGBW value with relative changes
-                uint32_t rgbwRel = ko.value(DPT_Colour_RGBW);
-                uint8_t rRel = (rgbwRel >> 24) & 0xFF;
-                uint8_t gRel = (rgbwRel >> 16) & 0xFF;
-                uint8_t bRel = (rgbwRel >> 8) & 0xFF;
-                uint8_t wRel = rgbwRel & 0xFF;
-
-                // Get current RGBW values
-                uint8_t currentR = targetSegment->getConfig().r();
-                uint8_t currentG = targetSegment->getConfig().g();
-                uint8_t currentB = targetSegment->getConfig().b();
-                // One white value: WW + CW on RGBCCT, as the W object and the W status define it
-                const uint8_t currentWW = targetSegment->getConfig().ww(), currentCW = targetSegment->getConfig().cw();
-                const bool dualWhite = _virtualStrip && _virtualStrip->hasDualWhiteChannel();
-                uint8_t currentW = dualWhite ? (uint8_t)std::min<uint16_t>(255, (uint16_t)currentWW + currentCW) : currentWW;
-
-                // Apply relative changes (treating 128 as no change, <128 as decrease, >128 as increase)
-                int16_t newR = currentR + ((int16_t)rRel - 128);
-                int16_t newG = currentG + ((int16_t)gRel - 128);
-                int16_t newB = currentB + ((int16_t)bRel - 128);
-                int16_t newW = currentW + ((int16_t)wRel - 128);
-
-                // Constrain to valid range
-                newR = constrain(newR, 0, 255);
-                newG = constrain(newG, 0, 255);
-                newB = constrain(newB, 0, 255);
-                newW = constrain(newW, 0, 255);
-
-                // Update config and apply. RGBCCT: the white step scales WW + CW and keeps their ratio
-                // (from black split like the W object).
-                if (dualWhite)
-                {
-                    const int16_t sum = (int16_t)currentWW + currentCW;
-                    // Upper end like the white ramp: 255, or above it as far as no channel clips
-                    const int16_t maxCh = std::max<int16_t>(currentWW, currentCW);
-                    const int16_t upper = (sum > 255) ? std::max<int16_t>(sum, (int16_t)(255 * sum / maxCh)) : 255;
-                    const int16_t newSum = constrain((int16_t)(sum + ((int16_t)wRel - 128)), 0, upper);
-                    uint8_t newWW, newCW;
-                    if (sum == 0)
-                    {
-                        newWW = (uint8_t)(newSum / 2);
-                        newCW = (uint8_t)(newSum - newSum / 2);
-                    }
-                    else
-                    {
-                        newWW = (uint8_t)std::min<int16_t>(255, (int16_t)(((int32_t)currentWW * newSum + sum / 2) / sum));
-                        newCW = (uint8_t)std::min<int16_t>(255, (int16_t)(newSum - newWW));
-                    }
-                    targetSegment->setPrimaryColor((uint8_t)newR, (uint8_t)newG, (uint8_t)newB, newWW, newCW);
-                    logInfoP("Segment %d RGBW Relative: R=%d G=%d B=%d WW=%d CW=%d", channel, newR, newG, newB, newWW, newCW);
-                }
-                else
-                {
-                    targetSegment->setPrimaryColor((uint8_t)newR, (uint8_t)newG, (uint8_t)newB, (uint8_t)newW, 0);
-                    logInfoP("Segment %d RGBW Relative: R=%d G=%d B=%d W=%d", channel, newR, newG, newB, newW);
-                }
+                const uint8_t* data = ko.valueRef();
+                const unsigned count = koIndex == NEO_KoRGBWRel ? 4 : 3;
+                const uint8_t mask = count == 4 ? data[4] : 14;
+                const SegmentConfig::DimmingChannel channels[] = {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE, SegmentConfig::WHITE};
+                for (unsigned c = 0; c < count; ++c)
+                    if (mask & (8u >> c)) _segmentController->startStopDimming(channel, channels[c], data[c]);
                 break;
             }
+            case NEO_KoHSVRel:
+                break; // retired proprietary byte-delta protocol; use HRel/SRel/VRel
 
             // Status-only KOs (prevent "Unhandled KO Index" warnings)
             case NEO_KoSegmentPowerState:
@@ -6932,19 +6803,22 @@ void NeoPixelBusModule::cctRange(size_t index, uint16_t& warm, uint16_t& cool) c
     if (warm >= cool) { warm = 2700; cool = 6500; }
 }
 
-void NeoPixelBusModule::applyCct(size_t index, uint16_t kelvin, uint8_t whiteLevel)
+void NeoPixelBusModule::applyCct(size_t index, uint16_t kelvin, uint16_t whiteLevel)
 {
     if (index >= _segments.size() || !_segments[index].segment) return;
     auto& cfg = _segments[index];
     uint16_t warm, cool;
     cctRange(index, warm, cool);
-    if (_virtualStrip && _virtualStrip->hasDualWhiteChannel()) kelvin = std::max(warm, std::min(cool, kelvin));
+    kelvin = std::max(warm, std::min(cool, kelvin));
     uint8_t r = 0, g = 0, b = 0, ww = 0, cw = 0;
     if (_virtualStrip && _virtualStrip->hasDualWhiteChannel())
     {
         ProtocolHelper::kelvinToWWCW(kelvin, ww, cw, warm, cool);
-        cw = (uint16_t(cw) * whiteLevel + 127) / 255;
-        ww = whiteLevel - cw;
+        const uint16_t limit = 255u * 255u / std::max<unsigned>(ww, cw);
+        whiteLevel = std::min(whiteLevel, limit);
+        const uint16_t cold = (uint32_t(cw) * whiteLevel + 127) / 255;
+        cw = cold;
+        ww = whiteLevel - cold;
     }
     else
         ColorHelper::kelvinToRGB(kelvin, r, g, b);
@@ -6987,7 +6861,7 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
                 cctRange(channel, warm, cool);
                 const auto& color = cfg.segment->getConfig();
                 const uint16_t sum = uint16_t(color.ww()) + color.cw();
-                cfg.dimmingCctLevel = sum ? std::min<uint16_t>(255, sum) : 255;
+                cfg.dimmingCctLevel = sum;
                 uint16_t kelvin = color.primaryKelvin;
                 if (!kelvin) kelvin = sum ? warm + (uint32_t(cool - warm) * color.cw()) / sum : (warm + cool) / 2;
                 cfg.dimmingCctPosition = uint32_t(std::max(warm, std::min(cool, kelvin)) - warm) * 255 / (cool - warm);
@@ -7012,7 +6886,7 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
             cfg.segment->setSecondaryColor((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, ww, cw);
             captureDirectColor(channel);
         }
-        hideIfNotVisible(channel);
+        if (!stop) hideIfNotVisible(channel);
         statusAfterCommand(channel + 1);
     }
     _channelIndex = previous;

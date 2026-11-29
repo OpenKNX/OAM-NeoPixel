@@ -610,9 +610,9 @@
               <!-- RGB Status -->
               <ComObject Id="%AID%_O-%TT%%CC%021" Number="%K20%" Name="%C%RGBState"   Text="RGB Status"          FunctionText="NeoPixel Segment %C%: Ausgang, DPT 232.600"          ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled" TransmitFlag="Enabled"  CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- HSV (3 bytes H,S,V) -->
-              <ComObject Id="%AID%_O-%TT%%CC%022" Number="%K21%" Name="%C%HSV"        Text="HSV"                 FunctionText="NeoPixel Segment %C%: Eingang, DPT 232.600"                 ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%022" Number="%K21%" Name="%C%HSV"        Text="Legacy (inaktiv): HSV"                 FunctionText="NeoPixel Segment %C%: Eingang, DPT 232.600"                 ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Disabled" ReadOnInitFlag="Disabled" />
               <!-- HSV Status -->
-              <ComObject Id="%AID%_O-%TT%%CC%023" Number="%K22%" Name="%C%HSVState"   Text="HSV Status"          FunctionText="NeoPixel Segment %C%: Ausgang, DPT 232.600"          ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled" TransmitFlag="Enabled"  CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%023" Number="%K22%" Name="%C%HSVState"   Text="Legacy (inaktiv): HSV Status"          FunctionText="NeoPixel Segment %C%: Ausgang, DPT 232.600"          ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled"  CommunicationFlag="Disabled" ReadOnInitFlag="Disabled" />
               <!-- RGBW (6 bytes: RGBW + reserved/mask bits per DPT 251.600) -->
               <ComObject Id="%AID%_O-%TT%%CC%024" Number="%K23%" Name="%C%RGBW"       Text="RGBW"                FunctionText="NeoPixel Segment %C%: Eingang, DPT 251.600"                ObjectSize="6 Bytes"  DatapointType="DPST-251-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- RGBW Status -->
@@ -640,11 +640,11 @@
               <!-- FxRel -->
               <ComObject Id="%AID%_O-%TT%%CC%036" Number="%K35%" Name="%C%FxRel"      Text="Effekt schalten"      FunctionText="NeoPixel Segment %C%: Eingang, DPT 3.7"      ObjectSize="4 Bit"   DatapointType="DPST-3-7"    WriteFlag="Enabled"  UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- RGBRel (3 bytes, relative encoding per Byte) -->
-              <ComObject Id="%AID%_O-%TT%%CC%037" Number="%K36%" Name="%C%RGBRel"     Text="RGB dimmen"         FunctionText="NeoPixel Segment %C%: Eingang, DPT 232.600"         ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%037" Number="%K36%" Name="%C%RGBRel"     Text="RGB dimmen"         FunctionText="Segment %C%: DPT 254.600"         ObjectSize="3 Bytes"  DatapointType="DPST-254-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- HSVRel (3 bytes, relative encoding per Byte) -->
-              <ComObject Id="%AID%_O-%TT%%CC%038" Number="%K37%" Name="%C%HSVRel"     Text="HSV dimmen"         FunctionText="NeoPixel Segment %C%: Eingang, DPT 232.600"         ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%038" Number="%K37%" Name="%C%HSVRel"     Text="Legacy (inaktiv): HSV dimmen"         FunctionText="NeoPixel Segment %C%: Eingang, DPT 232.600"         ObjectSize="3 Bytes"  DatapointType="DPST-232-600" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Disabled" ReadOnInitFlag="Disabled" />
               <!-- RGBWRel (6 bytes: RGBW + reserved/mask bits per DPT 251.600) -->
-              <ComObject Id="%AID%_O-%TT%%CC%039" Number="%K38%" Name="%C%RGBWRel"    Text="RGBW dimmen"        FunctionText="NeoPixel Segment %C%: Eingang, DPT 251.600"        ObjectSize="6 Bytes"  DatapointType="DPST-251-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%039" Number="%K38%" Name="%C%RGBWRel"    Text="RGBW dimmen"        FunctionText="Segment %C%: DPT 252.600"        ObjectSize="5 Bytes"  DatapointType="DPST-252-600" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- HCL State (only for segments with HCL Mode = Benutzerdefiniert) -->
               <ComObject Id="%AID%_O-%TT%%CC%044" Number="%K39%" Name="%C%HCLState"   Text="HCL Zustand"        FunctionText="NeoPixel Segment %C%: HCL Kurve Zustandswert" ObjectSize="2 Bytes" DatapointType="DPST-7-600"  WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled" TransmitFlag="Enabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled" />
               <!-- Cue +/- (relative, DPT 3.7) - next/previous cue of the running EM -->
@@ -1317,9 +1317,9 @@
                     <!-- RGB Status -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%021_R-%TT%%CC%02101" />
                     <!-- HSV -->
-                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%022_R-%TT%%CC%02201" />
+
                     <!-- HSV Status -->
-                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%023_R-%TT%%CC%02301" />
+
                     <!-- RGBW -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%024_R-%TT%%CC%02401" />
                     <!-- RGBW Status -->
@@ -1349,7 +1349,7 @@
                     <!-- RGBRel -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%037_R-%TT%%CC%03701" />
                     <!-- HSVRel -->
-                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%038_R-%TT%%CC%03801" />
+
                     <!-- RGBWRel -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%039_R-%TT%%CC%03901" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%058_R-%TT%%CC%05801" />
