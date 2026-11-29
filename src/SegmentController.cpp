@@ -52,6 +52,7 @@ void SegmentController::processActiveDimming()
                 uint8_t globalB = _module->getGlobalBrightness();
                 uint8_t effective = (globalB < 255) ? (uint8_t)((newDesired * globalB) / 255) : (uint8_t)newDesired;
 
+                stepDone = stepDone || newDesired == 0 || newDesired == 255;
                 seg->setMasterBrightness(effective);
                 if (segConfig.emController.isRunning())
                     // EM owns the render brightness — re-derive it from the new master immediately.
@@ -74,14 +75,17 @@ void SegmentController::processActiveDimming()
             }
 
             case NeoPixelBusModule::SegmentConfig::RED:
+                stepDone = stepDone || (delta > 0 ? int(seg->getConfig().r()) + delta >= 255 : int(seg->getConfig().r()) + delta <= 0);
                 applyColorChannelDimming(seg, 0, delta); // 0 = Red channel
                 break;
 
             case NeoPixelBusModule::SegmentConfig::GREEN:
+                stepDone = stepDone || (delta > 0 ? int(seg->getConfig().g()) + delta >= 255 : int(seg->getConfig().g()) + delta <= 0);
                 applyColorChannelDimming(seg, 1, delta); // 1 = Green channel
                 break;
 
             case NeoPixelBusModule::SegmentConfig::BLUE:
+                stepDone = stepDone || (delta > 0 ? int(seg->getConfig().b()) + delta >= 255 : int(seg->getConfig().b()) + delta <= 0);
                 applyColorChannelDimming(seg, 2, delta); // 2 = Blue channel
                 break;
 
@@ -172,6 +176,8 @@ void SegmentController::processActiveDimming()
                     }
 
                     uint8_t newR, newG, newB;
+                    if (channel == NeoPixelBusModule::SegmentConfig::SATURATION) stepDone = stepDone || s == 0 || s == 255;
+                    if (channel == NeoPixelBusModule::SegmentConfig::VALUE) stepDone = stepDone || v == 0 || v == 255;
                     ColorHelper::hsvToRGB(h, s, v, newR, newG, newB);
                     segConfig.currentH = h;
                     segConfig.currentS = s;

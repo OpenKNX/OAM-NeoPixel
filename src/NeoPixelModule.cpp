@@ -1037,9 +1037,7 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
             sent = writeStatus(KoNEO_RGBWState, ((uint32_t)r << 24) | ((uint32_t)g << 16) | ((uint32_t)b << 8) | w, DPT_Colour_RGBW, mode);
             break;
         case kSegHsv:
-            // The HSV status object is DPT 232.600 and has always reported the resulting RGB colour.
-            sent = writeStatus(KoNEO_HSVState, rgb, DPT_Colour_RGB, mode);
-            break;
+            break; // retired proprietary object
         case kSegHcl:
             // 0 K = no HCL: the send-all reports it only as a change.
             sent = writeStatus(KoNEO_HCLState, _hclSegmentStatusKelvin[segmentIndex], Dpt(7, 600),
@@ -1101,7 +1099,11 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
             // Independent native channels define a logical mix, never an optical RGB CCT.
             const uint16_t sum = uint16_t(seg->getConfig().ww()) + seg->getConfig().cw();
             if (!kelvin && sum) kelvin = warm + (uint32_t(cool - warm) * seg->getConfig().cw() + sum / 2) / sum;
-            if (!kelvin) break; // unknown: suppress transmit; read buffer is invalidated below
+            if (!kelvin)
+            {
+                if (item == kSegCct) sent = writeStatus(KoNEO_CCTState, uint16_t(0), Dpt(7, 600), mode);
+                break; // percent retains the last valid target; Kelvin 0 invalidates the pair
+            }
             kelvin = std::max(warm, std::min(cool, kelvin));
             if (item == kSegCct)
                 sent = writeStatus(KoNEO_CCTState, kelvin, Dpt(7, 600), mode);
@@ -1829,6 +1831,15 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                                                 koIndex == NEO_KoVRel || koIndex == NEO_KoHSVRel;
         }
 
+        if (_segments[channel].globalSuspended && (compoundRelative ||
+            koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
+            koIndex == NEO_KoWRel || koIndex == NEO_KoWWRel || koIndex == NEO_KoCWRel ||
+            koIndex == NEO_KoHRel || koIndex == NEO_KoSRel || koIndex == NEO_KoVRel))
+        {
+            _channelIndex = oldChannelIndex;
+            return;
+        }
+
         const bool rgbOnly = koIndex == NEO_KoR || koIndex == NEO_KoG || koIndex == NEO_KoB ||
                              koIndex == NEO_KoRGB || koIndex == NEO_KoH || koIndex == NEO_KoS ||
                              koIndex == NEO_KoV || koIndex == NEO_KoHSV || koIndex == NEO_KoRRel ||
@@ -1846,6 +1857,13 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
 
         if (!segmentStatusKo)
         {
+            if (koIndex == NEO_KoR || koIndex == NEO_KoG || koIndex == NEO_KoB || koIndex == NEO_KoRGB ||
+                (koIndex == NEO_KoRGBW && (ko.valueRef()[5] & 14)))
+                for (auto c : {SegmentConfig::HUE, SegmentConfig::SATURATION, SegmentConfig::VALUE}) _segments[channel].cancelDimming(c);
+            if (koIndex == NEO_KoH || koIndex == NEO_KoS || koIndex == NEO_KoV)
+                for (auto c : {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE}) _segments[channel].cancelDimming(c);
+            if ((koIndex == NEO_KoRGBW && (ko.valueRef()[5] & 1)) || koIndex == NEO_KoWW || koIndex == NEO_KoCW)
+                _segments[channel].cancelDimming(SegmentConfig::CCT);
             const int objects[] = {NEO_KoSegmentBrightness, NEO_KoR, NEO_KoG, NEO_KoB, NEO_KoW, NEO_KoWW, NEO_KoCW, NEO_KoH, NEO_KoS, NEO_KoV};
             for (unsigned c = 0; c < 10; ++c)
                 if (koIndex == objects[c]) _segments[channel].cancelDimming(static_cast<SegmentConfig::DimmingChannel>(c + 1));
@@ -6418,13 +6436,8 @@ void NeoPixelBusModule::segmentOff(size_t segmentIndex, bool show)
         cfg.suspendedByPower = true;
     }
     cfg.pendingPowerOnRestart = false;
-    // A brightness ramp would change the intent while dark
-    if (cfg.isDimming(SegmentConfig::BRIGHTNESS))
-    {
-        cfg.cancelDimming();
+    cfg.cancelDimming(); // OFF freezes every channel at its last committed target
 
-
-    }
 
     // Direct state for power-on and flash; under an EM the segment shows the cue instead.
     if (!emRunning && cfg.savedPower != 0)
@@ -6661,7 +6674,7 @@ void NeoPixelBusModule::applyBrightnessIntent(size_t segmentIndex)
         // A running brightness ramp would dim the lifted intent again
         if (cfg.isDimming(SegmentConfig::BRIGHTNESS))
         {
-            cfg.cancelDimming();
+            cfg.cancelDimming(SegmentConfig::BRIGHTNESS);
 
 
         }
@@ -6699,13 +6712,8 @@ void NeoPixelBusModule::globalSuspendSegment(size_t segmentIndex)
         if (!cfg.emController.isPaused()) pauseEffektManager(segmentIndex);
         cfg.suspendedByPower = true; // also a manual pause: global ON resumes it
     }
-    // A brightness ramp would change the intent while dark
-    if (cfg.isDimming(SegmentConfig::BRIGHTNESS))
-    {
-        cfg.cancelDimming();
+    cfg.cancelDimming(); // OFF freezes every channel at its last committed target
 
-
-    }
     cfg.segment->stop();
 }
 
@@ -6846,6 +6854,13 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
     {
         const uint8_t rel = ko.valueRef()[0] & 15;
         const bool stop = item == NEO_KoCCTRel && (rel & 7) == 0;
+        if (stop)
+        {
+            cfg.cancelDimming(SegmentConfig::CCT);
+            queueStatus(channel + 1, false);
+            _channelIndex = previous;
+            return true;
+        }
         if (!stop)
         {
             interruptEmIfRunning(channel);
