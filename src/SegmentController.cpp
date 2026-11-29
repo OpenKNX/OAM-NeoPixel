@@ -100,7 +100,7 @@ void SegmentController::processActiveDimming()
                     // Base: the configured primary colour (pixel 0 is brightness-scaled and black when off)
                     const EffectConfig& pc = seg->getConfig();
                     int16_t newW = constrain((int16_t)pc.w() + delta, 0, 255);
-                    seg->setPrimaryWhiteLevel(newW);
+                    _module->applyWhiteLevel(&segConfig - _module->_segments.data(), newW);
                 }
                 else if (bytesPerLed == 5)
                 {
@@ -118,27 +118,14 @@ void SegmentController::processActiveDimming()
                     }
                     else
                     {
-                        // Generic white = WW + CW (value of the W KO and the W status). The WW share and
-                        // the range are taken at the ramp start (or after another command changed WW/CW),
-                        // so rounding does not shift the colour temperature; from black the split matches
-                        // the W KO (ww = w/2). Upward the ramp ends at 255 like the W KO; a ramp that
-                        // starts above 255 runs up to the larger channel at 255.
-                        const int16_t ww = pc.ww(), cw = pc.cw(), sum = ww + cw;
-                        if (ww != segConfig.dimmingWhiteWW || cw != segConfig.dimmingWhiteCW)
-                        {
-                            segConfig.dimmingWhiteShare = sum ? (uint16_t)(((uint32_t)ww << 15) / sum) : 0x4000;
-                            segConfig.dimmingWhiteScale = (sum > 255) ? 2 : 1; // 0..510 also in DIM_RAMP_FULL_MS
-                        }
-                        const int16_t scale = segConfig.dimmingWhiteScale;
-                        // Upper end: no channel clips at this share
-                        const uint32_t maxShare = std::max<uint32_t>(segConfig.dimmingWhiteShare, 0x8000u - segConfig.dimmingWhiteShare);
-                        const int16_t limit = (int16_t)std::min<uint32_t>(255u * scale, (255u * 0x8000u) / maxShare);
-                        const int16_t newSum = constrain((int16_t)(sum + delta * scale), 0, std::max<int16_t>(limit, sum));
-                        const int16_t newWW = std::min<int16_t>(255, (int16_t)(((uint32_t)newSum * segConfig.dimmingWhiteShare + 0x3FFF) >> 15));
-                        const int16_t newCW = std::min<int16_t>(255, (int16_t)(newSum - newWW));
-                        segConfig.dimmingWhiteWW = newWW;
-                        segConfig.dimmingWhiteCW = newCW;
-                        seg->setPrimaryWhiteLevel(newSum);
+                        const int16_t sum = uint16_t(pc.ww()) + pc.cw();
+                        if (segConfig.dimmingWhiteWW < 0) segConfig.dimmingWhiteScale = sum > 255 ? 2 : 1;
+                        segConfig.dimmingWhiteWW = pc.ww();
+                        const int16_t target = constrain(int16_t(sum + delta * segConfig.dimmingWhiteScale), 0, 255 * segConfig.dimmingWhiteScale);
+                        _module->applyWhiteLevel(&segConfig - _module->_segments.data(), target);
+                        const int16_t actual = uint16_t(seg->getConfig().ww()) + seg->getConfig().cw();
+                        stepDone = stepDone || actual == 0 || (delta > 0 && actual == sum);
+
                     }
                 }
                 break;

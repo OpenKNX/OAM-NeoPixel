@@ -549,6 +549,7 @@ class NeoPixelBusModule : public OpenKNX::Module
     void captureDirectColor(size_t segmentIndex);
     void cctRange(size_t segmentIndex, uint16_t& warm, uint16_t& cool) const;
     void applyCct(size_t segmentIndex, uint16_t kelvin, uint16_t whiteLevel = 255);
+    void applyWhiteLevel(size_t segmentIndex, uint16_t level);
     bool processColourKo(GroupObject& ko, uint16_t koNumber);    ///< live primary colour -> saved* (no EM running)
     static void setPrimaryColorOneWhite(Segment* seg, uint8_t r, uint8_t g, uint8_t b, uint8_t w); ///< one W value, split on RGBCCT
     void segmentPowerOn(size_t segmentIndex);        ///< ON command: power-on EM on the off->on edge, else segmentOn()

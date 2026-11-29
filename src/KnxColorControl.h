@@ -4,6 +4,15 @@
 #include <cstdint>
 
 namespace KnxColorControl {
+inline uint8_t cctPosition(uint16_t kelvin, uint16_t warm, uint16_t cool) {
+    if (warm >= cool) return 0;
+    kelvin = std::max(warm, std::min(cool, kelvin));
+    return (uint32_t(kelvin - warm) * 255 + (cool - warm) / 2) / (cool - warm);
+}
+inline uint16_t cctKelvin(uint8_t position, uint16_t warm, uint16_t cool) {
+    if (warm >= cool) return warm;
+    return warm + (uint32_t(cool - warm) * position + 127) / 255;
+}
 // Reject reserved bits atomically before any command takeover.
 inline bool relative(const uint8_t* data, size_t size, bool white, uint8_t& mask, bool& starts) {
     if (!data || size != (white ? 5u : 3u)) return false;

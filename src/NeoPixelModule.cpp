@@ -1109,7 +1109,7 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
                 sent = writeStatus(KoNEO_CCTState, kelvin, Dpt(7, 600), mode);
             else
                 sent = writeStatus(knx.getGroupObject(NEO_KoCalcNumber(NEO_KoCCTPercentState)),
-                                   uint8_t((uint32_t(kelvin - warm) * 255 + (cool - warm) / 2) / (cool - warm)), DPT_Value_1_Ucount, mode);
+                                   KnxColorControl::cctPosition(kelvin, warm, cool), DPT_Value_1_Ucount, mode);
             break;
         }
         default:
@@ -1808,6 +1808,15 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             return;
         }
 
+        if (_segments[channel].globalSuspended && (compoundRelative ||
+            koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
+            koIndex == NEO_KoWRel || koIndex == NEO_KoWWRel || koIndex == NEO_KoCWRel ||
+            koIndex == NEO_KoHRel || koIndex == NEO_KoSRel || koIndex == NEO_KoVRel))
+        {
+            _channelIndex = oldChannelIndex;
+            return;
+        }
+
         // Effektkette slave: a local controlling KO overrides the master (policy "Lokal hat Vorrang")
         if (!segmentStatusKo && !dpt3Stop && koIndex != NEO_KoLock && _segments[channel].syncMode == 2)
             _segments[channel].localOverride = true;
@@ -1826,18 +1835,17 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             _segments[channel].savedSceneNumber = 0;
             // Colour commands outside H/S/V make the stored H/S/V stale (base for H/S/V dimming).
             if (koIndex != NEO_KoFx && koIndex != NEO_KoFxRel)
+            {
+                auto& hsv = _segments[channel];
+                const auto color = targetSegment->getConfig();
+                uint8_t cr, cg, cb;
+                ColorHelper::hsvToRGB(hsv.currentH, hsv.currentS, hsv.currentV, cr, cg, cb);
+                if (!hsv.hsvTracked || cr != color.r() || cg != color.g() || cb != color.b())
+                    ColorHelper::rgbToHSV(color.r(), color.g(), color.b(), hsv.currentH, hsv.currentS, hsv.currentV);
                 _segments[channel].hsvTracked = koIndex == NEO_KoH || koIndex == NEO_KoS || koIndex == NEO_KoV ||
                                                 koIndex == NEO_KoHSV || koIndex == NEO_KoHRel || koIndex == NEO_KoSRel ||
                                                 koIndex == NEO_KoVRel || koIndex == NEO_KoHSVRel;
-        }
-
-        if (_segments[channel].globalSuspended && (compoundRelative ||
-            koIndex == NEO_KoRRel || koIndex == NEO_KoGRel || koIndex == NEO_KoBRel ||
-            koIndex == NEO_KoWRel || koIndex == NEO_KoWWRel || koIndex == NEO_KoCWRel ||
-            koIndex == NEO_KoHRel || koIndex == NEO_KoSRel || koIndex == NEO_KoVRel))
-        {
-            _channelIndex = oldChannelIndex;
-            return;
+            }
         }
 
         const bool rgbOnly = koIndex == NEO_KoR || koIndex == NEO_KoG || koIndex == NEO_KoB ||
@@ -1916,7 +1924,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                     const EffectConfig& pcW = targetSegment->getConfig();
                     const uint8_t r = pcW.r(), g = pcW.g(), b = pcW.b();
                     // A generic white command is neutral white on an RGBCCT strip (WW + CW)
-                    targetSegment->setPrimaryWhiteLevel(white);
+                    applyWhiteLevel(channel, white);
                     logInfoP("Segment %d: Updated primary color (White=%d)", channel, white);
                 }
 
@@ -1951,11 +1959,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 uint8_t s = cfg.currentS;
                 uint8_t v = cfg.currentV;
                 // Preserve S and V - don't reset them when H changes
-                // If V is 0, default to full brightness to make color visible
-                if (v == 0)
-                {
-                    v = 255;
-                }
 
                 // Convert HSV to RGB
                 uint8_t r, g, b;
@@ -1996,11 +1999,6 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 uint8_t h = cfg.currentH;
                 uint8_t v = cfg.currentV;
                 // Preserve H and V - don't reset them when S changes
-                // If V is 0, default to full brightness to make color visible
-                if (v == 0)
-                {
-                    v = 255;
-                }
 
                 // Convert HSV to RGB
                 uint8_t r, g, b;
@@ -2434,7 +2432,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 const auto color = targetSegment->getConfig();
                 const uint8_t mask = data[5];
                 targetSegment->setPrimaryRGB(mask & 8 ? data[0] : color.r(), mask & 4 ? data[1] : color.g(), mask & 2 ? data[2] : color.b());
-                if (mask & 1) targetSegment->setPrimaryWhiteLevel(data[3]);
+                if (mask & 1) applyWhiteLevel(channel, data[3]);
                 const SegmentConfig::DimmingChannel channels[] = {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE, SegmentConfig::WHITE};
                 for (unsigned c = 0; c < 4; ++c) if (mask & (8u >> c)) _segments[channel].cancelDimming(channels[c]);
                 _segments[channel].savedLastWasEffect = false;
@@ -6837,6 +6835,23 @@ void NeoPixelBusModule::applyCct(size_t index, uint16_t kelvin, uint16_t whiteLe
     captureDirectColor(index);
 }
 
+void NeoPixelBusModule::applyWhiteLevel(size_t index, uint16_t level)
+{
+    if (index >= _segments.size() || !_segments[index].segment) return;
+    Segment* segment = _segments[index].segment;
+    const auto color = segment->getConfig();
+    if (!color.ww() && !color.cw() && color.primaryKelvin)
+    {
+        uint16_t warm, cool;
+        cctRange(index, warm, cool);
+        uint8_t ww, cw;
+        ProtocolHelper::kelvinToWWCW(color.primaryKelvin, ww, cw, warm, cool);
+        segment->setPrimaryWhiteChannels(ww, cw);
+        segment->getConfig().primaryKelvin = color.primaryKelvin;
+    }
+    segment->setPrimaryWhiteLevel(level);
+}
+
 bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
 {
     const int channel = NEO_KoCalcChannel(number);
@@ -6866,7 +6881,8 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
         {
             interruptEmIfRunning(channel);
             cfg.savedSceneNumber = 0;
-            cfg.cancelDimming();
+            if (item == NEO_KoCCTRel || item == NEO_KoCCTPercent)
+                for (auto c : {SegmentConfig::WHITE, SegmentConfig::WARM_WHITE, SegmentConfig::COOL_WHITE, SegmentConfig::CCT}) cfg.cancelDimming(c);
             if (cfg.syncMode == 2) cfg.localOverride = true;
         }
         if (item == NEO_KoCCTRel)
@@ -6880,7 +6896,7 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
                 cfg.dimmingCctLevel = sum;
                 uint16_t kelvin = color.primaryKelvin;
                 if (!kelvin) kelvin = sum ? warm + (uint32_t(cool - warm) * color.cw()) / sum : (warm + cool) / 2;
-                cfg.dimmingCctPosition = uint32_t(std::max(warm, std::min(cool, kelvin)) - warm) * 255 / (cool - warm);
+                cfg.dimmingCctPosition = KnxColorControl::cctPosition(kelvin, warm, cool);
             }
             _segmentController->startStopDimming(channel, SegmentConfig::CCT, rel);
         }
@@ -6888,7 +6904,7 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
         {
             uint16_t warm, cool;
             cctRange(channel, warm, cool);
-            applyCct(channel, warm + (uint32_t(cool - warm) * ko.valueRef()[0] + 127) / 255);
+            applyCct(channel, KnxColorControl::cctKelvin(ko.valueRef()[0], warm, cool));
         }
         else
         {
