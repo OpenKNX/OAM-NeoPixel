@@ -31,7 +31,7 @@ void SegmentController::processActiveDimming()
         {
         auto& ramp = segConfig.ramps[channel];
         if (!ramp.active) continue;
-        const int16_t delta = ramp.step(now, 3000);
+        const int16_t delta = ramp.step(now, segConfig.dimmingDurationMs);
         bool stepDone = !ramp.active;
         if (!delta) { finished |= stepDone; continue; }
         changed = true;

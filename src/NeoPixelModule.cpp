@@ -4777,6 +4777,7 @@ NeoPixelBusModule::SegmentConfig NeoPixelBusModule::createSegmentConfig(uint8_t 
     config.startLed = (etsStartLed > 0) ? (etsStartLed - 1) : 0;
     config.endLed = (etsEndLed > 0) ? (etsEndLed - 1) : 0;
     config.offset = ParamNEO_NEOSegmentOffset;
+    config.dimmingDurationMs = std::max<unsigned>(1, std::min<unsigned>(60, ParamNEO_NEODimmingSeconds)) * 1000u;
     config.grouping = ParamNEO_NEOSegmentGrouping;
     config.spacing = ParamNEO_NEOSegmentSpacing;
     config.reverseDirection = ParamNEO_NEOSegmentReverseDirection;
