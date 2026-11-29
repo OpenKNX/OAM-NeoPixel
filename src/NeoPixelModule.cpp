@@ -1764,6 +1764,18 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                                                 koIndex == NEO_KoVRel || koIndex == NEO_KoHSVRel;
         }
 
+        const bool rgbOnly = koIndex == NEO_KoR || koIndex == NEO_KoG || koIndex == NEO_KoB ||
+                             koIndex == NEO_KoRGB || koIndex == NEO_KoH || koIndex == NEO_KoS ||
+                             koIndex == NEO_KoV || koIndex == NEO_KoHSV || koIndex == NEO_KoRRel ||
+                             koIndex == NEO_KoGRel || koIndex == NEO_KoBRel || koIndex == NEO_KoHRel ||
+                             koIndex == NEO_KoSRel || koIndex == NEO_KoVRel || koIndex == NEO_KoRGBRel ||
+                             koIndex == NEO_KoHSVRel;
+        if (rgbOnly && !dpt3Stop && ParamNEO_NEORgbClearsWhite)
+        {
+            const auto color = targetSegment->getConfig();
+            targetSegment->setPrimaryRGB(color.r(), color.g(), color.b(), true);
+        }
+
         if (_segments[channel].activeDimming == SegmentConfig::CCT && !segmentStatusKo && !dpt3Stop)
             _segments[channel].activeDimming = SegmentConfig::NONE;
 
@@ -1983,11 +1995,7 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 cfg.savedValid = true;
 
                 // Always update primary color so running effects can use it immediately
-                const auto& color = targetSegment->getConfig();
-                const uint16_t kelvin = color.primaryKelvin;
-                const bool clearWhite = ParamNEO_NEORgbClearsWhite;
-                targetSegment->setPrimaryColor(r, g, b, clearWhite ? 0 : color.ww(), clearWhite ? 0 : color.cw());
-                if (!clearWhite) targetSegment->getConfig().primaryKelvin = kelvin;
+                targetSegment->setPrimaryRGB(r, g, b);
                 captureDirectColor(channel);
                 logInfoP("Segment %d: Updated primary color (RGB)", channel);
 
