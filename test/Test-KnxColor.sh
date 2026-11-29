@@ -15,6 +15,7 @@ esac
 "$task_dir/native-output"
 sh test/Test-PrimaryColor.sh
 python3 test/test_segment_dimming.py
+python3 test/test_scene_status.py
 python3 test/test_cct_control.py
 sh test/Test-CctFeedback.sh
 sh test/Test-WrgbEffects.sh

@@ -1030,6 +1030,13 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
         case kSegFx:
             sent = writeStatus(KoNEO_FxState, getTypeFromEffect(seg->getEffect()), DPT_Value_1_Ucount, mode);
             break;
+        case kSegScene:
+            // DPT 18.001 uses a zero-based scene number with a clear learn bit.
+            // It has no "no scene" value: retain the last recall until another valid
+            // scene is active rather than inventing a recall of scene 1 at startup.
+            if (cfg.savedSceneNumber >= 1 && cfg.savedSceneNumber <= 64)
+                sent = writeStatus(KoNEO_SceneState, uint8_t(cfg.savedSceneNumber - 1), DPT_Value_1_Ucount, mode);
+            break;
         case kSegRgb:
             sent = writeStatus(KoNEO_RGBState, rgb, DPT_Colour_RGB, mode);
             break;
