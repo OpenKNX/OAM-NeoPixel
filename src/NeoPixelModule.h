@@ -1,3 +1,4 @@
+#include "KnxColorControl.h"
 #pragma once
 
 #include "OpenKNX.h"
@@ -178,14 +179,11 @@ class NeoPixelBusModule : public OpenKNX::Module
             VALUE,
             CCT
         };
-        DimmingChannel activeDimming = NONE; // Which channel is currently dimming
-        bool dimmingIncrease = false;        // Dimming direction (true = increase/up, false = decrease/down)
-        uint8_t dimmingStepCode = 0;         // Current step code (0 = stopped, 1-7 = speed)
-        int16_t dimmingRemaining = -1;     // DPT 3.007 step still to go (0..255); -1 = until stop telegram
-        uint32_t dimmingLastUpdate = 0;      // Last telegram time (millis)
-        uint32_t dimmingNextStep = 0;        // Next dimming step time (millis)
-        uint32_t dimmingLastStepMs = 0;      // time of the last ramp step (step size from elapsed time)
-        uint16_t dimmingStepRest = 0;        // ramp remainder (255 * ms modulo the full ramp time)
+        KnxColorControl::Ramp ramps[CCT + 1];
+        bool isDimming(DimmingChannel channel) const { return ramps[channel].active; }
+        bool isDimming() const { for (const auto& ramp : ramps) if (ramp.active) return true; return false; }
+        void cancelDimming(DimmingChannel channel) { ramps[channel].active = false; }
+        void cancelDimming() { for (auto& ramp : ramps) ramp.active = false; }
         int16_t dimmingWhiteWW = -1;         // RGBCCT white ramp: WW written last tick; -1 = re-derive
         int16_t dimmingWhiteCW = -1;         // RGBCCT white ramp: CW written last tick
         uint16_t dimmingWhiteShare = 0x4000; // RGBCCT white ramp: WW share of WW+CW (1.15 fixed point)

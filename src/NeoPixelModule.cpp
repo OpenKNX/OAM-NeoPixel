@@ -1804,8 +1804,8 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             targetSegment->setPrimaryRGB(color.r(), color.g(), color.b(), true);
         }
 
-        if (_segments[channel].activeDimming == SegmentConfig::CCT && !segmentStatusKo && !dpt3Stop)
-            _segments[channel].activeDimming = SegmentConfig::NONE;
+        if (_segments[channel].isDimming(SegmentConfig::CCT) && !segmentStatusKo && !dpt3Stop)
+            _segments[channel].cancelDimming(SegmentConfig::CCT);
 
         switch (koIndex)
         {
@@ -2113,11 +2113,11 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
                 cfgL.locked = lock;
                 logInfoP("Segment %d: Sperre %s", channel, lock ? "EIN" : "AUS");
                 // Locked: a running dim ramp stops at its current value (its stop telegram is gated)
-                if (lock && cfgL.activeDimming != SegmentConfig::NONE)
+                if (lock && cfgL.isDimming())
                 {
-                    cfgL.activeDimming = SegmentConfig::NONE;
-                    cfgL.dimmingStepCode = 0;
-                    cfgL.dimmingRemaining = -1;
+                    cfgL.cancelDimming();
+
+
                     queueStatus(static_cast<uint8_t>(1 + channel), false); // report the dimmed result
                 }
                 // Released: catch up with the global power state skipped while locked.
@@ -6353,12 +6353,12 @@ void NeoPixelBusModule::startEffektManagerFresh(size_t segmentIndex, uint8_t emI
         cfg.savedBrightness = startIntent;
         // A colour ramp would keep changing the cue colour; a brightness ramp dims the EM and stays,
         // unless the start lifted intent 0 (the ramp would dim it again, like applyBrightnessIntent).
-        if (cfg.activeDimming != SegmentConfig::NONE &&
-            (cfg.activeDimming != SegmentConfig::BRIGHTNESS || liftedIntent))
+        if (cfg.isDimming() &&
+            (!cfg.isDimming(SegmentConfig::BRIGHTNESS) || liftedIntent))
         {
-            cfg.activeDimming = SegmentConfig::NONE;
-            cfg.dimmingStepCode = 0;
-            cfg.dimmingRemaining = -1;
+            cfg.cancelDimming();
+
+
         }
         if (cfg.globalSuspended)
         {
@@ -6548,11 +6548,11 @@ void NeoPixelBusModule::segmentOff(size_t segmentIndex, bool show)
     }
     cfg.pendingPowerOnRestart = false;
     // A brightness ramp would change the intent while dark
-    if (cfg.activeDimming == SegmentConfig::BRIGHTNESS)
+    if (cfg.isDimming(SegmentConfig::BRIGHTNESS))
     {
-        cfg.activeDimming = SegmentConfig::NONE;
-        cfg.dimmingStepCode = 0;
-        cfg.dimmingRemaining = -1;
+        cfg.cancelDimming();
+
+
     }
 
     // Direct state for power-on and flash; under an EM the segment shows the cue instead.
@@ -6788,11 +6788,11 @@ void NeoPixelBusModule::applyBrightnessIntent(size_t segmentIndex)
     {
         cfg.savedBrightness = 255;
         // A running brightness ramp would dim the lifted intent again
-        if (cfg.activeDimming == SegmentConfig::BRIGHTNESS)
+        if (cfg.isDimming(SegmentConfig::BRIGHTNESS))
         {
-            cfg.activeDimming = SegmentConfig::NONE;
-            cfg.dimmingStepCode = 0;
-            cfg.dimmingRemaining = -1;
+            cfg.cancelDimming();
+
+
         }
     }
     const uint8_t effective = (uint8_t)((uint16_t)cfg.savedBrightness * _globalBrightness / 255);
@@ -6829,11 +6829,11 @@ void NeoPixelBusModule::globalSuspendSegment(size_t segmentIndex)
         cfg.suspendedByPower = true; // also a manual pause: global ON resumes it
     }
     // A brightness ramp would change the intent while dark
-    if (cfg.activeDimming == SegmentConfig::BRIGHTNESS)
+    if (cfg.isDimming(SegmentConfig::BRIGHTNESS))
     {
-        cfg.activeDimming = SegmentConfig::NONE;
-        cfg.dimmingStepCode = 0;
-        cfg.dimmingRemaining = -1;
+        cfg.cancelDimming();
+
+
     }
     cfg.segment->stop();
 }
@@ -6976,7 +6976,7 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
         {
             interruptEmIfRunning(channel);
             cfg.savedSceneNumber = 0;
-            cfg.activeDimming = SegmentConfig::NONE;
+            cfg.cancelDimming();
             if (cfg.syncMode == 2) cfg.localOverride = true;
         }
         if (item == NEO_KoCCTRel)

@@ -22,66 +22,22 @@ SegmentController::~SegmentController()
 void SegmentController::processActiveDimming()
 {
     uint32_t now = millis();
-    // Time-based ramp: a full 0..255 dim takes ~DIM_RAMP_FULL_MS, independent of the sender's
-    // step code. MDT & most pushbuttons send stepCode 1 (100%) start-stop and expect the DIMMER
-    // to define the speed.
-    // TODO: expose DIM_RAMP_FULL_MS as an ETS "Dimmzeit" parameter per segment.
-    static constexpr int32_t DIM_RAMP_FULL_MS = 3000; // 0<->255 in 3 s
-    // Safety stop when the stop telegram is lost, counted from the start telegram; a full ramp
-    // fits with margin. Hue has no end stop and halts here.
-    const uint32_t DIMMING_TIMEOUT = DIM_RAMP_FULL_MS + 2000;
-
     for (auto& segConfig : _module->_segments)
     {
-        if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::NONE) continue;
-
         Segment* seg = segConfig.segment;
         if (!seg) continue;
-
-        // Check for timeout
-        if (now - segConfig.dimmingLastUpdate > DIMMING_TIMEOUT)
+        bool changed = false, finished = false;
+        for (unsigned channel = 1; channel <= NeoPixelBusModule::SegmentConfig::CCT; ++channel)
         {
-            segConfig.activeDimming = NeoPixelBusModule::SegmentConfig::NONE;
-            segConfig.dimmingStepCode = 0;
-            // No stop telegram arrived: report the dimmed result
-            _module->queueStatus(static_cast<uint8_t>(1 + (&segConfig - _module->_segments.data())), false);
-            continue;
-        }
-
-        // Check if it's time for next step
-        if ((int32_t)(now - segConfig.dimmingNextStep) < 0) continue; // wrap-safe
-
-        const uint32_t interval = 40; // tick for a smooth ramp
-        segConfig.dimmingNextStep = now + interval;
-
-        // Step size from the elapsed time, so slow loop passes do not stretch the ramp; the remainder
-        // carries over, so the steps add up to 255 per DIM_RAMP_FULL_MS.
-        const uint32_t elapsed = std::min<uint32_t>(now - segConfig.dimmingLastStepMs, DIM_RAMP_FULL_MS);
-        segConfig.dimmingLastStepMs = now;
-        const uint32_t ramp = (uint32_t)255 * elapsed + segConfig.dimmingStepRest;
-        int16_t delta = (int16_t)std::min<uint32_t>(255, ramp / DIM_RAMP_FULL_MS);
-        segConfig.dimmingStepRest = (uint16_t)(ramp % DIM_RAMP_FULL_MS);
-        if (delta < 1)
-        {
-            delta = 1; // first tick of a ramp: respond at once
-            segConfig.dimmingStepRest = 0;
-        }
-        bool stepDone = false;
-        if (segConfig.dimmingRemaining >= 0)
-        {
-            // Finite step (codes 2..7): stop once the interval is covered.
-            if (delta >= segConfig.dimmingRemaining)
-            {
-                delta = segConfig.dimmingRemaining;
-                stepDone = true;
-            }
-            segConfig.dimmingRemaining -= delta;
-        }
-        if (!segConfig.dimmingIncrease) delta = -delta;
-
+        auto& ramp = segConfig.ramps[channel];
+        if (!ramp.active) continue;
+        const int16_t delta = ramp.step(now, 3000);
+        bool stepDone = !ramp.active;
+        if (!delta) { finished |= stepDone; continue; }
+        changed = true;
         // Apply dimming based on active channel
         uint8_t r, g, b;
-        switch (segConfig.activeDimming)
+        switch (channel)
         {
             case NeoPixelBusModule::SegmentConfig::BRIGHTNESS:
             {
@@ -146,12 +102,12 @@ void SegmentController::processActiveDimming()
                 {
                     // 5-channel RGBCCT: separate WW and CW
                     const EffectConfig& pc = seg->getConfig();
-                    if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::COOL_WHITE)
+                    if (channel == NeoPixelBusModule::SegmentConfig::COOL_WHITE)
                     {
                         int16_t newCW = constrain((int16_t)pc.cw() + delta, 0, 255);
                         seg->setPrimaryWhiteChannels(pc.ww(), newCW);
                     }
-                    else if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::WARM_WHITE)
+                    else if (channel == NeoPixelBusModule::SegmentConfig::WARM_WHITE)
                     {
                         int16_t newWW = constrain((int16_t)pc.ww() + delta, 0, 255);
                         seg->setPrimaryWhiteChannels(newWW, pc.cw());
@@ -200,11 +156,11 @@ void SegmentController::processActiveDimming()
                     ColorHelper::hsvToRGB(h, s, v, cr, cg, cb);
                     if (!segConfig.hsvTracked || cr != r || cg != g || cb != b) ColorHelper::rgbToHSV(r, g, b, h, s, v);
 
-                    if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::HUE)
+                    if (channel == NeoPixelBusModule::SegmentConfig::HUE)
                     {
                         h = (uint8_t)(h + delta); // Wraps automatically
                     }
-                    else if (segConfig.activeDimming == NeoPixelBusModule::SegmentConfig::SATURATION)
+                    else if (channel == NeoPixelBusModule::SegmentConfig::SATURATION)
                     {
                         int16_t newS = s + delta;
                         s = (uint8_t)constrain(newS, 0, 255);
@@ -230,18 +186,13 @@ void SegmentController::processActiveDimming()
             default:
                 break;
         }
-        // Colour steps: saved* follows the live colour (base for Fx and the absolute colour KOs)
-        if (segConfig.activeDimming != NeoPixelBusModule::SegmentConfig::BRIGHTNESS)
-            _module->captureDirectColor((size_t)(&segConfig - _module->_segments.data()));
-
-        if (stepDone)
-        {
-            segConfig.activeDimming = NeoPixelBusModule::SegmentConfig::NONE;
-            segConfig.dimmingStepCode = 0;
-            segConfig.dimmingRemaining = -1;
-            _module->queueStatus(static_cast<uint8_t>(1 + (&segConfig - _module->_segments.data())), false);
+        if (stepDone) { ramp.active = false; finished = true; }
         }
+        const size_t index = &segConfig - _module->_segments.data();
+        if (changed) _module->captureDirectColor(index);
+        if (changed || finished) _module->queueStatus(index + 1, false);
     }
+
 }
 
 // Segment KO processor wrapper
@@ -414,37 +365,23 @@ void SegmentController::processHsvKo(uint8_t channel, GroupObject& ko)
 
 void SegmentController::startStopDimming(uint8_t channel, uint8_t dimmingChannel, uint8_t rel)
 {
+    if (channel >= _module->_segments.size() || dimmingChannel == 0 || dimmingChannel > NeoPixelBusModule::SegmentConfig::CCT || (rel & 0xf0)) return;
     auto& cfg = _module->_segments[channel];
-
-    bool increase = (rel & 0x08) != 0; // Bit 3 = direction
-    uint8_t stepCode = rel & 0x07;     // Bits 0-2 = step code
-
-    if (stepCode == 0)
+    using C = NeoPixelBusModule::SegmentConfig;
+    if (rel & 7)
     {
-        // Stop dimming
-        cfg.activeDimming = NeoPixelBusModule::SegmentConfig::NONE;
-        cfg.dimmingStepCode = 0;
-        logInfoP("Segment %d: Stop dimming", channel);
-    }
-    else
-    {
-        // Start dimming. KNX 3/7/2 3.3.1: step code n divides 0..100 % into 2^(n-1) intervals.
-        // Code 1 (100 %) is the usual start/stop telegram: ramp until the stop telegram or a
-        // limit. Codes 2..7 move by one interval (50 % .. 1.6 %) and stop by themselves.
-        cfg.activeDimming = static_cast<NeoPixelBusModule::SegmentConfig::DimmingChannel>(dimmingChannel);
-        cfg.dimmingIncrease = increase;
-        cfg.dimmingStepCode = stepCode;
-        // Rounded up: 2^(n-1) steps reach the end of the range (255 >> (n-1) left 1..63 behind).
-        const int16_t intervals = (int16_t)(1 << (stepCode - 1));
-        cfg.dimmingRemaining = (stepCode == 1) ? -1 : (int16_t)((255 + intervals - 1) / intervals);
-        cfg.dimmingLastUpdate = millis();
-        cfg.dimmingNextStep = millis();
-        cfg.dimmingLastStepMs = millis();
-        cfg.dimmingStepRest = 0;
+        // RGB and HSV share three components; native white and CCT share two.
+        if (dimmingChannel >= C::RED && dimmingChannel <= C::BLUE)
+            for (unsigned c = C::HUE; c <= C::VALUE; ++c) cfg.ramps[c].active = false;
+        if (dimmingChannel >= C::HUE && dimmingChannel <= C::VALUE)
+            for (unsigned c = C::RED; c <= C::BLUE; ++c) cfg.ramps[c].active = false;
+        if (dimmingChannel == C::CCT || (dimmingChannel >= C::WHITE && dimmingChannel <= C::COOL_WHITE))
+            for (unsigned c : {unsigned(C::WHITE), unsigned(C::WARM_WHITE), unsigned(C::COOL_WHITE), unsigned(C::CCT)})
+                if (c != dimmingChannel) cfg.ramps[c].active = false;
         cfg.dimmingWhiteWW = -1;
-        logInfoP("Segment %d: Start dimming channel=%d, increase=%d, stepCode=%d",
-                 channel, dimmingChannel, increase, stepCode);
     }
+    cfg.ramps[dimmingChannel].start(rel, millis());
+
 }
 
 // ========== Helper Functions for Code Deduplication ==========

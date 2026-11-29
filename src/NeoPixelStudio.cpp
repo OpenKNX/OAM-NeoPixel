@@ -420,7 +420,7 @@ std::string NeoPixelStudio::applyDoc(const Reader& doc, bool validateOnly, uint8
     const uint8_t previousChannel = _module._channelIndex;
     _module._channelIndex = index;
     if (action != "brightness") _module.interruptEmIfRunning(index);
-    cfg.activeDimming = NeoPixelBusModule::SegmentConfig::NONE;
+    cfg.cancelDimming();
     if (cfg.syncMode == 2) cfg.localOverride = true;
     if (action == "restoreEts")
     {
