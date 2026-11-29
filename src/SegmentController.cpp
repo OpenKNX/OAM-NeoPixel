@@ -110,11 +110,13 @@ void SegmentController::processActiveDimming()
                     {
                         int16_t newCW = constrain((int16_t)pc.cw() + delta, 0, 255);
                         seg->setPrimaryWhiteChannels(pc.ww(), newCW);
+                        stepDone = stepDone || newCW == 0 || newCW == 255;
                     }
                     else if (channel == NeoPixelBusModule::SegmentConfig::WARM_WHITE)
                     {
                         int16_t newWW = constrain((int16_t)pc.ww() + delta, 0, 255);
                         seg->setPrimaryWhiteChannels(newWW, pc.cw());
+                        stepDone = stepDone || newWW == 0 || newWW == 255;
                     }
                     else
                     {
@@ -368,9 +370,14 @@ void SegmentController::startStopDimming(uint8_t channel, uint8_t dimmingChannel
             for (unsigned c = C::HUE; c <= C::VALUE; ++c) cfg.ramps[c].active = false;
         if (dimmingChannel >= C::HUE && dimmingChannel <= C::VALUE)
             for (unsigned c = C::RED; c <= C::BLUE; ++c) cfg.ramps[c].active = false;
-        if (dimmingChannel == C::CCT || (dimmingChannel >= C::WHITE && dimmingChannel <= C::COOL_WHITE))
+        if (dimmingChannel == C::CCT || dimmingChannel == C::WHITE)
             for (unsigned c : {unsigned(C::WHITE), unsigned(C::WARM_WHITE), unsigned(C::COOL_WHITE), unsigned(C::CCT)})
                 if (c != dimmingChannel) cfg.ramps[c].active = false;
+        if (dimmingChannel == C::WARM_WHITE || dimmingChannel == C::COOL_WHITE)
+        {
+            cfg.ramps[C::WHITE].active = false;
+            cfg.ramps[C::CCT].active = false;
+        }
         cfg.dimmingWhiteWW = -1;
     }
     cfg.ramps[dimmingChannel].start(rel, millis());

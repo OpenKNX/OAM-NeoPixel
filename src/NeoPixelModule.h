@@ -129,7 +129,6 @@ class NeoPixelBusModule : public OpenKNX::Module
         bool     hiddenEffectChange = false;  ///< effect/cue changed while not visible: re-enter it at the next ON
         bool     locked = false;              ///< segment locked via Sperre-KO → ignore all controlling KOs
         uint32_t statusEmKey = 0xFFFFFFFF;    ///< last EM state (emId/cue/runState) seen by sendEmStatusKOs()
-        uint16_t statusCctKelvin = 0;         ///< last CCT command in Kelvin (0 = none since boot; not persisted)
 
         // Saved state for power toggle and flash persistence
         bool savedValid = false;
@@ -186,8 +185,6 @@ class NeoPixelBusModule : public OpenKNX::Module
         void cancelDimming(DimmingChannel channel) { ramps[channel].active = false; }
         void cancelDimming() { for (auto& ramp : ramps) ramp.active = false; }
         int16_t dimmingWhiteWW = -1;         // RGBCCT white ramp: WW written last tick; -1 = re-derive
-        int16_t dimmingWhiteCW = -1;         // RGBCCT white ramp: CW written last tick
-        uint16_t dimmingWhiteShare = 0x4000; // RGBCCT white ramp: WW share of WW+CW (1.15 fixed point)
         uint8_t dimmingWhiteScale = 1;       // RGBCCT white ramp: 2 when WW+CW started above 255
     };
 

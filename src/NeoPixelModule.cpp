@@ -1858,10 +1858,9 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
         {
             const auto color = targetSegment->getConfig();
             targetSegment->setPrimaryRGB(color.r(), color.g(), color.b(), true);
+            for (auto c : {SegmentConfig::WHITE, SegmentConfig::WARM_WHITE, SegmentConfig::COOL_WHITE, SegmentConfig::CCT})
+                _segments[channel].cancelDimming(c);
         }
-
-        if (_segments[channel].isDimming(SegmentConfig::CCT) && !segmentStatusKo && !dpt3Stop)
-            _segments[channel].cancelDimming(SegmentConfig::CCT);
 
         if (!segmentStatusKo)
         {
@@ -1871,7 +1870,15 @@ void NeoPixelBusModule::processInputKo(GroupObject& ko)
             if (koIndex == NEO_KoH || koIndex == NEO_KoS || koIndex == NEO_KoV)
                 for (auto c : {SegmentConfig::RED, SegmentConfig::GREEN, SegmentConfig::BLUE}) _segments[channel].cancelDimming(c);
             if ((koIndex == NEO_KoRGBW && (ko.valueRef()[5] & 1)) || koIndex == NEO_KoWW || koIndex == NEO_KoCW)
+            {
                 _segments[channel].cancelDimming(SegmentConfig::CCT);
+                _segments[channel].cancelDimming(SegmentConfig::WHITE);
+                if (koIndex == NEO_KoRGBW)
+                {
+                    _segments[channel].cancelDimming(SegmentConfig::WARM_WHITE);
+                    _segments[channel].cancelDimming(SegmentConfig::COOL_WHITE);
+                }
+            }
             const int objects[] = {NEO_KoSegmentBrightness, NEO_KoR, NEO_KoG, NEO_KoB, NEO_KoW, NEO_KoWW, NEO_KoCW, NEO_KoH, NEO_KoS, NEO_KoV};
             for (unsigned c = 0; c < 10; ++c)
                 if (koIndex == objects[c]) _segments[channel].cancelDimming(static_cast<SegmentConfig::DimmingChannel>(c + 1));
@@ -2711,6 +2718,7 @@ void NeoPixelBusModule::receiveSyncTelegram(size_t segmentIndex,
     if (cfg.emController.isRunning()) return;
     // Policy "Lokal hat Vorrang": a local command keeps the slave until reboot.
     if (cfg.syncOverridePolicy == 1 && cfg.localOverride) return;
+    cfg.cancelDimming();
 
     bool powerOn = (payload[0] & 0x01) != 0;
     uint8_t effectId = payload[1];
@@ -6241,13 +6249,9 @@ void NeoPixelBusModule::startEffektManagerFresh(size_t segmentIndex, uint8_t emI
         cfg.savedBrightness = startIntent;
         // A colour ramp would keep changing the cue colour; a brightness ramp dims the EM and stays,
         // unless the start lifted intent 0 (the ramp would dim it again, like applyBrightnessIntent).
-        if (cfg.isDimming() &&
-            (!cfg.isDimming(SegmentConfig::BRIGHTNESS) || liftedIntent))
-        {
-            cfg.cancelDimming();
+        for (unsigned c = SegmentConfig::RED; c <= SegmentConfig::CCT; ++c) cfg.ramps[c].active = false;
+        if (liftedIntent) cfg.cancelDimming(SegmentConfig::BRIGHTNESS);
 
-
-        }
         if (cfg.globalSuspended)
         {
             // Dark until global ON resumes it.
@@ -6468,7 +6472,6 @@ void NeoPixelBusModule::captureDirectColor(size_t segmentIndex)
     cfg.savedB = (primary >> 8) & 0xFF;
     cfg.savedWW = primary & 0xFF;
     cfg.savedKelvin = cfg.segment->getConfig().primaryKelvin;
-    cfg.statusCctKelvin = cfg.savedKelvin;
     cfg.savedCW = cfg.segment->getConfig().cw(); // RGBCCT: the 5th channel is not in primary
     const auto& secondary = cfg.segment->getConfig();
     cfg.savedSecondaryR = secondary.r2(); cfg.savedSecondaryG = secondary.g2(); cfg.savedSecondaryB = secondary.b2();
@@ -6868,7 +6871,12 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
                         item == NEO_KoSaturationState || item == NEO_KoValueState;
     if (!status && !cfg.locked)
     {
-        const uint8_t rel = ko.valueRef()[0] & 15;
+        const uint8_t rel = ko.valueRef()[0];
+        if (item == NEO_KoCCTRel && ((rel & 0xf0) || (cfg.globalSuspended && (rel & 7))))
+        {
+            _channelIndex = previous;
+            return true;
+        }
         const bool stop = item == NEO_KoCCTRel && (rel & 7) == 0;
         if (stop)
         {

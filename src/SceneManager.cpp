@@ -302,6 +302,7 @@ bool SceneManager::recallScene(uint8_t channelIndex, uint8_t sceneNumber, Segmen
     // would overwrite the static scene on the next loop.
     // (The EM-action scene path above returns earlier and starts its own EM.)
     _module->interruptEmIfRunning(channelIndex);
+    if (channelIndex < _module->getSegments().size()) _module->getSegments()[channelIndex].cancelDimming();
 
     // Brightness 0 is a switch-off scene: colour, effect and brightness intent stay.
     if (brightness == 0)

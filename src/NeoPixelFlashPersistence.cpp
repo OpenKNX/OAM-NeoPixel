@@ -374,7 +374,6 @@ void NeoPixelFlashPersistence::readFromFlash(const uint8_t* data, uint16_t size)
             auto& cfg = _module->getSegments()[i];
             cfg.savedKelvin = extVersion >= 3 ? uint16_t(extension[kExtSegmentSizeV2]) | (uint16_t(extension[kExtSegmentSizeV2 + 1]) << 8) : 0;
             if (cfg.savedKelvin < 1000 || cfg.savedKelvin > 10000) cfg.savedKelvin = 0;
-            cfg.statusCctKelvin = cfg.savedKelvin;
             if (cfg.segment && _module->effectiveStartupBehavior(i) == 1) cfg.segment->getConfig().primaryKelvin = cfg.savedKelvin;
             cfg.savedSecondaryR = extension[0];
             cfg.savedSecondaryG = extension[1];
