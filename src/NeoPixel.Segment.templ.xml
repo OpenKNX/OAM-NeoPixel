@@ -671,12 +671,12 @@
               <ComObject Id="%AID%_O-%TT%%CC%062" Number="%K57%" Name="%C%SecondaryWWState" Text="Sekundärfarbe Weiß / Warmweiß Status" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-10" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled" TransmitFlag="Enabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled"/>
               <ComObject Id="%AID%_O-%TT%%CC%063" Number="%K58%" Name="%C%SecondaryCW" Text="Sekundärfarbe Kaltweiß" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-10" WriteFlag="Enabled" UpdateFlag="Disabled" ReadFlag="Disabled" TransmitFlag="Disabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled"/>
               <ComObject Id="%AID%_O-%TT%%CC%064" Number="%K59%" Name="%C%SecondaryCWState" Text="Sekundärfarbe Kaltweiß Status" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-10" WriteFlag="Disabled" UpdateFlag="Disabled" ReadFlag="Enabled" TransmitFlag="Enabled" CommunicationFlag="Enabled" ReadOnInitFlag="Disabled"/>
-              <!-- Five disabled, unreferenced slots keep the segment stride at 65 for future objects. -->
-              <ComObject Id="%AID%_O-%TT%%CC%065" Number="%K60%" Name="%C%Reserve1" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
-              <ComObject Id="%AID%_O-%TT%%CC%066" Number="%K61%" Name="%C%Reserve2" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
-              <ComObject Id="%AID%_O-%TT%%CC%067" Number="%K62%" Name="%C%Reserve3" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
-              <ComObject Id="%AID%_O-%TT%%CC%068" Number="%K63%" Name="%C%Reserve4" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
-              <ComObject Id="%AID%_O-%TT%%CC%069" Number="%K64%" Name="%C%Reserve5" Text="Reserviert" FunctionText="Reserviert" ObjectSize="1 Bit" DatapointType="DPST-1-1" ReadFlag="Disabled" WriteFlag="Disabled" CommunicationFlag="Disabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
+              <!-- Feedback and percentage CCT use the original five reserved slots; stride stays 65. -->
+              <ComObject Id="%AID%_O-%TT%%CC%065" Number="%K60%" Name="%C%CCTPercentState" Text="Farbtemperatur Status (%)" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-1" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%066" Number="%K61%" Name="%C%HueState" Text="RGB-Farbton Status" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-3" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%067" Number="%K62%" Name="%C%SaturationState" Text="RGB-Sättigung Status" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-1" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%068" Number="%K63%" Name="%C%ValueState" Text="RGB-Helligkeit (HSV Value) Status" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-1" ReadFlag="Enabled" WriteFlag="Disabled" CommunicationFlag="Enabled" TransmitFlag="Enabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
+              <ComObject Id="%AID%_O-%TT%%CC%069" Number="%K64%" Name="%C%CCTPercent" Text="Farbtemperatur (%)" FunctionText="Segment %C%" ObjectSize="1 Byte" DatapointType="DPST-5-1" ReadFlag="Disabled" WriteFlag="Enabled" CommunicationFlag="Enabled" TransmitFlag="Disabled" UpdateFlag="Disabled" ReadOnInitFlag="Disabled" />
             </ComObjectTable>
             <ComObjectRefs>
               <!-- Segment Power -->
@@ -783,6 +783,11 @@
               <ComObjectRef Id="%AID%_O-%TT%%CC%062_R-%TT%%CC%06201" RefId="%AID%_O-%TT%%CC%062" Text="Segment %C% Sekundärfarbe Weiß / Warmweiß Status"/>
               <ComObjectRef Id="%AID%_O-%TT%%CC%063_R-%TT%%CC%06301" RefId="%AID%_O-%TT%%CC%063" Text="Segment %C% Sekundärfarbe Kaltweiß"/>
               <ComObjectRef Id="%AID%_O-%TT%%CC%064_R-%TT%%CC%06401" RefId="%AID%_O-%TT%%CC%064" Text="Segment %C% Sekundärfarbe Kaltweiß Status"/>
+              <ComObjectRef Id="%AID%_O-%TT%%CC%065_R-%TT%%CC%06501" RefId="%AID%_O-%TT%%CC%065" Text="Segment %C% Farbtemperatur Status (%)"/>
+              <ComObjectRef Id="%AID%_O-%TT%%CC%066_R-%TT%%CC%06601" RefId="%AID%_O-%TT%%CC%066" Text="Segment %C% RGB-Farbton Status"/>
+              <ComObjectRef Id="%AID%_O-%TT%%CC%067_R-%TT%%CC%06701" RefId="%AID%_O-%TT%%CC%067" Text="Segment %C% RGB-Sättigung Status"/>
+              <ComObjectRef Id="%AID%_O-%TT%%CC%068_R-%TT%%CC%06801" RefId="%AID%_O-%TT%%CC%068" Text="Segment %C% RGB-Helligkeit (HSV Value) Status"/>
+              <ComObjectRef Id="%AID%_O-%TT%%CC%069_R-%TT%%CC%06901" RefId="%AID%_O-%TT%%CC%069" Text="Segment %C% Farbtemperatur (%)"/>
             </ComObjectRefs>
             <ParameterCalculations>
               <op:usePart name="Scene" xpath="//ParameterCalculations/*" />
@@ -1348,6 +1353,11 @@
                     <!-- RGBWRel -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%039_R-%TT%%CC%03901" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%058_R-%TT%%CC%05801" />
+                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%069_R-%TT%%CC%06901" />
+                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%068_R-%TT%%CC%06801" />
+                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%067_R-%TT%%CC%06701" />
+                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%066_R-%TT%%CC%06601" />
+                    <ComObjectRefRef RefId="%AID%_O-%TT%%CC%065_R-%TT%%CC%06501" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%059_R-%TT%%CC%05901" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%060_R-%TT%%CC%06001" />
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%061_R-%TT%%CC%06101" />

@@ -674,9 +674,14 @@ class NeoPixelBusModule : public OpenKNX::Module
         kSegSecondaryRgb,
         kSegSecondaryWW,
         kSegSecondaryCW,
+        kSegCctPercent,
+        kSegHue,
+        kSegSaturation,
+        kSegValue,
         kSegmentStatusCount
     };
     static constexpr uint8_t kStatusSegmentMax = 16;   ///< segment KO channels in the KO table (NEO_ChannelCount)
+    static_assert(kSegmentStatusCount < 32, "status queue mask overflow");
     static constexpr uint32_t kStatusPaceMs = 100;     ///< one status telegram credit per 100 ms (TP: ~20-40 ms each)
     static constexpr uint8_t kStatusBurst = 8;         ///< credits that may go out at once (TP queue: 44 low-priority frames)
 
@@ -692,14 +697,14 @@ class NeoPixelBusModule : public OpenKNX::Module
     void queueAllSegmentStatus(bool always);
     void statusAfterCommand(uint8_t scope);           ///< after a bus command: queue OnChange; a queued (startup) telegram gets the full status
     void queueStatusItem(uint8_t scope, uint8_t item, bool always);
-    bool serveStatusQueue(uint16_t* queue, bool always, uint8_t& cursorScope, uint8_t& cursorItem);
+    bool serveStatusQueue(uint32_t* queue, bool always, uint8_t& cursorScope, uint8_t& cursorItem);
     void processStatusQueue();                          ///< loop(): status telegrams within the credit budget
     uint8_t statusScopeCount() const;
 
     static constexpr uint8_t kStatusScopeMax = 1 + kStatusSegmentMax;
     bool _statusSeeded = false;                    ///< no status KO is written before seedStatus()
-    uint16_t _statusQueueAlways[kStatusScopeMax] = {}; ///< per scope, bit = item: send the value
-    uint16_t _statusQueueChange[kStatusScopeMax] = {}; ///< per scope, bit = item: send if changed
+    uint32_t _statusQueueAlways[kStatusScopeMax] = {}; ///< per scope, bit = item: send the value
+    uint32_t _statusQueueChange[kStatusScopeMax] = {}; ///< per scope, bit = item: send if changed
     uint8_t _statusChangeScope = 0;                ///< round-robin cursor of the change queue
     uint8_t _statusChangeItem = 0;
     uint8_t _statusAlwaysScope = 0;                ///< round-robin cursor of the send-all queue

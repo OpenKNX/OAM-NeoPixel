@@ -1076,11 +1076,39 @@ bool NeoPixelBusModule::syncSegmentStatusItem(size_t segmentIndex, uint8_t item,
         case kSegSecondaryCW:
             sent = writeStatus(knx.getGroupObject(NEO_KoCalcNumber(NEO_KoSecondaryCWState)), seg->getConfig().cw2(), DPT_Value_1_Ucount, mode);
             break;
-        case kSegCct:
-            // Kelvin is not derivable from the colour and not persisted: only after a CCT command.
-            if (cfg.statusCctKelvin != 0)
-                sent = writeStatus(KoNEO_CCTState, cfg.statusCctKelvin, Dpt(7, 600), mode);
+        case kSegHue:
+        case kSegSaturation:
+        case kSegValue:
+        {
+            uint8_t h = cfg.currentH, saturation = cfg.currentS, value = cfg.currentV;
+            uint8_t cr, cg, cb;
+            ColorHelper::hsvToRGB(h, saturation, value, cr, cg, cb);
+            if (!cfg.hsvTracked || cr != r || cg != g || cb != b)
+                ColorHelper::rgbToHSV(r, g, b, h, saturation, value);
+            const int koItem = item == kSegHue ? NEO_KoHueState : item == kSegSaturation ? NEO_KoSaturationState : NEO_KoValueState;
+            // Raw-byte codec retains all 256 positions; ETS supplies angle/scaling semantics.
+            sent = writeStatus(knx.getGroupObject(NEO_KoCalcNumber(koItem)),
+                               item == kSegHue ? h : item == kSegSaturation ? saturation : value, DPT_Value_1_Ucount, mode);
             break;
+        }
+        case kSegCct:
+        case kSegCctPercent:
+        {
+            uint16_t warm, cool;
+            cctRange(segmentIndex, warm, cool);
+            uint16_t kelvin = seg->getConfig().primaryKelvin;
+            // Independent native channels define a logical mix, never an optical RGB CCT.
+            const uint16_t sum = uint16_t(seg->getConfig().ww()) + seg->getConfig().cw();
+            if (!kelvin && sum) kelvin = warm + (uint32_t(cool - warm) * seg->getConfig().cw() + sum / 2) / sum;
+            if (!kelvin) break; // unknown: suppress transmit; read buffer is invalidated below
+            kelvin = std::max(warm, std::min(cool, kelvin));
+            if (item == kSegCct)
+                sent = writeStatus(KoNEO_CCTState, kelvin, Dpt(7, 600), mode);
+            else
+                sent = writeStatus(knx.getGroupObject(NEO_KoCalcNumber(NEO_KoCCTPercentState)),
+                                   uint8_t((uint32_t(kelvin - warm) * 255 + (cool - warm) / 2) / (cool - warm)), DPT_Value_1_Ucount, mode);
+            break;
+        }
         default:
             break;
     }
@@ -1125,7 +1153,7 @@ void NeoPixelBusModule::queueStatus(uint8_t scope, bool always)
 {
     if (_localTestMode || scope >= statusScopeCount()) return;
     const uint8_t itemCount = (scope == 0) ? (uint8_t)kModuleStatusCount : (uint8_t)kSegmentStatusCount;
-    const uint16_t items = (uint16_t)((1u << itemCount) - 1);
+    const uint32_t items = (uint32_t)((1u << itemCount) - 1);
     // Bits only: an item already handled is not re-sent unless queued again.
     if (always)
         _statusQueueAlways[scope] |= items;
@@ -1135,8 +1163,8 @@ void NeoPixelBusModule::queueStatus(uint8_t scope, bool always)
 
 void NeoPixelBusModule::queueStatusItem(uint8_t scope, uint8_t item, bool always)
 {
-    if (_localTestMode || scope >= statusScopeCount() || item >= 16) return;
-    const uint16_t bit = (uint16_t)(1u << item);
+    if (_localTestMode || scope >= statusScopeCount() || item >= 32) return;
+    const uint32_t bit = (uint32_t)(1u << item);
     if (always)
         _statusQueueAlways[scope] |= bit;
     else
@@ -1198,7 +1226,7 @@ void NeoPixelBusModule::processStatusQueue()
  * @brief Walk one queue (at most one lap) up to the first item that requests a telegram.
  * @return true if a telegram was requested; unchanged OnChange items are cleared on the way.
  */
-bool NeoPixelBusModule::serveStatusQueue(uint16_t* queue, bool always, uint8_t& cursorScope, uint8_t& cursorItem)
+bool NeoPixelBusModule::serveStatusQueue(uint32_t* queue, bool always, uint8_t& cursorScope, uint8_t& cursorItem)
 {
     const uint8_t scopes = statusScopeCount();
     bool pending = false;
@@ -1219,12 +1247,12 @@ bool NeoPixelBusModule::serveStatusQueue(uint16_t* queue, bool always, uint8_t& 
             continue;
         }
         const uint8_t item = cursorItem++;
-        const uint16_t bit = (uint16_t)(1u << item);
+        const uint32_t bit = (uint32_t)(1u << item);
         if ((queue[scope] & bit) == 0) continue;
         // An item in both queues is sent once, with its value.
         const bool sendValue = always || (_statusQueueAlways[scope] & bit) != 0;
-        _statusQueueAlways[scope] &= (uint16_t)~bit;
-        _statusQueueChange[scope] &= (uint16_t)~bit;
+        _statusQueueAlways[scope] &= ~bit;
+        _statusQueueChange[scope] &= ~bit;
 
         const StatusMode mode = sendValue ? StatusMode::Always : StatusMode::OnChange;
         const bool sent = (scope == 0) ? syncModuleStatusItem(item, mode) : syncSegmentStatusItem(scope - 1, item, mode);
@@ -6901,6 +6929,7 @@ void NeoPixelBusModule::cctRange(size_t index, uint16_t& warm, uint16_t& cool) c
         }
     }
     if (warm >= cool) { warm = firstWarm; cool = firstCool; }
+    if (warm >= cool) { warm = 2700; cool = 6500; }
 }
 
 void NeoPixelBusModule::applyCct(size_t index, uint16_t kelvin, uint8_t whiteLevel)
@@ -6931,12 +6960,14 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
     if (channel < 0) return false;
     const int item = (number - NEO_KoBlockOffset) % NEO_KoBlockSize;
     if (item < NEO_KoCCTRel) return false;
-    if (item > NEO_KoSecondaryCWState) return true; // reserved slots do not accept commands
+    if (item > NEO_KoCCTPercent) return true; // reserved slots do not accept commands
     if (size_t(channel) >= _segments.size() || !_segments[channel].segment) return true;
     auto& cfg = _segments[channel];
     const uint8_t previous = _channelIndex;
     _channelIndex = channel;
-    const bool status = item == NEO_KoSecondaryRGBState || item == NEO_KoSecondaryWWState || item == NEO_KoSecondaryCWState;
+    const bool status = item == NEO_KoSecondaryRGBState || item == NEO_KoSecondaryWWState || item == NEO_KoSecondaryCWState ||
+                        item == NEO_KoCCTPercentState || item == NEO_KoHueState ||
+                        item == NEO_KoSaturationState || item == NEO_KoValueState;
     if (!status && !cfg.locked)
     {
         const uint8_t rel = ko.valueRef()[0] & 15;
@@ -6962,6 +6993,12 @@ bool NeoPixelBusModule::processColourKo(GroupObject& ko, uint16_t number)
                 cfg.dimmingCctPosition = uint32_t(std::max(warm, std::min(cool, kelvin)) - warm) * 255 / (cool - warm);
             }
             _segmentController->startStopDimming(channel, SegmentConfig::CCT, rel);
+        }
+        else if (item == NEO_KoCCTPercent)
+        {
+            uint16_t warm, cool;
+            cctRange(channel, warm, cool);
+            applyCct(channel, warm + (uint32_t(cool - warm) * ko.valueRef()[0] + 127) / 255);
         }
         else
         {
