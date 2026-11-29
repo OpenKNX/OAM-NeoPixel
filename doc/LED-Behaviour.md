@@ -95,3 +95,7 @@ and **halt the device** completely.
 | `FATAL_NETWORK` | 7× | Network error |
 | `FATAL_INIT_FILESYSTEM` | 10× | LittleFS initialization failed |
 | `FATAL_SYSTEM` | 20× | System error (e.g., buffer overrun) |
+
+## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
+
+Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).

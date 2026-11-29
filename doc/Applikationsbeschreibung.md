@@ -103,7 +103,7 @@ Die physischen LED-Streifen bilden die Hardwareebene der Applikation. Für jeden
 * Zeitverhalten beziehungsweise Timing-Modus
 * Spannungs- und Leistungsparameter
 
-Die Applikation unterstützt sowohl klassische RGB-Streifen als auch RGBW- und RGBCCT-Varianten. Bei RGBCCT-Streifen können Warmweiß- und Kaltweiß-Anteile getrennt angesprochen werden. Die Farbobjekte (R, G, B, RGB, H, S, V, HSV) ändern nur die Farbkanäle; der Weißanteil bleibt und wird über die Weiß-Objekte, RGBW oder die Farbtemperatur gesetzt.
+Die Applikation unterstützt sowohl klassische RGB-Streifen als auch RGBW- und RGBCCT-Varianten. Bei RGBCCT-Streifen können Warmweiß- und Kaltweiß-Anteile getrennt angesprochen werden. Die Farbobjekte (R, G, B, RGB, H, S, V) ändern die RGB-Kanäle. Der Weißanteil bleibt bei deaktivierter Option „RGB/HSV löscht Weißkanäle“ erhalten; bei aktivierter Option wird er gelöscht. Native Weißkanäle werden über Weiß-Objekte, RGBW oder die Farbtemperatur gesetzt.
 
 ## Virtueller LED-Streifen
 
@@ -284,3 +284,8 @@ Einmalige Änderungen beim „Aktualisieren“:
 ## Änderungshistorie
 
 Die Änderungen je Version und die Migrationshinweise stehen in [CHANGELOG.md](../CHANGELOG.md).
+
+
+## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
+
+Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).

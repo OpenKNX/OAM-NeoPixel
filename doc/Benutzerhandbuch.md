@@ -212,3 +212,8 @@ Das Cue-Format ab dieser Version ist inkompatibel zum bisherigen einzelnen W-Wer
 Das bestehende RGB-KO steuert die Primärfarbe eines direkt laufenden Effekts. Die neuen KOs „Sekundärfarbe RGB“, „Sekundärfarbe Weiß / Warmweiß“ und „Sekundärfarbe Kaltweiß“ steuern die zweite Farbe mit separaten Statusobjekten. Ein Sekundärfarbenkommando übernimmt die manuelle Steuerung und beendet einen laufenden Effektmanager. Szenen können weiterhin beide Farben zusammen setzen.
 
 Der Kelvin-Zielwert wird für die Wiederherstellung des direkten Zustands mitgespeichert. Speicherstände ohne Kelvin-Metadaten werden weiterhin über ihre gespeicherten Farbkanäle wiederhergestellt.
+
+
+## KNX-Farbsteuerung ab Dev 3.14 / Release 1.12
+
+Segmenthelligkeit, RGB HSV Value und native Weißhelligkeit werden getrennt gesteuert. CCT-Prozentstatus und einzelne HSV-Statusobjekte verwenden die fünf bisherigen Reserveplätze. Relative RGB/RGBW-Telegramme benötigen die neuen Standard-DPTs und passende Firmware. Details, Masken, Statusgültigkeit, Gruppenadressbeispiele und Download-Hinweise: [Migration der KNX-Farbsteuerung](KNX-Color-Migration.md).

@@ -1314,7 +1314,7 @@
                     <!-- Scene Status -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%019_R-%TT%%CC%01901" />
                     <ParameterRefRef RefId="%AID%_UP-%TT%%CC%265_R-%TT%%CC%26501"/>
-                  <ParameterRefRef RefId="%AID%_UP-%TT%%CC%266_R-%TT%%CC%26601"/>
+                  <ParameterRefRef RefId="%AID%_UP-%TT%%CC%266_R-%TT%%CC%26601" HelpContext="NEO-Farbsteuerung"/>
                     <!-- RGB -->
                     <ComObjectRefRef RefId="%AID%_O-%TT%%CC%020_R-%TT%%CC%02001" />
                     <!-- RGB Status -->
